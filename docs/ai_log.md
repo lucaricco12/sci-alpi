@@ -249,3 +249,10 @@ Required for the final project: which AI tools we used, for which tasks, advanta
 * **Advantages:** fast first versions of scrapers, APIs and SQL; unit tests and re-computation of results in a second way; step-by-step explanations for a team with little programming experience.
 * **Disadvantages:** AI-written code can look finished while the data are wrong (fabricated hotel counts, lost coordinates, invented rows); passing tests gave false confidence; some facts (table names, rate limits, website changes) had to be checked by hand.
 * **Where AI did not work:** the first Eurostat table was wrong; the 75-per-country quota and the name-based merge corrupted the resort table; geocoders agreed on wrong places; CERRA-Land requests were rejected by the provider queue.
+
+## 2026-11-28 — Matthias: synchronise the repaired resort positions
+
+* **Tool:** ChatGPT/Codex; Python/pandas; repository review; official Matiu/CERRA-Land source pages.
+* **Task:** Respond to the group's request to correct Matthias's snow roster before resort snow calculations.
+* **Work completed:** Matched all 293 areas by ID to the repaired feature table, corrected 23 stale positions, retained old geocodes and recorded source hashes plus a change audit. Updated the roster builder so the repair survives reruns; added regression checks and an English handover with the four pending decision recommendations.
+* **Checks and limits:** 118 pytest tests plus 12 subtests passed; independent comparisons confirmed only the intended coordinate/provenance fields changed. No new provider requests or snow results were produced. Station and fixed 24-area inputs are independent of this roster fix. Existing map/database snapshots still need refreshing when the shared outputs are rebuilt. Snow-model choice, exchange rate, cross-border country rules and the six extra scope exclusions remain group decisions.

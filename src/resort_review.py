@@ -144,6 +144,62 @@ def download_flagged_evidence(root):
     return evidence
 
 
+def synchronise_coordinates(root, roster):
+    """Use repaired feature positions by ID, retaining historical coordinates.
+
+    Notebook 02.4 owns the reviewed corrections. Scope and country decisions
+    remain separate; an access-point check never certifies ski-base elevation.
+    """
+    root = Path(root)
+    path = root / "data/processed/resorts_features.csv"
+    if not path.is_file():
+        return roster
+    features = pd.read_csv(path)
+    required = {"resort_id", "url", "latitude", "longitude", "coordinate_method", "coordinate_check"}
+    if not required.issubset(features):
+        raise ValueError("Rebuild repaired features with notebook 02.4 before synchronising snow coordinates.")
+    if features.resort_id.isna().any() or features.resort_id.duplicated().any() or set(features.resort_id) != set(roster.resort_id):
+        raise ValueError("Repaired features and the snow roster require the same unique resort IDs.")
+    features = features.set_index("resort_id").reindex(roster.resort_id)
+    if not features.url.str.rstrip("/").eq(roster.url.str.rstrip("/").to_numpy()).all():
+        raise ValueError("Source URLs disagree for a matched resort ID.")
+    values = features[["latitude", "longitude"]].to_numpy(dtype=float)
+    if (not np.isfinite(values).all() or not features.latitude.between(-90, 90).all()
+            or not features.longitude.between(-180, 180).all()
+            or features[["coordinate_method", "coordinate_check"]].isna().any().any()):
+        raise ValueError("Repaired coordinates and their review metadata must be complete and valid.")
+    out = roster.copy()
+    old = out[["latitude", "longitude"]].to_numpy(dtype=float)
+    changed = ~np.isclose(old, values, rtol=0, atol=1e-8).all(axis=1)
+    out[["latitude", "longitude"]] = values
+    out["coordinate_method"] = features.coordinate_method.to_numpy()
+    out["coordinate_check"] = features.coordinate_check.to_numpy()
+    out["coordinate_source_file"] = "data/processed/resorts_features.csv"
+    out["coordinate_source_sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
+    out["coordinate_change_km"] = distance_km(out.original_latitude, out.original_longitude,
+                                               out.latitude, out.longitude)
+    verification_path = root / "data/processed/resort_coordinate_verification.csv"
+    if verification_path.is_file():
+        verification = pd.read_csv(verification_path)
+        if verification.resort_id.duplicated().any() or set(verification.resort_id) != set(out.resort_id):
+            raise ValueError("Coordinate verification must cover every roster ID exactly once.")
+        verification = verification.set_index("resort_id").reindex(out.resort_id)
+        for source, destination in [("source_url", "coordinate_verification_url"),
+                                    ("retrieved_utc", "coordinate_verification_retrieved_utc"),
+                                    ("response_sha256", "coordinate_verification_response_sha256")]:
+            out[destination] = verification[source].to_numpy()
+        # The historical access-page columns remain historical evidence; new
+        # verification columns explicitly identify the latest review source.
+    audit = out.loc[changed, ["resort_id", "latitude", "longitude", "coordinate_method", "coordinate_check",
+                              "coordinate_source_file", "coordinate_source_sha256"]].copy()
+    audit.insert(1, "previous_roster_latitude", old[changed, 0])
+    audit.insert(2, "previous_roster_longitude", old[changed, 1])
+    audit["change_km"] = distance_km(audit.previous_roster_latitude, audit.previous_roster_longitude,
+                                    audit.latitude, audit.longitude)
+    audit.to_csv(root / "data/processed/snow_roster_coordinate_sync_audit.csv", index=False)
+    return out
+
+
 def build_roster(root):
     root = Path(root)
     audit = pd.read_csv(root / "data/processed/snow_resort_input_review.csv")
@@ -185,6 +241,7 @@ def build_roster(root):
     roster = roster[columns].sort_values("resort_id").reset_index(drop=True)
     if roster.resort_id.duplicated().any() or roster.url.duplicated().any():
         raise ValueError("Climate roster must contain one row per distinct resort source URL.")
+    roster = synchronise_coordinates(root, roster)
     roster.to_csv(root / "data/processed/resorts_snow_roster.csv", index=False)
     return roster
 

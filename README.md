@@ -38,6 +38,8 @@ Then run the notebooks in this order with **Run All**: `05` → `05.2` → `05.3
 
 Still to decide as a group: the snow method for all resorts (Matiu et al. 2021 stations or CERRA-Land), one EUR/CHF rate, the canonical country of cross-border areas, and the six areas flagged as outside the Alps.
 
+**Matthias's roster update (28 November):** all 293 snow-roster positions now match the repaired feature table by resort ID; 23 stale positions were corrected. The builder retains those corrections on reruns and publishes a change audit. This does not require restarting the current 20-station CERRA download. Scope/country decisions and existing map/database snapshots are separate; see [the coordinate handover](docs/matthias_coordinate_handover.md) for what needs refreshing and the four decision recommendations.
+
 ## Matthias's November 25 / December 2 checkpoints
 
 Open **[notebooks/03.3_matthias_checkpoints.ipynb](notebooks/03.3_matthias_checkpoints.ipynb)** and choose **Run All**. It uses saved inputs and shows the exploration, regressions, station checks, map and database handover. No API download is needed by default.
