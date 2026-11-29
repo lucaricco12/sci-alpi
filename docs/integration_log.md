@@ -149,3 +149,11 @@ Recorded the visible February, March and April first-field audit lines from Matt
 Updated the qualified review and machine-readable audit. The fine nominal encoding capacity does not establish original source precision; earlier quantisation followed by finer repacking remains a hypothesis, not a confirmed cause. Rechecked the official CERRA-Land guide and found the documented issue and promised replacement date, without specific confirmation for these response files. Drafted a precise question for the official CDS support portal; no message or ticket was sent. Source precision and site/elevation concerns remain unresolved, with no further bulk download or resort-risk promotion.
 
 Validation: the offline review rebuilt successfully and all 135 tests plus 12 subtests passed. Model metrics, imported daily values and the figure's numerical content are unchanged. Source screenshot SHA-256: beb62ac21a13acd5c98fd4bd70f9bcc9ec0a2f3e09cee7c0799210c48ba99987. No database binary, raw GRIB, credential or screenshot image is uploaded by this follow-up.
+
+## 2026-11-29 — Alpine-only analysis
+
+| Date | Step | Rule | Records in | Records out |
+| --- | --- | --- | --- | --- |
+| 2026-11-29 | `resorts` (293 areas) → analysis set | `WHERE in_alpine_analysis_set = 1` in notebooks 05, 05.2, 05.3, 06 and in `src/make_concept_slide_figures.py` | 293 | **269** (AT 74, CH 73, IT 69, FR 53); 24 removed: 18 FR, 5 IT, 1 AT |
+
+The project title says "across the Alps", but the EDA map and the descriptive statistics still used all 293 areas (the exclusion was applied only to k-means/OLS in notebook 07 and the closures test in 08). The 24 outside areas (Pyrenees, Massif Central, Apennines, Jura, Bohemian Forest) are now excluded everywhere; the rows stay in the database with the flag. Changed numbers: country means IT 61.7 and FR 51.0 EUR (CH 72.7, AT 72.4 unchanged); ANOVA of the price on country F = 36.2, eta squared 0.29 (before 0.35 on 293 areas); hours of net work for a day pass IT 3.9, AT 3.0, FR 2.8, CH 1.6. The k-means/OLS results (notebook 07) and the closures test are unchanged. Not yet checked: Matthias's snow roster and checkpoint map (`src/snow_checkpoint_map.py`, 275 candidates including 6 outside the Alps) and `docs/ski_resorts_closures_map.html`.

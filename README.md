@@ -13,8 +13,8 @@ Data Analytics project, ZHAW School of Management and Law, HS2026 (Dr. Mario Gel
 | Closed Italian lifts | `04_legambiente_closures` | ✅ done |
 | Snow: measured stations, model checks, map | `03.3_matthias_checkpoints`, `src/run_snow_checkpoints.py` | ✅ 20 Swiss stations; 🔄 snow for all resorts pending (method not yet decided) |
 | SQLite / PostgreSQL | `05_sqlite_database`, `05.2_postgresql_database` | ✅ |
-| SQ4 affordability, ANOVA, correlations | `05.3_affordability_and_tests` | ✅ |
-| Price EDA | `06_price_eda` | ✅ |
+| SQ4 affordability, ANOVA, correlations | `05.3_affordability_and_tests` | ✅ (269 Alpine areas) |
+| Price EDA | `06_price_eda` | ✅ (269 Alpine areas; the 24 areas outside the Alps are flagged and excluded everywhere) |
 | SQ3 K-means + regression | `07_clustering_and_regression` | ✅ all features verified (K-means with 6 features, 2 groups; OLS + 5-fold CV); one area (Aiguille du Midi) left out because slope and lifts are missing; snow/climate risk is not in the model |
 | SQ5 chi-squared (Italian closures) | `08_closures_chi_squared` | 🔄 **provisional** (risk class = altitude proxy, not days with snow) |
 | SQ1/SQ2 climate regression and station check | Matthias's checkpoint notebook | ✅ for 20 Swiss stations; four-country result pending |

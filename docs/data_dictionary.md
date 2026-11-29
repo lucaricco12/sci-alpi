@@ -4,7 +4,7 @@ One row per variable. Keep names in `snake_case`, units in the name when useful 
 Status: ✅ defined · 🔄 to be confirmed after the pilot test (step 1, 11 Nov 2026).
 
 #### Table `resorts_features.csv` (`data/processed/resorts_features.csv`) — owner: Lorenzo (scraping), repaired by Luca in notebook `02.4`
-**Status:** ✅ repaired on 28 November 2026 · **293 ski areas** (one row per Skiresort URL; AT 75, IT 74, CH 73, FR 71) · 36 columns · `resorts_clean.csv` holds the first 21 columns (no coordinates, distances, hotels).
+**Status:** ✅ repaired on 28 November 2026 · **293 ski areas** (one row per Skiresort URL; AT 75, IT 74, CH 73, FR 71), of which **269 are in the Alpine analysis set** (`in_alpine_analysis_set = 1`: AT 74, CH 73, IT 69, FR 53); the 24 others (Pyrenees, Massif Central, Apennines, Jura, Bohemian Forest) stay in the table as an audit trail and are left out of every analysis, figure and map · 36 columns · `resorts_clean.csv` holds the first 21 columns (no coordinates, distances, hotels).
 
 The first version had 300 rows with 12 rows added by hand (every number = national median), a fabricated hotel column, an artefact lift count and a lost-coordinate merge. What was wrong and how it was repaired is in `docs/integration_log.md` and in `data/processed/resorts_repair_audit.csv`. The status columns say which variables are verified; **a populated value is not proof of a verified value**.
 

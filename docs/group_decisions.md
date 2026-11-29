@@ -34,7 +34,7 @@ This file is the one place where the four open methodological choices of the pro
 | | |
 | --- | --- |
 | **Decision** | Main analysis set = **269 Alpine areas**. Excluded: 24 areas, of which 18 were outside the Alpine perimeter from the start and 6 were flagged during the review (Hochficht, Abetone, Cimone/Sestola, Lélex-Crozet, Saint-Lary-Soulan, Font-Romeu). The rows stay in the data and are marked `in_alpine_analysis_set = False`, with the reason in `scope_decision` / `alps_review_flag`. |
-| **How it is applied** | The models (07: 268 areas, because Aiguille du Midi lacks a verified slope length) and the closures test (08) use the analysis set. The descriptive price tests (05.3) report all 293 areas and repeat with the 269 as a robustness check; the conclusions do not change. |
+| **How it is applied** | The models (07: 268 areas, because Aiguille du Midi lacks a verified slope length) and the closures test (08) use the analysis set. The descriptive analysis uses the same set: the price tests (05.3), the price EDA and its map (06), the SQL tables (05, 05.2) and all figures on the slides filter on `in_alpine_analysis_set`, so every number and every map point is in the Alps (29 November; before, the descriptive parts and the map still showed all 293 areas). |
 
 ## Where it is applied
 

@@ -31,9 +31,9 @@ The course also wants the final project to meet the minimum requirements and the
 
 ---
 
-## 2. Time plan (target about 9:20, hard limit 10:00)
+## 2. Time plan (target about 9:40, hard limit 10:00)
 
-The spoken texts have **1019 words**: 7.8 minutes at 130 words per minute and 8.5 minutes at a calm 120 words per minute (the right pace in a foreign language). With about 3 seconds per slide change the plan below adds up to **9:20**. Luca speaks 3:15, Lorenzo 3:10, Matthias 2:55.
+The spoken texts have **1044 words**: 8.0 minutes at 130 words per minute and 8.7 minutes at a calm 120 words per minute (the right pace in a foreign language). With about 3 seconds per slide change the plan below adds up to **9:40**. Luca speaks 3:15, Lorenzo 3:30, Matthias 2:55.
 
 | Slide | Content | Speaker | Time |
 | --- | --- | --- | --- |
@@ -41,10 +41,10 @@ The spoken texts have **1019 words**: 7.8 minutes at 130 words per minute and 8.
 | 2 | Outline and background | Luca | 0:45 |
 | 3 | Problem and gap | Luca | 0:40 |
 | 4 | Research question and sub-questions | Luca | 0:40 |
-| 5 | Data sources | Lorenzo | 0:35 |
-| 6 | Data structure | Lorenzo | 0:25 |
+| 5 | Data sources | Lorenzo | 0:40 |
+| 6 | Data structure | Lorenzo | 0:30 |
 | 7 | Web scraping (code screenshot) | Lorenzo | 0:25 |
-| 8 | Integration and quality | Lorenzo | 0:35 |
+| 8 | Integration and quality | Lorenzo | 0:45 |
 | 9 | Storage and SQL (code screenshot) | Lorenzo | 0:25 |
 | 10 | Methods | Matthias | 0:45 |
 | 11 | Methods in code (screenshots) | Matthias | 0:25 |
@@ -52,11 +52,11 @@ The spoken texts have **1019 words**: 7.8 minutes at 130 words per minute and 8.
 | 13 | Preliminary results: snow model | Matthias | 1:00 |
 | 14 | Expected results and limits | Matthias | 0:45 |
 | 15 | Next steps, AI use and close | Luca | 0:50 |
-| | **Total** | | **9:20** |
+| | **Total** | | **9:40** |
 
 Hand-overs are one sentence ("Lorenzo will show you the data"). Do not apologise for numbers; say "preliminary".
 
-**If a rehearsal takes more than 9:30, cut in this order:** (1) say only one sentence on the three code slides 7, 9 and 11 ("this is the code, it is in the repository"), which saves about 60 seconds; (2) drop the stability check on slide 11; (3) shorten slide 6 to "one row per ski area, 36 variables". Never cut the sentence "preliminary" and never cut the limits on slide 14.
+**If a rehearsal takes more than 9:40, cut in this order:** (0) on slide 8 drop the audit sentence ("wrong positions were replaced, a hotel column…"), which saves about 10 seconds; (1) say only one sentence on the three code slides 7, 9 and 11 ("this is the code, it is in the repository"), which saves about 60 seconds; (2) drop the stability check on slide 11; (3) shorten slide 6 to "one row per ski area, 36 variables". Never cut the sentence "preliminary" and never cut the limits on slide 14.
 
 ---
 
@@ -94,21 +94,21 @@ Hand-overs are one sentence ("Lorenzo will show you the data"). Do not apologise
 
 > Our research question: how much has natural snow reliability declined between 1986–1995 and 2016–2025, how does this depend on elevation and country, and do day-pass prices reflect the risk once we take size, prestige and the national price and wage level into account? We split it into five sub-questions, each with its own method: the climate itself, the quality of the snow model, prices, affordability in hours of work, and closed lifts in Italy.
 
-### Slide 5: Data sources *(Lorenzo, 0:35)*
+### Slide 5: Data sources *(Lorenzo, 0:40)*
 
-**On the slide:** Table of nine sources with method and content; bar with 293 ski areas (AT 75, IT 74, CH 73, FR 71) and 36 variables.
+**On the slide:** Table of nine sources with method and content; bar with 269 Alpine ski areas (AT 74, CH 73, IT 69, FR 53), 36 variables and "24 areas outside the Alps removed".
 
 **Cue:** we collected everything ourselves; two ways of collecting, scraping and APIs.
 
-> All data were collected by us; there is no ready-made dataset. Ski areas, prices and ratings are scraped from skiresort.com: 293 areas, 71 to 75 per country. Coordinates and hotels come from OpenStreetMap. Snow comes from two weather models and from 20 MeteoSwiss stations. Eurostat and the ECB give price levels, earnings and the exchange rate, and Legambiente gives us 184 closed ski facilities from a 359-page PDF.
+> All data were collected by us; there is no ready-made dataset. Ski areas, prices and ratings are scraped from skiresort.com: 293 areas, of which 269 lie in the Alps and are analysed. Coordinates and hotels come from OpenStreetMap. Snow comes from two weather models and from 20 MeteoSwiss stations. Eurostat and the ECB give price levels, earnings and the exchange rate, and Legambiente gives us 184 closed ski facilities from a 359-page PDF.
 
-### Slide 6: Data structure *(Lorenzo, 0:25)*
+### Slide 6: Data structure *(Lorenzo, 0:30)*
 
-**On the slide:** Table of the six variable groups (10/7/4/6/7/2 variables) with examples, map of the 293 areas, one real example row (Livigno), provenance flags.
+**On the slide:** Table of the six variable groups (10/7/4/6/7/2 variables) with examples, map of the 269 Alpine areas, one real example row (Livigno), provenance flags.
 
 **Cue:** one row per ski area, 36 variables, flags for reliability.
 
-> The core table has one row per ski area: 293 areas and 36 variables in six groups. Here is one real row, Livigno, and the map: all four countries are covered. Three flag columns tell us how reliable a value is.
+> The core table has one row per ski area: 269 Alpine areas and 36 variables in six groups. Here is one real row, Livigno, and the map: all four countries are covered, and every dot is in the Alps. Three flag columns tell us how reliable a value is.
 
 ### Slide 7: Web scraping (code screenshot) *(Lorenzo, 0:25)*
 
@@ -118,17 +118,17 @@ Hand-overs are one sentence ("Lorenzo will show you the data"). Do not apologise
 
 > The scraper tries three patterns in order: the main sentence, the slopes box, the size table. If none matches, the value stays empty: we prefer a missing value to an invented one. We respect robots.txt and keep the raw HTML.
 
-### Slide 8: Integration and quality *(Lorenzo, 0:35)*
+### Slide 8: Integration and quality *(Lorenzo, 0:45)*
 
-**On the slide:** Pipeline picture (sources, raw files, clean and integrate, databases, analysis) and three audit results: 282 of 293 positions confirmed, hotel column rebuilt, 12 invented rows removed.
+**On the slide:** Pipeline picture (sources, raw files, clean and integrate, databases, analysis) and four result cards: positions confirmed or replaced, hotel column rebuilt, 12 invented rows removed, and "Outside the Alps: removed" (24 areas in the Pyrenees, Massif Central, Apennines and Jura).
 
 **Cue:** we do not trust data blindly; every step is documented.
 
-> Here is our pipeline. Every join is documented, with the records we lose or gain: scraping gave 300 rows, 7 pointed to the same page, so we keep 293. We also audited our data. 282 of 293 positions are confirmed and 3 wrong ones were replaced. A hotel column built from a formula was rebuilt with real counts. And 12 invented rows from an earlier file were removed.
+> Here is our pipeline. Every join is documented, with the records we lose or gain: scraping gave 300 rows, 7 pointed to the same page, so 293 remain. Then we remove 24 areas outside the Alps, in the Pyrenees, the Massif Central and the Apennines, because they do not fit our title. 269 Alpine areas stay. We also audited the data: wrong positions were replaced, a hotel column built from a formula was rebuilt, and 12 invented rows were removed.
 
 ### Slide 9: Storage and SQL (code screenshot) *(Lorenzo, 0:25)*
 
-**On the slide:** Screenshot of the SQL query run from Python (SELECT, JOIN, WHERE, GROUP BY), one-line meaning of each keyword, and the hours-of-work table (IT 3.9, AT 3.0, FR 2.7, CH 1.6).
+**On the slide:** Screenshot of the SQL query run from Python (SELECT, JOIN, WHERE, GROUP BY), one-line meaning of each keyword, and the hours-of-work table (IT 3.9, AT 3.0, FR 2.8, CH 1.6).
 
 **Cue:** SQL from Python, two databases, first answer to SQ4.
 
@@ -152,11 +152,11 @@ Hand-overs are one sentence ("Lorenzo will show you the data"). Do not apologise
 
 ### Slide 12: Preliminary results: prices *(Lorenzo, 0:45)*
 
-**On the slide:** Box plot of the price by country and three numbers: 35 % (ANOVA), +28 % (prestige group), 15.3 EUR cross-validated error against 19.2 EUR baseline. Tag "Preliminary".
+**On the slide:** Box plot of the price by country and three numbers: 29 % (ANOVA, n = 269 Alpine areas), +28 % (prestige group), 15.3 EUR cross-validated error against 19.2 EUR baseline. Tag "Preliminary".
 
 **Cue:** prices differ mostly by country; size and prestige add a premium; the model beats the mean but is far from perfect.
 
-> First results on prices, all preliminary. A day pass costs on average 72 euro in Austria, 73 in Switzerland, 61 in Italy and 49 in France. Country alone explains about 35 percent of the variation. With k-means groups built only from size and prestige, the large and prestigious resorts are 28 percent dearer. A regression explains 36 percent and cuts the cross-validated error from 19 to 15 euro. These are associations, not causes, and no snow variable is in the model yet.
+> First results on prices, all preliminary. A day pass costs on average 72 euro in Austria, 73 in Switzerland, 62 in Italy and 51 in France. Country alone explains about 29 percent of the variation. With k-means groups built only from size and prestige, the large and prestigious resorts are 28 percent dearer. A regression explains 36 percent and cuts the cross-validated error from 19 to 15 euro. These are associations, not causes, and no snow variable is in the model yet.
 
 ### Slide 13: Preliminary results: snow model *(Matthias, 1:00)*
 
@@ -207,10 +207,10 @@ Hand-overs are one sentence ("Lorenzo will show you the data"). Do not apologise
 | Can you say that climate change *causes* lower prices? | No. Prices come from one season, so we only describe associations and say so on the slides. |
 | What about snowmaking? | It matters (Spandre et al. 2019). We study natural snow reliability. Our scraped snowmaking counts were not usable, so snowmaking is a stated limit. |
 | Why k-means without the price? | So that the groups are not built from the thing we want to explain. The price is used only afterwards to compare the groups. Stability: 20 other random starts give the same groups on average (adjusted Rand index 0.86), the worst start 0.01; we report both. |
-| Why the price relative to the national price level? | A Swiss and a French price are not directly comparable; dividing by the Eurostat price level index is a first correction. Country effects stay important, which we report (country alone 35 %). |
-| How do you know the data are right? | Audit and tests: we found and removed 12 invented rows, a hotel column built from a formula, and replaced 3 wrong positions (282 of 293 confirmed within 5 km); more than 120 automatic tests and a log of every correction. |
+| Why the price relative to the national price level? | A Swiss and a French price are not directly comparable; dividing by the Eurostat price level index is a first correction. Country effects stay important, which we report (country alone 29 % in the 269 Alpine areas). |
+| How do you know the data are right? | Audit and tests: we found and removed 12 invented rows, a hotel column built from a formula, and replaced 3 wrong positions (282 of 293 confirmed within 5 km before the Alpine filter); more than 120 automatic tests and a log of every correction. |
 | What is new in your project? | We build our own dataset that links snow, prices, wages and closures, and we test the snow model before we use it. |
-| Is the sample representative? | About 75 areas per country (71 to 75), scraped from one website; not all ski areas. We say so. |
+| Is the sample representative? | 269 Alpine areas (53 to 74 per country), scraped from one website; not all ski areas. We removed the 24 areas outside the Alps because they do not fit the title. We say so. |
 | What if CERRA-Land fails the test? | Fallback is decided: no modelled snow variable; the climate part uses the measured stations and the ranking by elevation, and the limit is stated. |
 | The association with closures disappears in your most cautious comparison. Why show it? | Because we report all versions: uncorrected, Yates-corrected and Fisher exact p-values, and the odds ratio with its interval. Altitude is only a proxy; we will replace it with real snow data. |
 | Which AI tools did you use and what went wrong? | Claude and Gemini for code and checks. Problems our checks found: a wrong Eurostat table chosen by the AI, a hotel column built from a formula, 12 invented rows in an earlier file. All fixed and logged in `docs/ai_log.md`. |

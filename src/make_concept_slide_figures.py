@@ -45,6 +45,9 @@ def save(fig, name):
 
 
 features = pd.read_csv(PROCESSED / "resorts_features.csv")
+# The project is about the Alps: only the 269 areas of the Alpine analysis set are drawn and counted
+features = features[features["in_alpine_analysis_set"].astype(bool)].copy()
+assert len(features) == 269
 
 # 1) Prices by country --------------------------------------------------------------------------------------
 order = ["CH", "AT", "IT", "FR"]
@@ -62,7 +65,7 @@ ax.set_ylim(15, 150)
 ax.set_yticks([20, 40, 60, 80, 100, 120])
 ax.set_ylabel("Adult day pass (EUR)")
 ax.grid(axis="y", color=GRID, zorder=0)
-ax.text(-0.5, -0.16, "Source: skiresort.com, our scraping; CHF converted at 1.05 EUR. One dot = one ski area.", transform=ax.get_xaxis_transform(),
+ax.text(-0.5, -0.16, "Source: skiresort.com, our scraping; CHF converted at 1.05 EUR. One dot = one Alpine ski area.", transform=ax.get_xaxis_transform(),
         fontsize=10.5, color=MUTED)
 save(fig, "fig_prices_by_country.png")
 
@@ -139,7 +142,7 @@ ax.set_ylim(features.latitude.min() - 0.5, features.latitude.max() + 0.5)
 ax.set_aspect(1 / np.cos(np.radians(46)))
 ax.set_xlabel("Longitude (°E)")
 ax.set_ylabel("Latitude (°N)")
-ax.legend(frameon=True, facecolor="white", edgecolor=GRID, loc="upper left", fontsize=12, ncol=2, title="Country (ski areas)", title_fontsize=12).set_zorder(10)
+ax.legend(frameon=True, facecolor="white", edgecolor=GRID, loc="lower right", fontsize=12, ncol=2, title="Country (ski areas)", title_fontsize=12).set_zorder(10)
 ax.grid(color=GRID, linewidth=0.6, zorder=0)
 save(fig, "fig_map_resorts.png")
 
@@ -153,7 +156,7 @@ boxes = [("Sources", "scraping, web\nAPIs, CSV, PDF", NAVY),
          ("Clean and\nintegrate", "join by URL / ID,\nflag, log", BLUE),
          ("Databases", "SQLite, PostgreSQL\nSQL from Python", BLUE),
          ("Analysis", "EDA, tests,\nmodels", NAVY)]
-facts = ["9 sources,\nall collected by us", "nothing overwritten", "300 rows → 293 areas\n(7 repeated URLs)\n293 positions checked", "queries with\nJOIN and GROUP BY", "119 automatic tests\n+ integration log"]
+facts = ["9 sources,\nall collected by us", "nothing overwritten", "300 rows → 293 areas\n24 outside the Alps\nremoved → 269 analysed", "queries with\nJOIN and GROUP BY", "more than 120 automatic\ntests + integration log"]
 for i, ((title, sub, col), fact) in enumerate(zip(boxes, facts)):
     x0 = 0.25 + i * 2.55
     ax.add_patch(FancyBboxPatch((x0, 1.75), 2.05, 1.9, boxstyle="round,pad=0.02,rounding_size=0.12", facecolor=col, edgecolor="none"))
