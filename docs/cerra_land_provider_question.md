@@ -1,6 +1,6 @@
-# Draft question for Copernicus support
+# Copernicus support question and submission record
 
-Prepared 29 November 2026. **Draft only; not submitted.** Use the Contact us / Support Portal link on the official [CDS Help page](https://cds.climate.copernicus.eu/help).
+Prepared and submitted 29 November 2026 through the official ECMWF Support Portal, Data Question, service CAMS / C3S. **Request SD-133706 was created successfully and showed status Open.** No provider response is available yet. [View the request in the submitting account](https://jira.ecmwf.int/plugins/servlet/desk/portal/4/SD-133706). The text below records the question and evidence; the submitted form uses plain text with the same technical content and adds the public project-review link. No credential or raw GRIB file was attached.
 
 **Subject:** CERRA-Land snow depth: 0.125 m value steps despite 24-bit GRIB packing
 
