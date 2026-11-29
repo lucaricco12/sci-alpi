@@ -36,7 +36,7 @@ bash src/setup_postgres_codespace.sh         # 6. once, before notebook 05.2 (Po
 
 Then run the notebooks in this order with **Run All**: `05` → `05.2` → `05.3` → `06` → `07` → `08`. Every notebook ends with "All checks passed." Run `python -m pytest` before and after.
 
-**Presentation of the project concept:** speaker script, time plan and the match with the professor's criteria are in `docs/concept_presentation_script.md`.
+**Presentation of the project concept:** speaker script, time plan and the match with the professor's criteria are in `docs/concept_presentation_script.md`. The 17-slide deck (15 to present, 2 backup) uses the figures and code screenshots in `docs/figures/slides/`, which `python src/make_concept_slide_figures.py` rebuilds from the committed data and source files.
 
 ### Group decisions (29 November 2026, see `docs/group_decisions.md`)
 
