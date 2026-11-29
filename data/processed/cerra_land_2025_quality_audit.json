@@ -1,4 +1,15 @@
 {
+  "account_side_packing_check": {
+    "evidence_status": "reported_terminal_screenshot; not independently redecoded here",
+    "scope": "first field of each visible month; selected station points only",
+    "visible_max_full_vs_elements_m": 0.0,
+    "visible_max_full_vs_saved_m": 0.0,
+    "visible_months": [
+      "2025-02",
+      "2025-03",
+      "2025-04"
+    ]
+  },
   "archive_sha256": "11b98f9ab6691f03eb3d3ca1c46ed79600480d68af1bbfbc06c3760722be0c20",
   "comparison_results": {
     "cerra_better": 10,

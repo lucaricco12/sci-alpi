@@ -164,6 +164,15 @@ def analyse(root, daily, comparison, manifest):
     headers = pd.read_csv(output / f"{PREFIX}_header_audit.csv")
     audit["retained_header_count"] = len(headers)
     audit["retained_bits_per_value"] = sorted(map(int, headers.bitsPerValue.unique()))
+    packing_path = output / f"{PREFIX}_reported_packing_audit.csv"
+    if packing_path.is_file():
+        reported = pd.read_csv(packing_path)
+        audit["account_side_packing_check"] = {
+            "evidence_status": "reported_terminal_screenshot; not independently redecoded here",
+            "visible_months": reported.calendar_month.tolist(),
+            "scope": "first field of each visible month; selected station points only",
+            "visible_max_full_vs_elements_m": float(reported.full_vs_elements_max_abs_m_reported.max()),
+            "visible_max_full_vs_saved_m": float(reported.full_vs_saved_max_abs_m_reported.max())}
     comparison.to_csv(output / f"{PREFIX}_station_review.csv", index=False)
     metrics.to_csv(output / f"{PREFIX}_metrics.csv", index=False)
     pd.DataFrame(elevation).to_csv(output / f"{PREFIX}_elevation_summary.csv", index=False)
@@ -215,6 +224,15 @@ def write_report(root, comparison, metrics, audit, sensitivity):
     precision_text = (f"All {audit['station_days']:,} supplied depths occupy **{precision['unique_depths']} values on a 0.125 m (12.5 cm) lattice**, from {precision['minimum_depth_m']} to {precision['maximum_depth_m']} m. In these data the 0.30 m rule is equivalent to requiring at least {precision['smallest_qualifying_depth_m']} m, because no intermediate values occur."
                       if precision["coarse_lattice_flag"] else "The complete 0.125 m lattice diagnostic is not triggered in this sample; that alone does not establish original source precision.")
     elevation_table = pd.read_csv(Path(root) / "data/processed" / f"{PREFIX}_elevation_summary.csv")
+    packing_note = "The actual cached files' packing parameters and full-array versus point decoding still need checking."
+    if "account_side_packing_check" in audit:
+        packing_note = ("**Account-side check received:** the visible February–April first-field results report 24-bit `grid_simple` packing, "
+                        "a nominal step of about 0.0000305 m, and zero difference between full-array decoding, point decoding and saved values "
+                        "at the selected station points. Thus no point-reading/CSV discrepancy was found in those inspected fields. "
+                        "The coarse station values already occur in the decoded downloaded fields; the much finer encoding capacity does not establish original source precision. "
+                        "Earlier quantisation followed by finer repacking is a hypothesis, not a verified cause. The screenshot shows only three of the five monthly lines; "
+                        "this is not a recheck of every field or independent raw decoding in this workspace. Details are retained in `cerra_land_2025_reported_packing_audit.csv`. "
+                        "A [precise support question](cerra_land_provider_question.md) is drafted; it has not been sent.")
     text = f'''# CERRA-Land 2025: verified station-table review
 
 29 November 2026. The handover's 12 payload hashes and two reference-file hashes agree; all **{len(comparison)} stations × 136 days = {audit['station_days']} records** are present. Recomputing the 30 cm, 06 UTC counts reproduces the uploaded comparison and summary metrics. The ZIP retains headers/source hashes, not raw GRIB fields, so raw decoding has not been independently repeated here.
@@ -237,9 +255,11 @@ The elevation split is descriptive for these selected stations, not an Alpine-wi
 
 {precision_text} Using 0.25 m instead adds {shift} station-days in total, or {shift/len(comparison):.2f} days per station on average. This is a **different-threshold sensitivity**, not a corrected 30 cm indicator or evidence that the additional days truly had at least 30 cm.
 
-The retained {audit['retained_header_count']} headers report bits-per-value values {audit['retained_bits_per_value']}. ECMWF's official guide documents a 12-versus-24-bit conversion problem for 1 May 2021–31 July 2025 and planned replacement files. The observed lattice is compatible with coarse precision, but this does **not prove** that documented issue is its cause, or prove that these files were or were not regenerated. We need the actual cached files' packing parameters and a comparison of full-field versus point decoding before attributing the problem.
+The retained {audit['retained_header_count']} headers report bits-per-value values {audit['retained_bits_per_value']}. ECMWF's official guide documents a 12-versus-24-bit conversion problem for 1 May 2021–31 July 2025 and planned replacement files. The observed lattice is compatible with coarse precision, but this does **not prove** that documented issue is its cause, or prove that these files were or were not regenerated.
 
-Read those existing files in the Codespace with `python src/audit_cerra_packing.py`. It checks the first field of each monthly cache, prints packing/scale parameters and compares full-array values against both point decoding and the saved table. No download or new API request is made. Keep the raw grids; do not delete or replace them based on the lattice flag.
+{packing_note}
+
+`python src/audit_cerra_packing.py` remains a reproducible local-only check of the first field of each monthly cache. It submits no request. It need not be repeated just because this report was updated. Keep the raw grids; do not delete or replace them based on the lattice flag.
 
 Official source checked 29 November 2026: [CERRA-Land user guide, Known issues](https://confluence.ecmwf.int/spaces/CKB/pages/278548151/CERRA-Land+surface+reanalysis+Data+User+Guide).
 
