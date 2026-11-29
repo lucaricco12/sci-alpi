@@ -275,13 +275,27 @@ def compute_results(pairs):
     return pd.DataFrame(metrics), changes.reset_index(), trend
 
 
+def write_csv_if_changed(frame, path):
+    """Retain evidence bytes when a rerun only changes floating formatting."""
+    path = Path(path)
+    if path.is_file():
+        try:
+            pd.testing.assert_frame_equal(pd.read_csv(path), frame.reset_index(drop=True), check_dtype=False,
+                                          check_exact=False, rtol=1e-12, atol=1e-10)
+            return False
+        except AssertionError:
+            pass
+    frame.to_csv(path, index=False)
+    return True
+
+
 def export_results(root, pairs):
     metrics, changes, trend = compute_results(pairs)
     output = Path(root) / "data/processed"
-    pairs.to_csv(output / "snow_station_validation.csv", index=False)
-    metrics.to_csv(output / "snow_validation_metrics.csv", index=False)
-    changes.to_csv(output / "snow_station_changes.csv", index=False)
-    trend.to_csv(output / "snow_validation_trend_metrics.csv", index=False)
+    write_csv_if_changed(pairs, output / "snow_station_validation.csv")
+    write_csv_if_changed(metrics, output / "snow_validation_metrics.csv")
+    write_csv_if_changed(changes, output / "snow_station_changes.csv")
+    write_csv_if_changed(trend, output / "snow_validation_trend_metrics.csv")
     return metrics, changes, trend
 
 

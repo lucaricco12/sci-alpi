@@ -1,0 +1,3 @@
+winter,model,n_stations,bias_days,mae_days,rmse_days,evidence_status
+2025,cerra_land,20,20.65,48.05,62.78574679017524,daily_table_recomputed; one_winter_only; precision_and_elevation_unresolved
+2025,era5_land,20,65.5,66.2,78.11337913571528,daily_table_recomputed; one_winter_only; precision_and_elevation_unresolved

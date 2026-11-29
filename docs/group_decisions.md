@@ -47,3 +47,11 @@ This file is the one place where the four open methodological choices of the pro
 - Lorenzo and Matthias confirm the four decisions above.
 - Matthias runs the additional-winter check for gate 1 and sends the station-level CERRA-Land table (ZIP of `python src/export_cerra_screening.py`).
 - Visual check on a map of 8 areas whose stored position is 5 to 7 km from the listed lift access, and of the 20 hand-corrected positions.
+
+## New station-level evidence from Matthias (29 November)
+
+The handover ZIP has now been received: all 2,720 daily values and the 20 station comparisons reproduce the reported metrics. It is no longer only a screenshot-based aggregate. See [the verified CERRA-Land station review](cerra_land_2025_station_review.md). CERRA-Land is better at 10 stations, worse at 2 and tied at 8; absolute errors remain large.
+
+**Additional validation prerequisite proposed by this review:** all supplied depths lie on 12.5 cm steps even though retained headers say 24 bits. Check the already cached files' packing parameters and full-array versus point decoding (`python src/audit_cerra_packing.py`) before requesting more winters. The observed lattice is not proof of the documented provider issue's cause. Lower average error than ERA5-Land alone does not establish suitability for 30 cm or 100-day classifications, and two pilot winters alone cannot validate the two 10-winter means. These are refinements for group review, not confirmation of the four proposed decisions above.
+
+If the fallback uses only the current 20 Swiss stations, its measured claims remain Swiss-only: that sample cannot estimate a four-country effect. The separate 24-area model demonstration does not supply a validated substitute country result. No snow-risk variable has been added to the price or closure models by this update.

@@ -1,0 +1,47 @@
+{
+  "archive_sha256": "11b98f9ab6691f03eb3d3ca1c46ed79600480d68af1bbfbc06c3760722be0c20",
+  "dataset": "reanalysis-cerra-land",
+  "derived_files_sha256": {
+    "cerra_land_2025_header_audit.csv": "76c8c60d2431a923636a1e95f37edc9a4a076014c4e8070f041957cafd35a821",
+    "cerra_land_2025_source_audit.csv": "e8ec1e1fee6edadef534f3634239b613e78299bd48afe3191ba5a28c582d417d"
+  },
+  "files_sha256": {
+    "inspections/22b6faa6f234d4efdf2f.inspection.json": "9cebbdfc678bd36e341f46d2bfe945ef0262c1bf08d82fe79191f297fdb826b5",
+    "inspections/3cef580e928f9111f80c.inspection.json": "e006a5acd8ac2bf48f5804f3c47ff60425558ed4cf9669d87a834be390681940",
+    "inspections/58efdbcfe7ee69d3324f.inspection.json": "d0589c35d1d45d04c82789952c6311997108ad207596749e38802d9c5110b6be",
+    "inspections/daad5e8f0217fa6b83f3.inspection.json": "04321424f2406aefce2aecd55c4086afa7504e882184e63733cc3bf0706e68ae",
+    "inspections/e0550ba2dea3888d32a6.inspection.json": "09018ad9b76752d69b2abefaf5a43d530a52bad7b1bdb65814ddb4fdc21ce4f9",
+    "receipts/22b6faa6f234d4efdf2f.json": "2f0f41368beebf0d255818840f57b93438993f39498cda023321ed649e13bc6f",
+    "receipts/3cef580e928f9111f80c.json": "525dc50f81abde9f6d6cb8efc6b13b57cf94da701c966b5b43abb137994d8a72",
+    "receipts/58efdbcfe7ee69d3324f.json": "c750b426a601492bf77eec1120b3b91dc0cdefbbe9520a814fd26971707a6a57",
+    "receipts/daad5e8f0217fa6b83f3.json": "80ebb8bbd75c09460aee10deb79172edf99bf1a6cbbfc4f373795171c0b97f30",
+    "receipts/e0550ba2dea3888d32a6.json": "051e2a94b6b146f6ad33f04e49d1ed66a6f9d52034b65fa270e05769bde067c7",
+    "winter_2025_station_comparison.csv": "89dc43d2851821f9be4c17eda8ef1483d036af875659fe78ce9293d5143b9f78",
+    "winter_2025_station_depths.csv": "8b0fa7eec2782168d8404d332956dc1adf46f70e709561177467f20d6988e78c"
+  },
+  "limitation": "Headers and raw-file hashes are retained; the ZIP omits raw GRIB binaries and cannot independently re-decode them.",
+  "metrics_recomputed_from_daily_table": [
+    {
+      "bias_days": 20.65,
+      "mae_days": 48.05,
+      "model": "cerra_land",
+      "n_stations": 20,
+      "rmse_days": 62.78574679017524
+    },
+    {
+      "bias_days": 65.5,
+      "mae_days": 66.2,
+      "model": "era5_land",
+      "n_stations": 20,
+      "rmse_days": 78.11337913571528
+    }
+  ],
+  "n_station_days": 2720,
+  "reference_files_sha256": {
+    "meteoswiss_station_winters.csv": "8e9764399d0d27ef9c137a6ac3eafa7383154cf54c3e0cbce18e66b9e4c43520",
+    "snow_station_validation.csv": "6f7c5c760ba5f0f2758a76d2991aaef8a13e4e1d9dc5251fd58e594606f658f2"
+  },
+  "schema_version": 1,
+  "status": "one_winter_station_screening; not validation of trends or resort risk",
+  "winter_ending": 2025
+}

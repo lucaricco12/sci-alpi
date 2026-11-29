@@ -145,11 +145,11 @@ Under the table: "293 ski areas: AT 75, IT 74, CH 73, FR 71. One row per area, 3
 | ERA5-Land | +65.5 | 66.2 |
 | CERRA-Land | +20.7 | 48.1 |
 
-Text: "Measured loss: 15.4 snow days per winter; lower stations lost more." Footer: "CERRA-Land: first screening, one winter, Switzerland only (to be extended)."
+Text: "Measured loss: 15.4 snow days per winter; lower stations lost more." Footer: "CERRA-Land: one winter, Switzerland only; 12.5 cm depth steps flagged. Validate precision and sites before extending." Detailed evidence: `docs/cerra_land_2025_station_review.md`.
 
 **Cue:** measurements show a clear loss; models are not reliable by default; we test before we use.
 
-> This is why we do SQ2. At 20 Swiss stations, the measured number of days with at least 30 centimetres of snow fell by about 15 days per winter between the two decades, and lower stations lost more. The question is whether a model can give us the same for every resort. The first model, ERA5-Land, counts more than 65 snow days too many. The second, CERRA-Land, is better, with an average error of 48 days, but it is still far from perfect, and we tested it for one winter in Switzerland only. So we decided: CERRA-Land is our main source, checked against the stations. We extend it to all resorts only if the test on more winters is good. If not, we say so and rank resorts by elevation.
+> This is why we do SQ2. At 20 Swiss stations, the measured number of days with at least 30 centimetres of snow fell by about 15 days per winter between the two decades, and lower stations lost more. Can a model give us the same for every resort? In the 2025 screening, ERA5-Land counts about 65 days too many. CERRA-Land is better on average, but its absolute error is still 48 days. We checked all daily records and found depths reported in steps of 12.5 centimetres, close to our 30-centimetre threshold. We need to check that precision and the grid locations before extending the download. CERRA-Land remains our candidate; if validation fails, we retain the measured Swiss result and clearly label any elevation-only resort comparison as a proxy.
 
 ### Slide 10: Expected results and limits *(Matthias, 0:50)*
 
@@ -170,7 +170,7 @@ Below: "Limits: one season of prices (cross-section); list prices, not spending;
 
 **Cue:** what comes next, when, and thank you.
 
-> Next we test CERRA-Land on more winters, bring the snow variable into the price model, and run sensitivity checks. Our internal deadline is 10 December and the final submission is on 10 January. We used AI tools for code and checks, and we documented where they helped and where they failed in our public repository. Thank you for your attention. We are happy to take your questions.
+> Next we check CERRA-Land's precision and site representation, then test further winters if appropriate. A snow variable enters the price model only if validation supports it; otherwise we report the limitation and retain the measured Swiss findings. We also run sensitivity checks. Our internal deadline is 10 December and the final submission is on 10 January. We used AI tools for code and checks, and documented where they helped and where they failed in our public repository. Thank you for your attention. We are happy to take your questions.
 
 ---
 

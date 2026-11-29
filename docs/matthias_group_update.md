@@ -1,6 +1,6 @@
 # Matthias: what I can show the group now
 
-**Saved workflow refreshed, 29 November:** both runners complete on the repaired resort table. Both notebooks have updated outputs; all 18 code cells were evaluated with HTTP disabled. The host blocks Jupyter kernel sockets, so this verification used IPython cell-by-cell in one process.
+**Saved workflow refreshed, 29 November:** both runners complete on the repaired resort table. The checkpoint notebook now has 10 code cells, including the imported CERRA review, evaluated with HTTP disabled. The host blocks Jupyter kernel sockets, so this verification used IPython cell-by-cell in one process. The earlier nine-cell station notebook remains available separately.
 
 **My part:** snow charts/map, the elevation-and-country regression, and checking whether the weather model agrees with real snow measurements.
 
@@ -14,4 +14,4 @@
 
 **What still needs a team decision:** how to obtain/validate snow estimates suitable for the full resort study. The original scientific country comparison and risk-based price/closure conclusions remain open. [Full report](matthias_checkpoint_report.md).
 
-**Copernicus:** the account-side probe succeeded and a winter download was started, but the completed comparison has not been imported here. `python src/cerra_land.py --cache-status` checks local files without contacting CDS. Once all five months are present, `python src/cerra_land.py --check-winter 2025` rechecks those files and compares the 20 stations without submitting a request. A one-winter screening does not validate 20-winter trends or all-resort risk.
+**Copernicus:** The completed 2025 CERRA-Land handover now reproduces from all 2,720 daily records at 20 Swiss stations. MAE is 48.05 days versus 66.20 for the same-winter ERA5-Land baseline. That is a one-winter quality result, not validation of 20-winter trends or resort risk. A 12.5 cm depth lattice is flagged despite 24-bit retained headers; its cause still needs checking. See [the verified station review](cerra_land_2025_station_review.md). The ZIP retains headers/hashes, not raw GRIB fields, so raw decoding has not been independently repeated here.

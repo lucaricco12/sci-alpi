@@ -43,7 +43,8 @@ class HandoverTests(unittest.TestCase):
             for time in expected_times(request):
                 fields.append({"paramId": 3066, "units": "m", "typeOfLevel": "surface", "stepType": "instant",
                     "validityDate": int(time.strftime("%Y%m%d")), "validityTime": 600,
-                    "dataDate": int(time.strftime("%Y%m%d")), "dataTime": 300, "endStep": 3, "bitsPerValue": 24})
+                    "dataDate": int(time.strftime("%Y%m%d")), "dataTime": 300, "endStep": 3, "bitsPerValue": 24,
+                    "gridType": "regular_ll", "md5GridSection": "synthetic-test-grid"})
             inspection = {**receipt, "fields_checked": len(fields), "n_station_points": len(stations), "fields": fields,
                           "status": "file_structure_checked; model_accuracy_and_grid_elevation_not_validated"}
             target.with_suffix(".inspection.json").write_text(json.dumps(inspection))

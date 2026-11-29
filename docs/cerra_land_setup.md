@@ -117,6 +117,8 @@ Nearest-grid extraction does **not** correct snow depth to the station or resort
 
 ## What you can tell the group now
 
+**Latest evidence:** the uploaded handover now reproduces from all 2,720 daily records. [The station review](cerra_land_2025_station_review.md) supersedes the screenshot-only summary below. It identifies 12.5 cm depth steps and large, two-sided site errors. Hold further bulk requests pending the local packing check and site/elevation review.
+
 > We completed the original model–station comparison and found a large bias in our selected Swiss sample. The account-side CERRA-Land 2025 winter run has now finished: reported MAE is 48.05 days versus 66.20 for ERA5-Land. This is an improvement but remains a large error. The detailed station files still need transferring and independent checking; we have not recalculated validated resort risk classes.
 
 ## Check progress without another download
