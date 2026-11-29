@@ -117,9 +117,11 @@ Nearest-grid extraction does **not** correct snow depth to the station or resort
 
 ## What you can tell the group now
 
-> We completed the original model–station comparison and found a large bias in our selected Swiss sample. Our account-side CERRA-Land probe succeeded and the winter station download was started. Its completed comparison has not yet been imported into the repository. We have not replaced the model or recalculated validated risk classes.
+> We completed the original model–station comparison and found a large bias in our selected Swiss sample. The account-side CERRA-Land 2025 winter run has now finished: reported MAE is 48.05 days versus 66.20 for ERA5-Land. This is an improvement but remains a large error. The detailed station files still need transferring and independent checking; we have not recalculated validated resort risk classes.
 
 ## Check progress without another download
+
+**Completed account-side run, 29 November:** the terminal now reports the full 2025 winter screening finished. See [the preliminary result and one-file handover](cerra_land_2025_preliminary_screening.md). Export with `python src/export_cerra_screening.py`; do not repeat the download just to share results. The progress/recovery commands below remain available for other or incomplete runs.
 
 Keep an existing download running. In a second terminal, use:
 
