@@ -1,5 +1,7 @@
 # Concept presentation: speaker script (10 minutes, three speakers)
 
+**Matthias's four-slide section:** [short rehearsal text, sources and plain-language explanations](matthias_concept_rehearsal.md), for slides 10, 11, 13 and 14. [Checkpoint fallback proposal](checkpoint_fallback_proposal.md). Update 29 November: Copernicus support request **SD-133706** is submitted and Open; source precision remains unresolved.
+
 **Project:** Climate Change, Snow Economics, and Ski Pass Pricing across the Alps
 **Presenters:** Luca Ricco · Lorenzo Ciafre · Matthias Gander *(names taken from the git history: **please confirm the exact spelling**; the slide set shows the full names of all three on slide 1)*
 **Course:** Data Analytics, ZHAW School of Management and Law (Dr. Mario Gellrich), HS2026
