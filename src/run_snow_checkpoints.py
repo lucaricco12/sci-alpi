@@ -1,7 +1,8 @@
 """Rebuild both Matthias checkpoints from saved inputs, without API calls."""
 from pathlib import Path
 
-from checkpoint_database import build_crosswalk, update_checkpoint_database
+from checkpoint_database import build_crosswalk, synchronise_roster_database, update_checkpoint_database
+from resort_review import build_roster
 from snow_checkpoint_figures import make_figures
 from snow_checkpoint_map import build_map
 from snow_checkpoint_models import run_models
@@ -11,6 +12,8 @@ from snow_validation import project_root
 
 def main():
     root = project_root(Path(__file__).resolve().parent)
+    build_roster(root)
+    print("SQLite coordinate refresh:", synchronise_roster_database(root), flush=True)
     results = run_models(root)
     make_figures(root, results)
     map_result = build_map(root)

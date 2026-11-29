@@ -117,7 +117,27 @@ Nearest-grid extraction does **not** correct snow depth to the station or resort
 
 ## What you can tell the group now
 
-> We completed the original model–station comparison and found a large bias in our selected Swiss sample. We checked the current CERRA-Land download options and prepared a recent-file test plus the matched station-comparison code. Current metadata supports our original study periods. The authenticated download and CERRA-Land accuracy checks are still pending account setup; we have not yet replaced the model or recalculated validated risk classes.
+> We completed the original model–station comparison and found a large bias in our selected Swiss sample. Our account-side CERRA-Land probe succeeded and the winter station download was started. Its completed comparison has not yet been imported into the repository. We have not replaced the model or recalculated validated risk classes.
+
+## Check progress without another download
+
+Keep an existing download running. In a second terminal, use:
+
+```bash
+python src/cerra_land.py --cache-status
+```
+
+This reports the noon probe and all five 2025-winter monthly files, checking each request/receipt/file hash. It needs no key, makes no API request and writes no files. A partial or mismatched cache is not counted as complete. It cannot establish the state of a remote queued job; `--queue` remains the separate read-only account check.
+
+When the local report shows **5/5** monthly files:
+
+```bash
+python src/cerra_land.py --check-winter 2025
+```
+
+This mode never imports a CDS client or submits a job, even if a file is missing. It re-inspects all five local GRIB files, checks exact validity times, physical depth units/parameter, missing values and the known packing issue, then compares complete 06 UTC seasons with the 20 station observations and the same-winter ERA5-Land baseline. It saves depths and comparisons only under ignored `data/raw/cerra_land/`. It cannot promote resort risk classes. The output includes bias, MAE and RMSE for each model; positive bias means too many model snow days. A single winter does not validate period changes.
+
+Newly started download runs print the month index, completion of each inspection and a liveness notice every 45 seconds during provider retrieval/download. The notice makes no additional request and does not guess the provider's queue state. An already-running older process will not acquire these notices just because files are pulled; do not restart it only for progress messages.
 
 ## Sources and reproducibility
 

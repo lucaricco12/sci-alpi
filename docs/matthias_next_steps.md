@@ -36,11 +36,11 @@ The 400 winters repeat 20 stations. We do not treat them as 400 independent stat
 
 ### Expanded resort inputs need review before bulk downloading
 
-The source feature file contains 300 rows but 293 distinct source URLs: 7 excess duplicate entries, across 7 URL groups. 5 groups occur under multiple countries. Current row counts are {'CH': 76, 'AT': 76, 'IT': 75, 'FR': 73}; they are not exactly 75 per country after the upstream country corrections.
+The source feature file contains 293 rows but 293 distinct source URLs: 0 excess duplicate entries, across 0 URL groups. 5 groups occur under multiple countries. Current row counts are {'AT': 75, 'IT': 74, 'CH': 73, 'FR': 71}; they are not exactly 75 per country after the upstream country corrections.
 
-The automatic audit preserves all 300 input rows. 29 rows lie outside the broad screening rectangle 43–49° N, 4–17° E. This flags possible geocoding errors or legitimate resorts outside the intended Alpine scope. Passing the rectangle does not prove Alpine membership or validate a base-area coordinate. Examples needing review include Les 3 Vallées at approximately -12.75°, 45.23°; 4 Vallées at approximately 47.51°, 3.00°. Inspect `snow_resort_input_review.csv`.
+The current automatic audit preserves all 293 repaired input rows. 20 rows lie outside the broad screening rectangle 43–49° N, 4–17° E. Passing the rectangle does not prove Alpine membership or validate a base-area coordinate. Inspect `snow_resort_input_review_current.csv`; the original 300-row identity-review snapshot remains separate.
 
-The feature and geocoding-cache coordinates differ for 1 row(s) (the original audit includes the upstream Portes du Soleil correction). Lift counts are missing in 300 rows. Source prices are missing in 2 rows although their converted-price column has filled values. These are input provenance issues, not evidence of zero lifts or observed prices. The notebook does not overwrite Lorenzo's source or feature CSVs.
+The feature and legacy geocoding-cache coordinates differ for 94 uniquely matched row(s); 8 cache matches are unavailable or ambiguous. The cache is joined by a normalised legacy name plus country because it contains no source IDs; it never overwrites the corrected positions. Differences can reflect deliberate repairs. Lift counts are missing in 1 rows. Source prices are missing in 2 rows although their converted-price column has filled values. Missing values are not evidence of zero lifts or observed prices.
 
 ### Follow-up implementation and remaining work
 
@@ -59,7 +59,7 @@ The follow-up source review, deduplicated candidate roster, alternative-model sc
 - `snow_validation_metrics.csv`: bias, MAE, RMSE, descriptive r, saturation and daily-maximum sensitivity by period.
 - `snow_station_changes.csv`: the two period means and their differences for each station.
 - `snow_validation_trend_metrics.csv`: n=20 station-change diagnostics, including the nominal p-value.
-- `snow_resort_input_review.csv`: review flags for all original feature-file rows.
+- `snow_resort_input_review_current.csv`: review flags for the repaired feature-file rows; the original identity-review snapshot is preserved.
 - `docs/figures/`: count-agreement figure, station-change figure, station/grid map and explicitly labelled original-pilot chart.
 
 ### Reproduce

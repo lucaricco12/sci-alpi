@@ -21,9 +21,9 @@ Data Analytics project, ZHAW School of Management and Law, HS2026 (Dr. Mario Gel
 
 **Why some parts are still "provisional":** an audit on 27–28 November found that the resort table contained invented rows, a fabricated hotel column, lost and wrong coordinates and an artefact lift count. It was repaired (see `docs/integration_log.md`, `data/processed/resorts_repair_audit.csv`) and, on 28 November, the Codespace steps were run: all 293 positions were checked against the source pages, hotels were counted, slope length and lifts were parsed again. Anything that cannot be verified is left **empty or flagged** (`data/processed/data_status.json`), and every notebook reads these flags. *Missing is better than invented.*
 
-### Nothing more is required in the Codespace
+### Resort collection is complete; the snow-data test is separate
 
-The data steps are done and their results are in the repository. To work on the latest version: `git pull --ff-only origin main` (if Git complains about local changes: `git stash`, then pull). The commands below are only needed to **repeat** the whole chain from scratch (for example after Matthias or Lorenzo change the input data); the order matters, because the hotel counts are computed around the stored coordinates.
+The resort collection steps are done and their results are in the repository. To work on the latest version: `git pull --ff-only https://github.com/lucaricco12/sci-alpi.git main`. Resolve any local changes before pulling. The commands below repeat resort collection; they are not a prerequisite for Matthias's saved-data notebooks or the ongoing CERRA-Land station test. The order matters because hotel counts are computed around the stored positions.
 
 ```bash
 python src/verify_resort_coordinates.py      # 1. independent check of all 293 positions (about 6 minutes)
@@ -53,9 +53,11 @@ python -m pip install -r requirements.txt
 python src/run_snow_checkpoints.py
 ```
 
-The runner adds qualified checkpoint tables to the existing SQLite database while preserving the original team tables. The pilot-ID crosswalk fixes the mismatched source identifiers. The earlier notebook `03.2_snow_analysis.ipynb` retains the full validation details.
+The runner explicitly synchronises only the SQLite roster's latitude/longitude columns with the corrected CSV, preserves all other team values, and adds qualified checkpoint tables. The pilot-ID crosswalk fixes the mismatched source identifiers. The earlier notebook `03.2_snow_analysis.ipynb` retains the full validation details. Both saved notebooks were refreshed on 29 November, with all 18 code cells evaluated and HTTP disabled.
 
-**Next snow-data test:** [CERRA-Land account setup and small download](docs/cerra_land_setup.md). Its optional workflow checks the current request schema, forecast validity times, GRIB units and packing before a matched station screening. The code is prepared; actual CERRA-Land retrieval and validation remain pending account setup.
+The SQLite refresh was verified locally, but the whole database binary is not republished in this update. Run the checkpoint runner above or choose Run All in `03.3` to apply the coordinate refresh to your local database. The coordinate audit and reproducible update code are committed.
+
+**Next snow-data test:** [CERRA-Land progress and local evaluation](docs/cerra_land_setup.md). Account-side setup and the small probe succeeded; the winter run was last seen queued for February. Its current live status and final files are not available in this repository. `python src/cerra_land.py --cache-status` checks local files without contacting CDS. Once all five months exist, `python src/cerra_land.py --check-winter 2025` evaluates them without submitting any new request. Keep an already-running download running.
 
 ## Research question
 

@@ -67,6 +67,59 @@ def table_snapshot(connection, names):
     return result
 
 
+def synchronise_roster_database(root):
+    """Explicitly refresh only roster lat/lon; preserve every other team value."""
+    root = Path(root)
+    source = root / "db/sci_alpi.db"
+    roster = pd.read_csv(root / "data/processed/resorts_snow_roster.csv").set_index("resort_id")
+    if not roster.index.is_unique or roster.index.isna().any():
+        raise ValueError("The coordinate refresh needs unique roster IDs.")
+    digest = hashlib.sha256(source.read_bytes()).hexdigest()
+    temporary = None
+    try:
+        with sqlite3.connect(f"file:{source}?mode=ro", uri=True) as conn:
+            tables = [r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")]
+            before = table_snapshot(conn, [name for name in tables if name != "resort_roster"])
+            old = pd.read_sql_query("SELECT * FROM resort_roster ORDER BY resort_id", conn).set_index("resort_id")
+            if not old.index.is_unique or set(old.index) != set(roster.index):
+                raise ValueError("SQLite and CSV roster IDs must match exactly before the coordinate refresh.")
+            roster = roster.reindex(old.index)
+            import numpy as np
+            points = roster[["latitude", "longitude"]].to_numpy(dtype=float)
+            if not np.isfinite(points).all() or not roster.latitude.between(-90, 90).all() or not roster.longitude.between(-180, 180).all():
+                raise ValueError("Invalid roster coordinates; SQLite was not changed.")
+            changed = ~np.isclose(old[["latitude", "longitude"]].to_numpy(dtype=float), points, rtol=0, atol=1e-8).all(axis=1)
+            if not changed.any():
+                return {"n_roster_positions": len(roster), "changed_positions": 0}
+            handle = tempfile.NamedTemporaryFile(prefix=".roster-sync-", suffix=".sqlite", dir=source.parent, delete=False)
+            temporary = Path(handle.name); handle.close()
+            with sqlite3.connect(temporary) as target:
+                conn.backup(target)
+        with sqlite3.connect(temporary) as conn:
+            conn.execute("PRAGMA foreign_keys=ON")
+            conn.executemany("UPDATE resort_roster SET latitude=?, longitude=? WHERE resort_id=?",
+                             [(float(row.latitude), float(row.longitude), identifier) for identifier, row in roster.loc[changed].iterrows()])
+            after = pd.read_sql_query("SELECT * FROM resort_roster ORDER BY resort_id", conn).set_index("resort_id")
+            pd.testing.assert_frame_equal(old.drop(columns=["latitude", "longitude"]), after.drop(columns=["latitude", "longitude"]))
+            np.testing.assert_allclose(after[["latitude", "longitude"]], points, rtol=0, atol=1e-8)
+            if table_snapshot(conn, [name for name in tables if name != "resort_roster"]) != before:
+                raise ValueError("A non-roster table changed during the coordinate refresh.")
+            if conn.execute("PRAGMA foreign_key_check").fetchall():
+                raise ValueError("Foreign-key violation; original SQLite retained.")
+            conn.commit()
+        if hashlib.sha256(source.read_bytes()).hexdigest() != digest:
+            raise RuntimeError("SQLite changed concurrently; refusing to replace it.")
+        temporary.replace(source)
+        audit = roster.loc[changed, ["latitude", "longitude"]].copy()
+        audit["previous_sqlite_latitude"] = old.loc[changed, "latitude"]
+        audit["previous_sqlite_longitude"] = old.loc[changed, "longitude"]
+        audit.reset_index().to_csv(root / "data/processed/snow_roster_database_sync_audit.csv", index=False)
+        return {"n_roster_positions": len(roster), "changed_positions": int(changed.sum())}
+    finally:
+        if temporary is not None and temporary.exists():
+            temporary.unlink()
+
+
 def update_checkpoint_database(root, crosswalk):
     root = Path(root)
     source = root / "db/sci_alpi.db"

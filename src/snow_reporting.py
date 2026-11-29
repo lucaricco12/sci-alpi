@@ -25,6 +25,8 @@ def audit_resorts(root):
     audit["duplicate_url"] = audit.url.duplicated(keep=False)
     country_counts = audit.groupby("url").country.nunique()
     audit["cross_border_url"] = audit.url.map(country_counts).gt(1)
+    if "country_memberships" in frame:
+        audit["cross_border_url"] |= frame.country_memberships.fillna("").str.contains(";", regex=False)
     audit["outside_alpine_screening_box"] = ~audit.latitude.between(43, 49) | ~audit.longitude.between(4, 17)
     audit["missing_coordinates"] = audit[["latitude", "longitude"]].isna().any(axis=1)
     audit["invalid_elevation_range"] = ~(audit.elevation_base_m.ge(0) & audit.elevation_top_m.gt(audit.elevation_base_m))
@@ -32,13 +34,26 @@ def audit_resorts(root):
     audit["missing_source_price"] = frame.price_day_raw.isna()
     cache_path = Path(root) / "data/processed/resorts_geocoded_cache.csv"
     cached = pd.read_csv(cache_path)
-    if len(cached) != len(frame) or not cached.resort_name.equals(frame.resort_name):
-        raise ValueError("Geocoding cache rows no longer align with features; review the cache join.")
-    audit["cache_coordinate_differs"] = ~(np.isclose(frame.latitude, cached.latitude) & np.isclose(frame.longitude, cached.longitude))
+    # The legacy cache has no source IDs and still contains 300 rows. It is
+    # diagnostic evidence only, never a replacement for repaired coordinates.
+    def name_key(values):
+        return values.astype(str).str.replace("\u200b", "", regex=False).str.strip()
+    cached["name_key"] = name_key(cached.resort_name)
+    keys = ["name_key", "country"]
+    positions = cached[keys + ["latitude", "longitude"]].drop_duplicates()
+    ambiguous = positions.duplicated(keys, keep=False)
+    unambiguous = positions.loc[~ambiguous].rename(columns={"latitude": "cache_latitude", "longitude": "cache_longitude"})
+    selected = pd.DataFrame({"name_key": name_key(frame.resort_name), "country": frame.country}).merge(
+        unambiguous, on=keys, how="left", validate="many_to_one")
+    audit["cache_coordinate_available"] = selected[["cache_latitude", "cache_longitude"]].notna().all(axis=1)
+    audit["cache_coordinate_differs"] = audit.cache_coordinate_available & ~(
+        np.isclose(frame.latitude, selected.cache_latitude) & np.isclose(frame.longitude, selected.cache_longitude))
+    audit["cache_match_status"] = np.where(audit.cache_coordinate_available, "unique_name_and_country_match", "unmatched_or_ambiguous")
     flags = ["duplicate_url", "cross_border_url", "outside_alpine_screening_box", "missing_coordinates", "invalid_elevation_range", "cache_coordinate_differs"]
     audit["review_reasons"] = ["; ".join(c for c in flags if row[c]) for _, row in audit.iterrows()]
     audit["requires_location_or_identity_review"] = audit[flags].any(axis=1)
-    audit.to_csv(Path(root) / "data/processed/snow_resort_input_review.csv", index=False)
+    # Preserve the original 300-row identity-review input used by build_roster.
+    audit.to_csv(Path(root) / "data/processed/snow_resort_input_review_current.csv", index=False)
     return audit
 
 
@@ -178,9 +193,9 @@ The 400 winters repeat 20 stations. We do not treat them as 400 independent stat
 
 The source feature file contains {n} rows but {unique} distinct source URLs: {n-unique} excess duplicate entries, across {int(audit.loc[audit.duplicate_url,'url'].nunique())} URL groups. {int(audit.loc[audit.cross_border_url,'url'].nunique())} groups occur under multiple countries. Current row counts are {countries}; they are not exactly 75 per country after the upstream country corrections.
 
-The automatic audit preserves all {n} input rows. {int(audit.outside_alpine_screening_box.sum())} rows lie outside the broad screening rectangle 43–49° N, 4–17° E. This flags possible geocoding errors or legitimate resorts outside the intended Alpine scope. Passing the rectangle does not prove Alpine membership or validate a base-area coordinate. {examples_text}Inspect `snow_resort_input_review.csv`.
+The current automatic audit preserves all {n} repaired input rows. {int(audit.outside_alpine_screening_box.sum())} rows lie outside the broad screening rectangle 43–49° N, 4–17° E. Passing the rectangle does not prove Alpine membership or validate a base-area coordinate. {examples_text}Inspect `snow_resort_input_review_current.csv`; the original 300-row identity-review snapshot remains separate.
 
-The feature and geocoding-cache coordinates differ for {int(audit.cache_coordinate_differs.sum())} row(s) (the original audit includes the upstream Portes du Soleil correction). Lift counts are missing in {int(audit.missing_lifts.sum())} rows. Source prices are missing in {int(audit.missing_source_price.sum())} rows although their converted-price column has filled values. These are input provenance issues, not evidence of zero lifts or observed prices. The notebook does not overwrite Lorenzo's source or feature CSVs.
+The feature and legacy geocoding-cache coordinates differ for {int(audit.cache_coordinate_differs.sum())} uniquely matched row(s); {int((~audit.cache_coordinate_available).sum())} cache matches are unavailable or ambiguous. The cache is joined by a normalised legacy name plus country because it contains no source IDs; it never overwrites the corrected positions. Differences can reflect deliberate repairs. Lift counts are missing in {int(audit.missing_lifts.sum())} rows. Source prices are missing in {int(audit.missing_source_price.sum())} rows although their converted-price column has filled values. Missing values are not evidence of zero lifts or observed prices.
 
 ### Follow-up implementation and remaining work
 
@@ -199,7 +214,7 @@ The follow-up source review, deduplicated candidate roster, alternative-model sc
 - `snow_validation_metrics.csv`: bias, MAE, RMSE, descriptive r, saturation and daily-maximum sensitivity by period.
 - `snow_station_changes.csv`: the two period means and their differences for each station.
 - `snow_validation_trend_metrics.csv`: n=20 station-change diagnostics, including the nominal p-value.
-- `snow_resort_input_review.csv`: review flags for all original feature-file rows.
+- `snow_resort_input_review_current.csv`: review flags for the repaired feature-file rows; the original identity-review snapshot is preserved.
 - `docs/figures/`: count-agreement figure, station-change figure, station/grid map and explicitly labelled original-pilot chart.
 
 ### Reproduce
