@@ -13,6 +13,8 @@ import importlib.util
 import itertools
 import json
 import os
+import threading
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 from types import SimpleNamespace
@@ -151,19 +153,51 @@ def file_hash(path):
         return hashlib.file_digest(source, "sha256").hexdigest()
 
 
-def download_request(root, request):
-    """Retain request/hash, reuse verified files, and never change published tables."""
+def cache_target(root, request):
     identity = hashlib.sha256(json.dumps({"dataset": DATASET, "request": request}, sort_keys=True).encode()).hexdigest()[:20]
-    folder = Path(root) / "data/raw/cerra_land"
-    target = folder / f"{identity}.grib"
+    return Path(root) / "data/raw/cerra_land" / f"{identity}.grib"
+
+
+def cache_status(root, winter=2025):
+    """Inspect local file/receipt integrity only; no credentials or API calls."""
+    requests = [("noon probe", build_plan(root)["probe_request"])] + [
+        (item["calendar_month"], item["request"]) for item in monthly_requests(winter)]
+    lines = [f"LOCAL CERRA-Land files for winter ending {winter}. No API request is made."]
+    complete = 0
+    for index, (label, request) in enumerate(requests):
+        try:
+            download_request(root, request, cached_only=True)
+            state = "file + request + response hash agree"
+            complete += index > 0
+        except FileNotFoundError:
+            target = cache_target(root, request)
+            state = "partial file present; not yet verified" if target.with_suffix(".part").exists() else "not downloaded here"
+        except (ValueError, OSError) as error:
+            state = "cache needs inspection: " + str(error)
+        lines.append(f"{label}: {state}")
+    lines.append(f"Complete monthly cache files: {complete}/5.")
+    if complete == 5:
+        lines.append(f"Next: python src/cerra_land.py --check-winter {winter} (reads existing files only).")
+    else:
+        lines.append("This local check cannot tell whether CDS has queued/running jobs. Keep an existing download running; use --queue in another terminal to inspect remote jobs.")
+    lines.append("File integrity alone does not establish snow-model accuracy.")
+    return "\n".join(lines)
+
+
+def download_request(root, request, cached_only=False):
+    """Retain request/hash, reuse verified files, and never change published tables."""
+    target = cache_target(root, request)
+    folder = target.parent
     receipt = target.with_suffix(".json")
     if target.exists() or receipt.exists():
         if not target.is_file() or not receipt.is_file():
             raise ValueError("Incomplete CERRA-Land cache pair; inspect it before retrying.")
         saved = json.loads(receipt.read_text())
-        if saved.get("dataset") != DATASET or saved.get("request") != request or saved.get("response_sha256") != file_hash(target):
+        if not isinstance(saved, dict) or target.stat().st_size == 0 or saved.get("dataset") != DATASET or saved.get("request") != request or saved.get("response_sha256") != file_hash(target):
             raise ValueError("CERRA-Land cached request or response hash does not match.")
         return target
+    if cached_only:
+        raise FileNotFoundError("Required CERRA-Land file is not downloaded here. No new request was submitted.")
     if not (os.environ.get("CDSAPI_KEY") or (Path.home() / ".cdsapirc").is_file()):
         raise RuntimeError("No private CDS credentials configured. Follow docs/cerra_land_setup.md; never paste a token into chat or GitHub.")
     try:
@@ -177,11 +211,21 @@ def download_request(root, request):
     folder.mkdir(parents=True, exist_ok=True)
     partial = target.with_suffix(".part")
     client = None
+    stopped = threading.Event()
+    started = time.monotonic()
+    def waiting_notice():
+        while not stopped.wait(45):
+            elapsed = int(time.monotonic() - started)
+            print(f"Still waiting for the CDS retrieval/download ({elapsed // 60} min {elapsed % 60} sec). No extra request has been submitted by this notice.", flush=True)
     try:
         client = cdsapi.Client(**options)
+        threading.Thread(target=waiting_notice, daemon=True).start()
+        print("Waiting for CDS retrieval/download; progress notices appear every 45 seconds.", flush=True)
         client.retrieve(DATASET, request, str(partial))
     except Exception as error:
         raise RuntimeError(retrieval_error(error, secret_values=(key, getattr(client, "key", None)))) from None
+    finally:
+        stopped.set()
     if not partial.is_file() or partial.stat().st_size == 0:
         raise ValueError("CDS returned no non-empty file.")
     partial.replace(target)
@@ -304,6 +348,8 @@ def main():
     group.add_argument("--last-error", action="store_true", help="Read the latest existing failed CERRA-Land job without submitting or downloading.")
     group.add_argument("--queue", action="store_true", help="Read active selections, flag exact duplicates and compare against the inspected probe cache; no cancellations or downloads.")
     group.add_argument("--download-winter", type=int, choices=WINTERS, help="After the probe, download five months at 06 UTC and screen 20 stations.")
+    group.add_argument("--cache-status", action="store_true", help="Inspect local 2025-winter cache files without credentials or any network request.")
+    group.add_argument("--check-winter", type=int, choices=WINTERS, help="Evaluate a winter from already downloaded files only; never submit a request.")
     args = parser.parse_args()
     root = project_root(Path(__file__).resolve().parent)
     if args.last_error or args.queue:
@@ -314,15 +360,22 @@ def main():
             parser.exit(2, str(error) + "\n")
         return
     plan = build_plan(root)
+    if args.cache_status:
+        print(cache_status(root))
+        return
     if args.status:
         print("Private CDS configuration present:", bool(os.environ.get("CDSAPI_KEY") or (Path.home() / ".cdsapirc").is_file()))
         for module in ("cdsapi", "eccodes"):
             print(f"{module} installed:", importlib.util.find_spec(module) is not None)
         print("CERRA-Land catalogue/form supports every target request; actual retrieval and model validation remain pending.")
         return
-    (root / "data/config/cerra_land_plan.json").write_text(json.dumps(plan, indent=2) + "\n")
-    print("Prepared CERRA-Land: 1 recent-day noon probe, 10 pilot-month and 100 full-validation month requests.")
-    if not args.probe and args.download_winter is None:
+    if args.check_winter is None:
+        (root / "data/config/cerra_land_plan.json").write_text(json.dumps(plan, indent=2) + "\n")
+    if args.check_winter is not None:
+        print("Cached CERRA-Land evaluation only. No API request will be submitted.", flush=True)
+    else:
+        print("Prepared CERRA-Land: 1 recent-day noon probe, 10 pilot-month and 100 full-validation month requests.")
+    if not args.probe and args.download_winter is None and args.check_winter is None:
         print("No download started. Next: read docs/cerra_land_setup.md, configure your account, then --probe.")
         return
     try:
@@ -330,27 +383,30 @@ def main():
             raise RuntimeError("Install requirements-cerra-land.txt before requesting files.")
         stations = load_observations(root).drop_duplicates("station_id").reset_index(drop=True)
         cache = {}
-        print("Checking one recent field before any winter download. CDS requests may queue.", flush=True)
-        path = download_request(root, plan["probe_request"])
-        preview = inspect_grib(path, plan["probe_request"], stations, cache)
-        print(preview[["station_id", "snow_depth_m", "grid_distance_km"]].to_string(index=False))
-        if args.download_winter is not None:
+        if args.check_winter is None:
+            print("Checking one recent field before any winter download. CDS requests may queue.", flush=True)
+            path = download_request(root, plan["probe_request"])
+            preview = inspect_grib(path, plan["probe_request"], stations, cache)
+            print(preview[["station_id", "snow_depth_m", "grid_distance_km"]].to_string(index=False))
+        winter = args.check_winter if args.check_winter is not None else args.download_winter
+        if winter is not None:
             panels = []
-            for item in monthly_requests(args.download_winter):
-                print("Checking", item["calendar_month"], flush=True)
-                path = download_request(root, item["request"])
+            for index, item in enumerate(monthly_requests(winter), 1):
+                print(f"Month {index}/5: {item['calendar_month']} — {'cached files only' if args.check_winter is not None else 'reuse cache or retrieve'}", flush=True)
+                path = download_request(root, item["request"], cached_only=args.check_winter is not None)
                 panels.append(inspect_grib(path, item["request"], stations, cache))
+                print(f"Month {index}/5 inspected: {len(panels[-1])} station-day values.", flush=True)
             daily = pd.concat(panels, ignore_index=True)
-            comparison = compare_winter(root, daily, args.download_winter)
+            comparison = compare_winter(root, daily, winter)
             folder = root / "data/raw/cerra_land"
-            daily.to_csv(folder / f"winter_{args.download_winter}_station_depths.csv", index=False)
-            comparison.to_csv(folder / f"winter_{args.download_winter}_station_comparison.csv", index=False)
+            daily.to_csv(folder / f"winter_{winter}_station_depths.csv", index=False)
+            comparison.to_csv(folder / f"winter_{winter}_station_comparison.csv", index=False)
             for model in ("cerra_land", "era5_land"):
                 error = comparison[f"{model}_error_days"]
                 print(f"{model}: {len(error)} stations, bias {error.mean():.2f}, MAE {error.abs().mean():.2f}, RMSE {np.sqrt(np.mean(error**2)):.2f} days")
             print("Screening saved in data/raw/cerra_land/. One winter cannot validate long-term changes or risk classes.")
         print("File checks passed. This does not establish model accuracy or snow depth at the exact station elevation.")
-    except (RuntimeError, ValueError) as error:
+    except (RuntimeError, ValueError, FileNotFoundError) as error:
         parser.exit(2, str(error) + "\n")
 
 

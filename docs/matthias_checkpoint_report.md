@@ -62,7 +62,7 @@ These tests use one value per station (n=20), not 400 independent locations. Pea
 
 Open [the standalone interactive map](ski_resorts_closures_map.html) after downloading it, or run the new notebook to view it. Leaflet/jQuery are bundled and the default outlines do not require a tile service.
 
-- 275 Alpine candidate areas are shown. The 24 study locations were checked against listed Skiresort lift-access points; some other candidate geocodes still need review. An access-point location does not certify snow depth at the minimum ski elevation.
+- 275 Alpine candidate areas are shown using the repaired roster. The 24 model-study locations retain their independent source-reviewed extraction points, so plotted model results remain paired with the locations actually queried. Coordinate review does not certify snow depth at the minimum ski elevation. Six further scope flags remain pending the group's decision.
 - **181/184 extracted closure records** have approximate municipality/locality positions. The remaining 3 ambiguous records are retained in `closure_locations_unresolved.csv` and are not plotted. Search aliases and their reasons are explicit; source municipality wording is preserved.
 - Purple/brown points represent abandoned/temporarily closed facilities. Several facilities may share a municipality point. Positions identify municipalities/localities, not individual lift GPS coordinates.
 - The closure table is the group's **184-record extracted sample**, not a complete census of Italian closures. It includes places outside the Alps, shown in the interactive map.
@@ -79,9 +79,11 @@ All 10 original pilot entries now have a documented current canonical ID, coveri
 | pilot entries to canonical area IDs | 10 | 10 | 0 | 9 | Zermatt and Cervinia remain two gateways of one connected area |
 | model reference areas to canonical roster | 24 | 24 | 0 | 24 | one summary per source area; unvalidated snow model |
 
-New tables in `db/sci_alpi.db` have the `checkpoint_` prefix, plus `pilot_resort_id_crosswalk`. Original team tables are preserved. The 24 model summaries join one-to-one to `resort_roster`; do not join them naively to duplicate price-market rows. `checkpoint_data_quality` records the limits. No validated `risk_class` was generated and no original snow table was silently replaced.
+New tables in `db/sci_alpi.db` have the `checkpoint_` prefix, plus `pilot_resort_id_crosswalk`. Before checkpoint integration, an explicit audited step synchronises only `resort_roster.latitude` and `.longitude` with the repaired CSV; all other team values and tables are preserved. The 24 model summaries join one-to-one to `resort_roster`. `checkpoint_data_quality` records the limits. No validated `risk_class` was generated and no original snow table was silently replaced.
 
-The notebook displays SQLite JOIN/GROUP BY results. The new CSVs and qualified SQLite tables are documented for Luca's PostgreSQL handover; the existing PostgreSQL loader has not been extended or tested for these additional tables here. Lorenzo's missing lift counts / snowmaking values and the team's exchange-rate decision remain separate tasks in Luca's latest summary.
+The coordinate refresh was verified in the local analysis workspace, but this update does not republish the complete database binary. Run the checkpoint runner or Run All in `03.3` to refresh your local SQLite copy; the update code and coordinate-only audit are in the repository.
+
+The notebook displays SQLite JOIN/GROUP BY results. The qualified checkpoint tables and latest roster positions still need loading into a running PostgreSQL instance through Luca's workflow; that live instance has not been refreshed here. Resort repairs and verified hotel/slope/lift inputs are documented in `integration_log.md`. The exchange-rate decision remains open.
 
 ## Reproduction and remaining scientific limits
 
@@ -91,7 +93,7 @@ Download commands are explicit and cached: `python src/checkpoint_sample.py --pr
 
 A metadata screen of the ECA&D snow archive found no Italian station above 1,000 m that spanned both target endpoints in the reviewed catalogue. We did not silently shorten 2016–2025 to fit the alternative archive. This endpoint screen is not itself a daily-completeness validation. Audit: `alternative_station_coverage_audit.csv`.
 
-Direct CERRA retrieval remains prepared but untested without a CDS account/key and dataset-licence acceptance. The public CERRA probe is missing winter 2025. Even a newer product needs matched validation before interpreting country effects or risk labels. The original full-resort scientific conclusions therefore remain open despite the completed checkpoint analysis workflow.
+CERRA and CERRA-Land are separate products. The earlier Open-Meteo CERRA test lacked winter 2025. The CERRA-Land CDS account-side probe has since succeeded, and a 2025-winter station download was started; its final result has not been imported into this checkout. The current public repository therefore does not establish CERRA-Land accuracy or full-period trends. A one-winter screening must precede broader validation, and the original full-resort scientific conclusions remain open.
 
 ## Sources
 

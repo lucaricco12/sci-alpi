@@ -163,13 +163,12 @@ def build_map(root):
         <div style="display:flex;justify-content:space-between"><span>{-limit:.1f}</span><span>0</span><span>{limit:.1f}</span></div>
         Blue = more recent days · Red = fewer.<br>Other layers use separate symbols.</div>'''
     m.get_root().html.add_child(folium.Element(legend))
-    checked = resorts.coordinate_method.eq("source_first_listed_lift_access").sum()
     panel = f'''<div style="position:fixed;bottom:36px;left:14px;z-index:9999;background:white;padding:13px 16px;
         max-width:365px;font:13px/1.45 Arial,sans-serif;border:1px solid #ccd5da;border-radius:7px;box-shadow:0 2px 9px #0002">
         <strong style="font-size:17px">SCI · Snow and ski-area locations</strong><br>
         Winters ending 1986–1995 versus 2016–2025.<br>
         <strong>Model layer: exploratory, not validated resort risk.</strong><br>
-        {len(resorts)} candidate areas; {int(checked)} checked access points; {len(resorts)-int(checked)} other geocodes need review.<br>
+        {len(resorts)} candidate areas from the repaired roster; 24 model points retain their own source-reviewed extraction positions. Six scope flags remain pending agreement.<br>
         Closures: {len(located)}/{len(closures)} extracted records located approximately; {len(unresolved)} unresolved and not plotted.<br>
         This is the 184-record extracted sample, not a complete census of Italian closures.<br>
         <span style="color:#762A83">●</span> Abandoned &nbsp; <span style="color:#9A651B">●</span> Temporarily closed<br>
@@ -206,7 +205,7 @@ def static_map(root, geometry, resorts, sample, closures, colors):
     ax.set_aspect(1/np.cos(np.radians(46)))
     ax.set_title("Study locations and extracted closure records", loc="left", fontsize=16, fontweight="bold", pad=16)
     ax.legend(loc="upper left", framealpha=.95, fontsize=9)
-    fig.text(.08, .055, "Coloured reference points show unvalidated model loss; red = fewer recent snow days. Gray geocodes include unreviewed locations.", fontsize=9)
+    fig.text(.08, .055, "Coloured points: unvalidated model loss (red = fewer recent days). Gray points: candidates; six scope flags remain.", fontsize=9)
     fig.text(.08, .03, "Closures are approximate municipality positions. The interactive map includes all located Italian entries and exact source notes.", fontsize=9)
     fig.text(.08, .008, "Sources: Skiresort / Open-Meteo / Legambiente / OpenStreetMap / Natural Earth · Full methods: docs/matthias_checkpoint_report.md", fontsize=8)
     fig.tight_layout(rect=(.03, .08, .98, .98))

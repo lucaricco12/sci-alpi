@@ -47,7 +47,7 @@ We have not identified every physical cause of the model errors. These checks ru
 
 ## What remains for the original four-country study?
 
-The follow-up now has a separate 293-area climate roster, with one row per source URL. All 33 flagged identities (40 original rows) were checked against source access pages. Eighteen areas are outside the Alps and are excluded from the 275-area candidate set. Five cross-border areas have their own category. The other 260 identities have not been individually rechecked, and the listed access points are not certified minimum-elevation snow sites. Lorenzo's original rows are preserved. See [the expansion status](snow_expansion_status.md).
+The follow-up has a separate 293-area climate roster, with one row per source URL. Luca's repair and access-point verification now cover all 293 positions; Matthias's roster takes the repaired coordinates, retaining original geocodes and a 23-position correction audit. Eighteen historical exclusions leave 275 candidates; the feature analysis set additionally flags six non-Alpine areas, leaving 269 pending agreement on scope. Five already recognised cross-border areas have their own category; two additional border-country discrepancies remain a group decision. Access-point checks do not certify minimum-elevation snow sites. See [the coordinate handover](matthias_coordinate_handover.md).
 
 After the snow method and locations are agreed, the remaining work is to expand the download, compare countries and elevations, and connect the snow results to the price and closure analyses. The original four-country conclusions remain open; we have not silently changed the research question to Switzerland alone.
 

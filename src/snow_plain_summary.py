@@ -121,7 +121,7 @@ We have not identified every physical cause of the model errors. These checks ru
 
 ## What remains for the original four-country study?
 
-The follow-up now has a separate 293-area climate roster, with one row per source URL. All 33 flagged identities (40 original rows) were checked against source access pages. Eighteen areas are outside the Alps and are excluded from the 275-area candidate set. Five cross-border areas have their own category. The other 260 identities have not been individually rechecked, and the listed access points are not certified minimum-elevation snow sites. Lorenzo's original rows are preserved. See [the expansion status](snow_expansion_status.md).
+The follow-up has a separate 293-area climate roster, with one row per source URL. Luca's repair and access-point verification now cover all 293 positions; Matthias's roster takes the repaired coordinates, retaining original geocodes and a 23-position correction audit. Eighteen historical exclusions leave 275 candidates; the feature analysis set additionally flags six non-Alpine areas, leaving 269 pending agreement on scope. Five already recognised cross-border areas have their own category; two additional border-country discrepancies remain a group decision. Access-point checks do not certify minimum-elevation snow sites. See [the coordinate handover](matthias_coordinate_handover.md).
 
 After the snow method and locations are agreed, the remaining work is to expand the download, compare countries and elevations, and connect the snow results to the price and closure analyses. The original four-country conclusions remain open; we have not silently changed the research question to Switzerland alone.
 
@@ -169,7 +169,7 @@ The model counts much more snow than the stations measure, and it shows little o
 
 ## What comes next
 
-The original project covers four countries. We have cleaned up the flagged resort identities and prepared a separate candidate roster. We still need a suitable snow method for the full comparison and further location checks. A small CERRA test improves on ERA5-Land but still has substantial errors; its public API is missing the recent years we need. The [expansion status](snow_expansion_status.md) explains the next data step. The current measured result covers **20 selected Swiss stations above 1,000 m**, not all Alpine resorts. Station-history changes remain a limitation; these are not certified homogenised climate records.
+The original project covers four countries. The repaired resort coordinates are ready, while scope and cross-border rules still need group agreement. The earlier Open-Meteo CERRA test and the newer CDS CERRA-Land download are different products. The CERRA-Land account-side probe succeeded and a winter download was started, but its complete station comparison has not been imported into the repository. We therefore do not yet claim CERRA-Land accuracy or validated resort risk. The current measured result covers **20 selected Swiss stations above 1,000 m**, not all Alpine resorts. Station-history changes remain a limitation; these are not certified homogenised climate records.
 
 The code, tables and charts are prepared. Open `notebooks/03.2_snow_analysis.ipynb` on the main branch and choose Run All to view the saved results. The details and source links are in [the method check](snow_method_check.md) and [the full validation](matthias_next_steps.md).
 """
