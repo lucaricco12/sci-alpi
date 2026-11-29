@@ -120,7 +120,7 @@ sci-alpi/
 ├── db/               # SQLite database sci_alpi.db (rebuilt by notebook 05)
 ├── notebooks/        # 01 … 08, see the table at the top
 ├── src/              # scripts: scraping parser, hotel download, coordinate verification, Matthias's snow workflow
-├── tests/            # python -m pytest (119 passed and 8 skipped tests, including data-integrity tests)
+├── tests/            # python -m pytest (126 passed and 9 skipped tests, including data-integrity tests)
 ├── docs/             # ai_log.md, data_dictionary.md, integration_log.md, figures/, Matthias's reports
 ├── requirements.txt
 └── README.md
