@@ -1,0 +1,30 @@
+{
+  "archive_sha256": "11b98f9ab6691f03eb3d3ca1c46ed79600480d68af1bbfbc06c3760722be0c20",
+  "comparison_results": {
+    "cerra_better": 10,
+    "cerra_worse": 2,
+    "tie": 8
+  },
+  "daily_counts_and_error_metrics_recomputed": true,
+  "decision": "hold_bulk_resort_or_trend_use_pending_precision_and_siting_review",
+  "grid_elevation_verified": false,
+  "handover_hashes_and_reference_files_verified": true,
+  "n_stations": 20,
+  "precision": {
+    "coarse_lattice_flag": true,
+    "fraction_on_0_125m_lattice": 1.0,
+    "interpretation": "Observed spacing is a diagnostic, not proof of the provider issue or its cause.",
+    "maximum_depth_m": 2.125,
+    "minimum_depth_m": 0.0,
+    "smallest_qualifying_depth_m": 0.375,
+    "unique_depths": 18
+  },
+  "raw_grib_redecoded_here": false,
+  "retained_bits_per_value": [
+    24
+  ],
+  "retained_header_count": 136,
+  "station_days": 2720,
+  "validated_for_resort_risk_or_trends": false,
+  "winter_ending": 2025
+}

@@ -93,7 +93,7 @@ Download commands are explicit and cached: `python src/checkpoint_sample.py --pr
 
 A metadata screen of the ECA&D snow archive found no Italian station above 1,000 m that spanned both target endpoints in the reviewed catalogue. We did not silently shorten 2016–2025 to fit the alternative archive. This endpoint screen is not itself a daily-completeness validation. Audit: `alternative_station_coverage_audit.csv`.
 
-CERRA and CERRA-Land are separate products. The earlier Open-Meteo CERRA test lacked winter 2025. The CERRA-Land CDS account-side probe has since succeeded, and a 2025-winter station download was started; its final result has not been imported into this checkout. The current public repository therefore does not establish CERRA-Land accuracy or full-period trends. A one-winter screening must precede broader validation, and the original full-resort scientific conclusions remain open.
+CERRA and CERRA-Land are separate products. The earlier Open-Meteo CERRA test lacked winter 2025. The completed 2025 CERRA-Land handover now reproduces from all 2,720 daily records at 20 Swiss stations. MAE is 48.05 days versus 66.20 for the same-winter ERA5-Land baseline. That is a one-winter quality result, not validation of 20-winter trends or resort risk. A 12.5 cm depth lattice is flagged despite 24-bit retained headers; its cause still needs checking. See [the verified station review](cerra_land_2025_station_review.md). The ZIP retains headers/hashes, not raw GRIB fields, so raw decoding has not been independently repeated here. The original full-resort scientific conclusions remain open.
 
 ## Sources
 

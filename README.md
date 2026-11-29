@@ -53,7 +53,7 @@ Status: proposed by Luca and Claude; Lorenzo and Matthias still have to confirm.
 
 ## Matthias's November 25 / December 2 checkpoints
 
-**CERRA-Land update, 29 November:** Matthias's terminal reports a completed 2025-winter station screening: MAE 48.05 days versus 66.20 for ERA5-Land. This is a preliminary one-winter Swiss result, not full-resort validation. [Read the result and export the small handover](docs/cerra_land_2025_preliminary_screening.md); no further download is needed before reviewing those station-level files.
+**CERRA-Land update, 29 November:** the handover is imported and all 2,720 daily records reproduce the 20-station screening: MAE 48.05 days versus 66.20 for ERA5-Land; 10 stations better, 2 worse, 8 tied. All supplied depths lie on 12.5 cm steps, despite retained 24-bit headers. [Read the verified station review](docs/cerra_land_2025_station_review.md), also included in notebook `03.3`. This is a completed one-winter quality result; full-resort risk and decade changes remain unvalidated.
 
 Open **[notebooks/03.3_matthias_checkpoints.ipynb](notebooks/03.3_matthias_checkpoints.ipynb)** and choose **Run All**. It uses saved inputs and shows the exploration, regressions, station checks, map and database handover. No API download is needed by default.
 
@@ -66,11 +66,11 @@ python -m pip install -r requirements.txt
 python src/run_snow_checkpoints.py
 ```
 
-The runner explicitly synchronises only the SQLite roster's latitude/longitude columns with the corrected CSV, preserves all other team values, and adds qualified checkpoint tables. The pilot-ID crosswalk fixes the mismatched source identifiers. The earlier notebook `03.2_snow_analysis.ipynb` retains the full validation details. Both saved notebooks were refreshed on 29 November, with all 18 code cells evaluated and HTTP disabled.
+The runner explicitly synchronises only the SQLite roster's latitude/longitude columns with the corrected CSV, preserves all other team values, and adds qualified checkpoint tables. The pilot-ID crosswalk fixes the mismatched source identifiers. The earlier nine-cell notebook `03.2_snow_analysis.ipynb` retains the full validation details. The checkpoint notebook `03.3` now has 10 evaluated code cells, including the imported CERRA review; HTTP was disabled during verification.
 
 The SQLite refresh was verified locally, but the whole database binary is not republished in this update. Run the checkpoint runner above or choose Run All in `03.3` to apply the coordinate refresh to your local database. The coordinate audit and reproducible update code are committed.
 
-**Next snow-data step:** the account-side 2025-winter screening has now finished. [Review the preliminary result and export the small handover](docs/cerra_land_2025_preliminary_screening.md) so its station-level tables can be checked independently. The screenshot reports improved but still large errors; full-resort risk and decade comparisons remain unvalidated. [Recovery and local-evaluation commands](docs/cerra_land_setup.md) remain available for incomplete runs and require no repeat download merely to share completed results.
+**Next snow-data step:** hold bulk downloads while reviewing precision and station/grid representation. In the Codespace, `python src/audit_cerra_packing.py` reads the first field of each existing monthly GRIB file and compares full-array decoding, point decoding and saved station values; it submits no request. `python src/cerra_screening_analysis.py` rebuilds the imported-table review offline without GRIB files. [Recovery/export commands](docs/cerra_land_setup.md) remain available for other runs.
 
 ## Research question
 

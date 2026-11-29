@@ -1,5 +1,7 @@
 # CERRA-Land: first complete winter screening
 
+**Update:** Matthias's ZIP has now been imported and the detailed calculations independently reproduced. Read [the verified station review](cerra_land_2025_station_review.md). The screenshot-only account below is retained as the earlier evidence record; the new review also flags coarse depth values.
+
 29 November 2026. **Preliminary account-side result, not a validated full-resort snow product.**
 
 Matthias's terminal screenshot reports that the December 2024–15 April 2025 run finished, all five monthly files were inspected, and the 20-station comparison was saved. The CERRA-Land daily table and station comparison have not yet been transferred to this repository checkout, so the CERRA figures below are transcribed from that output rather than independently recomputed here.

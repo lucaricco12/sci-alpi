@@ -1,5 +1,6 @@
 """A readable checkpoint handover generated from the computed outputs."""
 from pathlib import Path
+import json
 
 import pandas as pd
 
@@ -38,6 +39,15 @@ def write_report(root, results, map_result, join_audit):
     tests_display = station_tests[["comparison", "method", "n_station_units", "statistic", "p_value_nominal"]]
     periods = measured[["observed_days_past", "observed_days_recent", "observed_lost_days", "model_lost_days"]].mean()
     source_metrics = pd.read_csv(data / "snow_validation_metrics.csv").set_index("period").loc["all"]
+    cerra_update = "CERRA-Land's detailed station tables have not been imported here; no accuracy or resort-risk conclusion is established."
+    if (data / "cerra_land_2025_quality_audit.json").is_file():
+        quality = json.loads((data / "cerra_land_2025_quality_audit.json").read_text())
+        land = pd.read_csv(data / "cerra_land_2025_metrics.csv").set_index("model")
+        precision_note = " A 12.5 cm depth lattice is flagged despite 24-bit retained headers; its cause still needs checking." if quality["precision"]["coarse_lattice_flag"] else ""
+        cerra_update = (f"The completed 2025 CERRA-Land handover now reproduces from all {quality['station_days']:,} daily records at 20 Swiss stations. "
+                        f"MAE is {land.loc['cerra_land','mae_days']:.2f} days versus {land.loc['era5_land','mae_days']:.2f} for the same-winter ERA5-Land baseline. "
+                        f"That is a one-winter quality result, not validation of 20-winter trends or resort risk.{precision_note} "
+                        "See [the verified station review](cerra_land_2025_station_review.md). The ZIP retains headers/hashes, not raw GRIB fields, so raw decoding has not been independently repeated here.")
     text = f'''# Matthias's November 25 and December 2 checkpoint work
 
 ## What is ready
@@ -120,7 +130,7 @@ Download commands are explicit and cached: `python src/checkpoint_sample.py --pr
 
 A metadata screen of the ECA&D snow archive found no Italian station above 1,000 m that spanned both target endpoints in the reviewed catalogue. We did not silently shorten 2016–2025 to fit the alternative archive. This endpoint screen is not itself a daily-completeness validation. Audit: `alternative_station_coverage_audit.csv`.
 
-CERRA and CERRA-Land are separate products. The earlier Open-Meteo CERRA test lacked winter 2025. The CERRA-Land CDS account-side probe has since succeeded, and a 2025-winter station download was started; its final result has not been imported into this checkout. The current public repository therefore does not establish CERRA-Land accuracy or full-period trends. A one-winter screening must precede broader validation, and the original full-resort scientific conclusions remain open.
+CERRA and CERRA-Land are separate products. The earlier Open-Meteo CERRA test lacked winter 2025. {cerra_update} The original full-resort scientific conclusions remain open.
 
 ## Sources
 
@@ -136,7 +146,7 @@ CERRA and CERRA-Land are separate products. The earlier Open-Meteo CERRA test la
     (root / "docs/matthias_checkpoint_report.md").write_text(text)
     brief = f'''# Matthias: what I can show the group now
 
-**Saved workflow refreshed, 29 November:** both runners complete on the repaired resort table. Both notebooks have updated outputs; all 18 code cells were evaluated with HTTP disabled. The host blocks Jupyter kernel sockets, so this verification used IPython cell-by-cell in one process.
+**Saved workflow refreshed, 29 November:** both runners complete on the repaired resort table. The checkpoint notebook now has 10 code cells, including the imported CERRA review, evaluated with HTTP disabled. The host blocks Jupyter kernel sockets, so this verification used IPython cell-by-cell in one process. The earlier nine-cell station notebook remains available separately.
 
 **My part:** snow charts/map, the elevation-and-country regression, and checking whether the weather model agrees with real snow measurements.
 
@@ -150,7 +160,7 @@ CERRA and CERRA-Land are separate products. The earlier Open-Meteo CERRA test la
 
 **What still needs a team decision:** how to obtain/validate snow estimates suitable for the full resort study. The original scientific country comparison and risk-based price/closure conclusions remain open. [Full report](matthias_checkpoint_report.md).
 
-**Copernicus:** the account-side probe succeeded and a winter download was started, but the completed comparison has not been imported here. `python src/cerra_land.py --cache-status` checks local files without contacting CDS. Once all five months are present, `python src/cerra_land.py --check-winter 2025` rechecks those files and compares the 20 stations without submitting a request. A one-winter screening does not validate 20-winter trends or all-resort risk.
+**Copernicus:** {cerra_update}
 '''
     (root / "docs/matthias_group_update.md").write_text(brief)
     return text

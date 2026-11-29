@@ -19,6 +19,10 @@ def main():
     map_result = build_map(root)
     crosswalk = build_crosswalk(root)
     joins = update_checkpoint_database(root, crosswalk)
+    if (root / "data/processed/cerra_land_2025_handover_manifest.json").is_file():
+        from cerra_screening_analysis import rebuild_saved_review
+        _, _, audit = rebuild_saved_review(root)
+        print("CERRA 2025 review refreshed; coarse-depth flag:", audit["precision"]["coarse_lattice_flag"], flush=True)
     write_report(root, results, map_result, joins)
     print(results["regression_metrics"][["model_id", "n_reference_sites", "r_squared", "adjusted_r_squared", "rmse_5fold_days"]].round(3).to_string(index=False))
     print(map_result["coverage"].to_string(index=False))
