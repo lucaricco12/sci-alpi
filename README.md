@@ -70,7 +70,7 @@ The runner explicitly synchronises only the SQLite roster's latitude/longitude c
 
 The SQLite refresh was verified locally, but the whole database binary is not republished in this update. Run the checkpoint runner above or choose Run All in `03.3` to apply the coordinate refresh to your local database. The coordinate audit and reproducible update code are committed.
 
-**Next snow-data step:** hold bulk downloads while reviewing precision and station/grid representation. In the Codespace, `python src/audit_cerra_packing.py` reads the first field of each existing monthly GRIB file and compares full-array decoding, point decoding and saved station values; it submits no request. `python src/cerra_screening_analysis.py` rebuilds the imported-table review offline without GRIB files. [Recovery/export commands](docs/cerra_land_setup.md) remain available for other runs.
+**Next snow-data step:** the visible February–April local checks report zero discrepancy between full-array decoding, point decoding and saved station values for the inspected fields. Their nominal GRIB step is about 0.0000305 m, much finer than the observed station-value spacing. Source precision and grid representation remain unresolved; hold further bulk use. A [precise support question](docs/cerra_land_provider_question.md) is drafted, not submitted. No further download is needed to present the completed measured findings and model-quality review. `python src/cerra_screening_analysis.py` rebuilds that review offline.
 
 ## Research question
 

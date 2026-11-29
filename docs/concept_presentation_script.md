@@ -145,7 +145,7 @@ Under the table: "293 ski areas: AT 75, IT 74, CH 73, FR 71. One row per area, 3
 | ERA5-Land | +65.5 | 66.2 |
 | CERRA-Land | +20.7 | 48.1 |
 
-Text: "Measured loss: 15.4 snow days per winter; lower stations lost more." Footer: "CERRA-Land: one winter, Switzerland only; 12.5 cm depth steps flagged. Validate precision and sites before extending." Detailed evidence: `docs/cerra_land_2025_station_review.md`.
+Text: "Measured loss: 15.4 snow days per winter; lower stations lost more." Footer: "CERRA-Land: one winter, Switzerland only; 12.5 cm depth steps flagged. Local decoding paths agree in inspected fields; source precision and sites remain unresolved." Detailed evidence: `docs/cerra_land_2025_station_review.md`.
 
 **Cue:** measurements show a clear loss; models are not reliable by default; we test before we use.
 
