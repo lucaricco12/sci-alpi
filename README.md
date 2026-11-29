@@ -42,6 +42,8 @@ Still to decide as a group: the snow method for all resorts (Matiu et al. 2021 s
 
 ## Matthias's November 25 / December 2 checkpoints
 
+**CERRA-Land update, 29 November:** Matthias's terminal reports a completed 2025-winter station screening: MAE 48.05 days versus 66.20 for ERA5-Land. This is a preliminary one-winter Swiss result, not full-resort validation. [Read the result and export the small handover](docs/cerra_land_2025_preliminary_screening.md); no further download is needed before reviewing those station-level files.
+
 Open **[notebooks/03.3_matthias_checkpoints.ipynb](notebooks/03.3_matthias_checkpoints.ipynb)** and choose **Run All**. It uses saved inputs and shows the exploration, regressions, station checks, map and database handover. No API download is needed by default.
 
 Start with [the short group explanation](docs/matthias_group_update.md) or [the detailed checkpoint report](docs/matthias_checkpoint_report.md). The [interactive map](docs/ski_resorts_closures_map.html) opens after downloading the HTML file; its libraries and country outlines are bundled. A static version is included in the report.
@@ -57,7 +59,7 @@ The runner explicitly synchronises only the SQLite roster's latitude/longitude c
 
 The SQLite refresh was verified locally, but the whole database binary is not republished in this update. Run the checkpoint runner above or choose Run All in `03.3` to apply the coordinate refresh to your local database. The coordinate audit and reproducible update code are committed.
 
-**Next snow-data test:** [CERRA-Land progress and local evaluation](docs/cerra_land_setup.md). Account-side setup and the small probe succeeded; the winter run was last seen queued for February. Its current live status and final files are not available in this repository. `python src/cerra_land.py --cache-status` checks local files without contacting CDS. Once all five months exist, `python src/cerra_land.py --check-winter 2025` evaluates them without submitting any new request. Keep an already-running download running.
+**Next snow-data step:** the account-side 2025-winter screening has now finished. [Review the preliminary result and export the small handover](docs/cerra_land_2025_preliminary_screening.md) so its station-level tables can be checked independently. The screenshot reports improved but still large errors; full-resort risk and decade comparisons remain unvalidated. [Recovery and local-evaluation commands](docs/cerra_land_setup.md) remain available for incomplete runs and require no repeat download merely to share completed results.
 
 ## Research question
 
