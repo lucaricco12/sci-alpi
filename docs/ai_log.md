@@ -243,6 +243,14 @@ Required for the final project: which AI tools we used, for which tasks, advanta
 * **What did not work / limits:** The 58 existing tests had passed while the data were wrong: tests of code do not test data. The hotel counts, the corrected slope and lift values and the verification of all coordinates could not be produced in the AI workspace because the sites are blocked; they are scripts for the Codespace. Positions of 226 areas still rest on name-based geocoding, which is not independent proof; 20 positions were corrected by hand-reading the geography and are approximate. The SQ5 result uses an altitude proxy, not days with snow, and depends on how a single lift is compared with a whole ski area (reported with sensitivity checks).
 * **Human verification:** To be completed by Luca (a notebook that has not been run by a human in the Codespace is not verified): pull the repository, run `python -m pytest`, then follow the order in the README (verify coordinates, notebook `02.4`, hotel counts, re-parse, notebook `02.4` again, then `05`, `05.2`, `05.3`, `06`, `07`, `08` with Run All), check that each notebook prints "All checks passed.", and read the interpretation texts. Also check Sainte-Foy-Tarentaise and the 20 approximate corrections on a map.
 
+## 2026-11-29 – Luca: decisions, consistency check and script for the concept presentation
+
+* **Tool used:** Claude (Claude Code session connected to the repository).
+* **Task:** Luca asked Claude to decide the four open methodological choices, make the repository consistent and write a speaker script for the concept presentation following the professor's evaluation criteria.
+* **What worked:** Claude read Matthias's recommendations and results before deciding; the decisions are in `docs/group_decisions.md` with the reasons and the limits. A failing test of Matthias exposed that the committed database had the old coordinates; fixing it with his own updater kept his checks meaningful.
+* **What did not work / limits:** Claude first proposed the 2025 average EUR/CHF rate (1.067) and then changed to the existing factor 1.05 after checking that every notebook and table already uses it; a switch would have changed all price results for a 1.6 % effect. The CERRA-Land numbers come from a terminal screenshot of Matthias and could not be recomputed in the AI workspace.
+* **Human verification:** To be completed by Lorenzo and Matthias (confirm the four decisions) and by Luca (read the script and rehearse it aloud).
+
 ## Draft of the summary for the presentation (from the log so far, Luca to confirm and complete)
 
 * **Tools used:** Claude (research question, plan, notebooks 01, 04, 05, 05.2, 05.3, 06, 07, 08, repair 02.4, scripts and tests; Matthias's snow workflow), Gemini Notebook (Lorenzo's scraping, harmonisation and spatial features).

@@ -36,7 +36,18 @@ bash src/setup_postgres_codespace.sh         # 6. once, before notebook 05.2 (Po
 
 Then run the notebooks in this order with **Run All**: `05` → `05.2` → `05.3` → `06` → `07` → `08`. Every notebook ends with "All checks passed." Run `python -m pytest` before and after.
 
-Still to decide as a group: the snow method for all resorts (Matiu et al. 2021 stations or CERRA-Land), one EUR/CHF rate, the canonical country of cross-border areas, and the six areas flagged as outside the Alps.
+**Presentation of the project concept:** speaker script, time plan and the match with the professor's criteria are in `docs/concept_presentation_script.md`.
+
+### Group decisions (29 November 2026, see `docs/group_decisions.md`)
+
+| Question | Decision |
+| --- | --- |
+| Snow data for all resorts | **CERRA-Land**, checked against MeteoSwiss stations; ERA5-Land is not used for resort conclusions; Matiu et al. (2021) is the literature reference. Extended to all resorts only after a check on further winters (gate in `docs/group_decisions.md`) |
+| EUR/CHF | One fixed factor, **1 CHF = 1.05 EUR**, everywhere; sensitivity with the 2025 average shown (+1.6 %) |
+| Cross-border areas | One row and one country per area, flagged; Fellhorn/Kanzelwand and Kanin/Sella Nevea/Bovec keep the current country; sensitivity without them in the final project |
+| Areas outside the Alps | Main analysis set = 269 Alpine areas; the 24 others stay in the data, flagged |
+
+Status: proposed by Luca and Claude; Lorenzo and Matthias still have to confirm.
 
 **Matthias's roster update (28 November):** all 293 snow-roster positions now match the repaired feature table by resort ID; 23 stale positions were corrected. The builder retains those corrections on reruns and publishes a change audit. This does not require restarting the current 20-station CERRA download. Scope/country decisions and existing map/database snapshots are separate; see [the coordinate handover](docs/matthias_coordinate_handover.md) for what needs refreshing and the four decision recommendations.
 
@@ -91,7 +102,8 @@ To what extent has natural snow reliability in Swiss, Italian, Austrian and Fren
 | --- | --- | --- |
 | skiresort.com (formerly skiresort.info) | Web scraping | Elevation, slope km, lifts, day-pass price, snowmaking, ratings |
 | Nominatim (OpenStreetMap) | Web API | Coordinates of resorts, closed facilities and large cities |
-| Open-Meteo Historical (ERA5-Land) | Web API | Hourly snow depth, 1985–2025 winters |
+| Open-Meteo Historical (ERA5-Land) | Web API | Hourly snow depth, 1985–2025 winters (pilot and comparison baseline) |
+| Copernicus CDS, CERRA-Land | Web API (account) | Daily snow depth on a 5.5 km grid; first screening winter 2025 (20 stations) |
 | MeteoSwiss Open Data | CSV download | Measured daily snow depth at Swiss stations |
 | Eurostat (`prc_ppp_ind`, `earn_nt_net`) | Web API | Price level index, average net earnings |
 | Frankfurter (ECB rates) | Web API | EUR/CHF exchange rate |
@@ -108,7 +120,7 @@ sci-alpi/
 ├── db/               # SQLite database sci_alpi.db (rebuilt by notebook 05)
 ├── notebooks/        # 01 … 08, see the table at the top
 ├── src/              # scripts: scraping parser, hotel download, coordinate verification, Matthias's snow workflow
-├── tests/            # python -m pytest (107 tests, include data-integrity tests)
+├── tests/            # python -m pytest (119 passed and 8 skipped tests, including data-integrity tests)
 ├── docs/             # ai_log.md, data_dictionary.md, integration_log.md, figures/, Matthias's reports
 ├── requirements.txt
 └── README.md

@@ -24,7 +24,7 @@ The first version had 300 rows with 12 rows added by hand (every number = nation
 | `rating_stars` | float | 1–5 | skiresort.com | Editorial rating. | ✅ |
 | `price_day_raw` | float | currency of the listing | skiresort.com | Adult day pass as scraped. | ✅ |
 | `currency` | text | – | skiresort.com | `EUR` or `CHF`. | ✅ |
-| `price_day_eur` | float | EUR | derived | CHF converted with a fixed 1.05 (a single rate for the group is still to be decided; the 2025 average rate gives +1.6 %). | ✅ |
+| `price_day_eur` | float | EUR | derived | CHF converted with the project's single fixed factor 1.05 EUR per CHF (`docs/group_decisions.md`); the 2025 average rate would give +1.6 %. | ✅ |
 | `price_source` | text | – | derived | `scraped` (291) or `manual_entry` (2, official price typed by hand). | ✅ |
 | `in_alpine_candidate_set` | boolean | – | Matthias's roster | 275 areas in his Alpine candidate set. | ✅ |
 | `in_alpine_analysis_set` | boolean | – | derived | **269 areas used for analysis**: candidate set without the 6 areas that are outside the Alps by geography. | ✅ |
