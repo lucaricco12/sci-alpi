@@ -33,7 +33,7 @@ The course also wants the final project to meet the minimum requirements and the
 
 ## 2. Time plan (target about 9:35, hard limit 10:00)
 
-The spoken texts have **1053 words**: 8.1 minutes at 130 words per minute and 8.8 minutes at a calm 120 words per minute (the right pace in a foreign language). With about 3 seconds per slide change the plan below adds up to **9:35**. Luca speaks 3:05, Lorenzo 3:35, Matthias 2:55.
+The spoken texts have **1062 words**: 8.2 minutes at 130 words per minute and 8.8 minutes at a calm 120 words per minute (the right pace in a foreign language). With about 3 seconds per slide change the plan below adds up to **9:35**. Luca speaks 3:05, Lorenzo 3:30, Matthias 3:00.
 
 | Slide | Content | Speaker | Time |
 | --- | --- | --- | --- |
@@ -48,9 +48,9 @@ The spoken texts have **1053 words**: 8.1 minutes at 130 words per minute and 8.
 | 9 | Storage and SQL (code screenshot) | Lorenzo | 0:25 |
 | 10 | Methods | Matthias | 0:45 |
 | 11 | Methods in code (screenshots) | Matthias | 0:25 |
-| 12 | Preliminary results: prices | Lorenzo | 0:45 |
+| 12 | Preliminary results: prices | Lorenzo | 0:40 |
 | 13 | Preliminary results: snow model | Matthias | 0:55 |
-| 14 | Expected results and limits | Matthias | 0:50 |
+| 14 | Expected results and limits | Matthias | 0:55 |
 | 15 | Next steps, AI use and close | Luca | 0:45 |
 | | **Total** | | **9:35** |
 
@@ -150,13 +150,13 @@ Hand-overs are one sentence ("Lorenzo will show you the data"). Do not apologise
 
 > K-means: six standardised size and prestige variables, no price; we test two to six groups and select two. Chi-squared: a two-by-two table of closed or operating areas by altitude, with three p-values and the odds ratio, to check whether conclusions change across test versions.
 
-### Slide 12: Preliminary results: prices *(Lorenzo, 0:45)*
+### Slide 12: Preliminary results: prices *(Lorenzo, 0:40)*
 
-**On the slide:** Box plot of the price by country and three numbers: 29 % (ANOVA, n = 269, F = 36.2), +28 % (prestige group), 15.3 EUR cross-validated error of the planned model against 19.2 EUR baseline. Tag "Preliminary".
+**On the slide:** Box plot of the price by country and three numbers: 29 % (ANOVA, n = 269, F = 36.2), +28 % (prestige group, controlling for elevation and distance; +26 % with country added), 15.3 EUR cross-validated error of the planned model (R² = 0.36 for log PLI-adjusted prices) against 19.2 EUR for the mean-only relative-price baseline. Title: "Prices vary by country and resort characteristics". Tag "Preliminary".
 
-**Cue:** prices differ mostly by country; size and prestige add a premium; the model beats the mean but is far from perfect.
+**Cue:** prices vary by country and resort characteristics; size and prestige add a premium; the model beats the mean-only baseline but is far from perfect.
 
-> First results on prices, all preliminary. A day pass costs on average 72 euro in Austria, 73 in Switzerland, 62 in Italy and 51 in France. Country alone explains about 29 percent of the variation. With k-means groups built only from size and prestige, the large and prestigious resorts are 28 percent dearer. Our planned regression explains 36 percent and cuts the cross-validated error from 19 to 15 euro. These are associations, not causes, and no snow variable is in the model yet.
+> First results on prices, all preliminary. A day pass costs on average 72 euro in Austria, 73 in Switzerland, 62 in Italy and 51 in France. Country alone explains about 29 percent of the variation. The large, prestigious k-means group is 28 percent dearer. The planned regression explains 36 percent of the price adjusted for the national price level, and cuts the cross-validated error from 19 to 15 euro. Associations, not causes; no snow variable yet.
 
 ### Slide 13: Preliminary results: snow model *(Matthias, 0:55)*
 
@@ -166,13 +166,13 @@ Hand-overs are one sentence ("Lorenzo will show you the data"). Do not apologise
 
 > Sub-question 2: before we use a snow model, we test it. At 20 Swiss stations, measured days with at least 30 centimetres of snow fell from 78 to 63 per winter; lower stations lost more. ERA5-Land counts 65 days too many. CERRA-Land is better, but its average error is still 48 days, and its depths come in 12.5-centimetre steps, close to our 30-centimetre threshold. We have contacted Copernicus support: source precision and how well a grid cell represents a resort remain unresolved. We use the model only if the checks pass; otherwise we rank resorts by elevation and keep the measured Swiss findings.
 
-### Slide 14: Expected results and limits *(Matthias, 0:50)*
+### Slide 14: Expected results and limits *(Matthias, 0:55)*
 
-**On the slide:** Table of three hypotheses H1 to H3 with the sub-questions, what we expect and the **current evidence**, each with what remains untested (country differences in snow loss, climate-risk premium, altitude proxy); closures figure; red-bordered box with the stated limits.
+**On the slide:** Table of three hypotheses H1 to H3 with the sub-questions, what we expect and the **current evidence**, each with what remains untested (country differences in snow loss, climate-risk premium, altitude proxy); H2 reads "Prestige premium: +28 % controlling for elevation and distance; +26 % after adding country"; closures figure; red-bordered box with the stated limits. Spoken: the closure association depends on how altitude is defined and is not robust across all comparisons.
 
 **Cue:** three hypotheses, current evidence for each, and what remains untested.
 
-> What do we expect? H1: snow loss is larger at low elevation and differs by country; so far lower Swiss stations lost about 22 days and higher ones 7, and country differences are untested. H2: prices follow size, prestige and country, with little climate premium; country explains 29 percent, the prestige group costs 28 percent more, and the climate-risk premium is untested. H3: closed Italian lifts are mostly low, 59 against 9 percent of operating areas, but altitude is only a proxy. One season of list prices means no causal claims.
+> What do we expect? H1: snow loss is larger at low elevation and differs by country; lower Swiss stations lost about 22 days, higher ones 7, and country differences are untested. H2: prices follow size, prestige and country with little climate premium; country explains 29 percent, the prestige premium is 28 percent controlling for elevation and distance and 26 percent with country added, and the climate-risk premium is untested. H3: closed Italian lifts are mostly low, 59 against 9 percent of operating areas, but the association depends on how altitude is defined and is not robust across all comparisons. One season of list prices: no causal claims.
 
 ### Slide 15: Next steps, AI use and close *(Luca, 0:45)*
 
