@@ -45,7 +45,9 @@ class RosterSyncTests(unittest.TestCase):
             self.assertFalse(first.base_elevation_at_point_verified.any())
             self.assertFalse(first.snow_method_validated.any())
             audit = pd.read_csv(root / "data/processed/snow_roster_coordinate_sync_audit.csv")
-            self.assertEqual(len(audit), 23)
+            # The 23 November corrections plus Galtuer/Monte Bondone; Brocon was already among the 23.
+            self.assertEqual(len(audit), 25)
+            self.assertTrue({"galtuer-silvapark", "lagorai-passo-brocon-castello-tesino", "monte-bondone"} <= set(audit.resort_id))
             self.assertIn("hoch-ybrig-unteriberg-oberiberg", set(audit.resort_id))
             # The source is not rewritten by either roster build.
             self.assertEqual(preserved, features_path.read_bytes())

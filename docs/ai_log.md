@@ -340,3 +340,8 @@ Validation: the offline review rebuilt successfully and all 135 tests plus 12 su
 - **Final verification:** 145 tests passed, plus 12 subtests; 10 original-checkpoint and four continuation code cells evaluated sequentially with HTTP disabled. Map scripts parse with no remote script/stylesheet dependency. Scientific source tables and `sq3_*` presentation outputs are unchanged.
 
 - **Publication review:** automatic approval review rejected adding private ECMWF/Jira correspondence details to the public repository. The support-record file was restored unchanged and new private correspondence details were removed from this update; the public scientific checks continue independently.
+
+
+## 2 December 2026 — assistant visual screening and dependent-data refresh
+
+Tool: ChatGPT/Codex. The assistant inspected all 27 stored positions in a live OpenStreetMap browser at zoom 13/14, then re-read the 27 source access pages. Original point roles and map/source links are retained in the dated review CSV. Three source-based corrections were applied and dependent hotel counts checked at old/new centres on identical retained OSM snapshots. No claim of human/team approval or certified point elevation. Checks exposed missing titled lift names in some arrival entries and older label/audit-count assumptions; these were resolved and the full suite passes (150 tests, 12 subtests). Six notebooks, 71 code cells, rerun sequentially with HTTP disabled via in-process IPython. Live Jupyter frontend/transport and PostgreSQL were not independently tested. The public C3S announcement list had no confirmation of corrected CERRA-Land snow release; no snow downloads/messages or private support correspondence were added.

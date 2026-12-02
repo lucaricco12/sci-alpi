@@ -1,0 +1,4 @@
+resort_id,endpoint,retrieved_utc,provider_timestamp,response_sha256,old_latitude,old_longitude,access_latitude,access_longitude,old_published_count,old_centre_new_snapshot_count,new_centre_new_snapshot_count,hotel_elements,new_count
+galtuer-silvapark,https://overpass-api.de/api/interpreter,2026-12-02T15:11:18.547513+00:00,2026-12-02T15:09:33Z,f288327be3fe403f313198c2c4c89ed71f67e426ee2fc4a108b793876cba11e9,46.9194552,10.1705889,46.96465,10.162246,4,4,4,60,4
+lagorai-passo-brocon-castello-tesino,https://overpass.kumi.systems/api/interpreter,2026-12-02T15:11:28.356059+00:00,2026-07-15T15:22:01Z,3ff90f8440ab039957410cad34a579d7d1074b1aa0ec1bf525b00e46b923c82e,46.06,11.64,46.114673,11.659797,0,0,0,10,0
+monte-bondone,https://overpass-api.de/api/interpreter,2026-12-02T15:12:16.289624+00:00,2026-12-02T15:10:33Z,bd8916f8b9574796b1d8ccdfcbf179d30cdf03f8c56e30d3c3414bd80a37adb8,45.9880488,11.0317717,46.037953,11.058284,6,6,12,48,12

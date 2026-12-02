@@ -1,0 +1,15 @@
+{
+  "reviewed_on": "2026-12-02",
+  "visual_screenings": 27,
+  "source_pages_checked": 27,
+  "coordinate_corrections": [
+    "galtuer-silvapark",
+    "lagorai-passo-brocon-castello-tesino",
+    "monte-bondone"
+  ],
+  "ski_base_elevation_certified": false,
+  "snow_risk_ready": false,
+  "team_approval_inferred": false,
+  "brocon_hotel_provider_date": "2026-07-15",
+  "core_sample_changed": false
+}

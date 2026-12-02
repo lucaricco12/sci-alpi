@@ -1,0 +1,38 @@
+[
+  {
+    "notebook": "02.4_resort_data_repair",
+    "code_cells": 9,
+    "http_disabled": true,
+    "harness": "in-process IPython; separate frontend transport not tested"
+  },
+  {
+    "notebook": "05_sqlite_database",
+    "code_cells": 18,
+    "http_disabled": true,
+    "harness": "in-process IPython; separate frontend transport not tested"
+  },
+  {
+    "notebook": "06_price_eda",
+    "code_cells": 17,
+    "http_disabled": true,
+    "harness": "in-process IPython; separate frontend transport not tested"
+  },
+  {
+    "notebook": "07_clustering_and_regression",
+    "code_cells": 13,
+    "http_disabled": true,
+    "harness": "in-process IPython; separate frontend transport not tested"
+  },
+  {
+    "notebook": "03.3_matthias_checkpoints",
+    "code_cells": 10,
+    "http_disabled": true,
+    "harness": "in-process IPython; separate frontend transport not tested"
+  },
+  {
+    "notebook": "09_project_checks",
+    "code_cells": 4,
+    "http_disabled": true,
+    "harness": "in-process IPython; separate frontend transport not tested"
+  }
+]

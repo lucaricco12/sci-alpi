@@ -4,11 +4,17 @@ Data Analytics project, ZHAW School of Management and Law, HS2026 (Dr. Mario Gel
 
 **Team:** Luca · Lorenzo · Matthias
 
+## Location follow-up completed (2 December 2026)
+
+All **27 flagged locations were visually screened**, with source arrival pages re-read and individual point-role notes retained. **Three coordinates were corrected** to named access entries: Galtür, Lagorai/Passo Brocon and Monte Bondone. The snow roster, feeder-city distances, affected hotel counts, SQLite database, maps and price outputs were rebuilt. Monte Bondone's tagged hotel-entry count changes from 6 to 12. Read [the dated review and before/after results](docs/location_review_20261202.md).
+
+The screening distinguishes summit/glacier, village and feeder-access positions. It does not certify ski-base elevation, CERRA accuracy or group approval. The original 8/20 review cohorts remain identifiable, including corrected cases. Notebook 02.4 preserves the sourced corrections on reruns; notebook 09 rebuilds the review and price checks offline. Verification: **150 tests and 12 subtests passed; 71 notebook code cells evaluated with HTTP disabled** using an in-process IPython harness.
+
 ## Continue the project from the saved data (1 December 2026)
 
 Open **[notebooks/09_project_checks.ipynb](notebooks/09_project_checks.ipynb)** and choose **Run All**, or run `python src/run_project_checks.py`. This adds six price sensitivity checks, training-only preprocessing inside cross-validation, a complete point/perimeter audit and a location-review map. It makes no API or CDS requests. Read **[the progress report](docs/project_progress_20261201.md)** for the completed results and remaining work.
 
-All 269 selected resort points are inside the official 2025 Alpine Convention reference perimeter; all 24 excluded points are outside. This is a sourced point check, not confirmation of every resort footprint or ski-base elevation. The 8 distance flags and 20 hand-corrected positions overlap at one area: **27 unique positions** remain on the manual map-review list. The existing inclusion flags and group-approval status are preserved.
+All 269 selected resort points are inside the official 2025 Alpine Convention reference perimeter; all 24 excluded points are outside. This is a sourced point check, not confirmation of every resort footprint or ski-base elevation. The 8 distance flags and 20 hand-corrected positions overlap at one area: **27 unique positions** form the historical review list; their assistant screening is now complete (see the follow-up above). The existing inclusion flags and group-approval status are preserved.
 
 The source-precision question is already recorded as submitted in the public project documentation. Source precision and site/grid representation remain unresolved; no validated snow-risk variable has been added to the price models. Private support correspondence is not part of this public update.
 

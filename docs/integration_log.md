@@ -173,3 +173,8 @@ Added six price scenarios: current sample (268 complete cases), no border/countr
 Updated stale draft/not-sent wording based on the already-published technical question record, including the report generator, so offline regeneration cannot reintroduce it. Private follow-up correspondence and new ticket details are excluded from this public update. No new message or CDS job was submitted.
 
 `09_project_checks.ipynb` and `run_project_checks.py` provide a single saved-data continuation. The 400 station-winters reproduce the measured 15.38-day loss; the CERRA daily table reproduces the one-winter metrics and unresolved lattice. Original feature/roster data, database, approval status and snow-risk hold are preserved.
+
+
+## 2 December 2026 — completed location screening and three sourced corrections
+
+Visually screened all 27 original flagged positions on OpenStreetMap and re-read all 27 arrival pages; retained row-level roles, notes, URLs, timestamps and response hashes. Replaced Galtür/Jamtal, Brocon/Castello Tesino and Monte Bondone/Tre Cime with named access entries Birkhahnbahn, Malga Marande–Monte Agaro and Palon. Refreshed dependent distance/hotel inputs and matching roster, rebuilt SQLite plus notebooks 02.4, 05, 06, 07, 03.3 and 09 (71 code cells; HTTP disabled). Monte Bondone hotel entries change 6→12; Galtür 4 and Brocon 0 stay unchanged. Brocon fallback data have provider date 15 July, explicitly retained. Historical map exclusions are preserved. The main price association still rounds to +28% (+26% with country). No snow input, country assignment, price, source-listed ski elevation or sample membership changed. See `docs/location_review_20261202.md`. 150 tests and 12 subtests passed.

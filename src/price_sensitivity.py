@@ -184,11 +184,13 @@ def evaluate_scenario(frame, name):
     return pd.DataFrame(summary), pd.DataFrame(coefficients), predictions, folds
 
 
-def make_scenarios(sample, verification, fx):
+def make_scenarios(sample, verification, fx, map_review_ids=None):
     mismatch = set(verification.loc[~verification.country_match, "resort_id"])
     border = sample.cross_border | sample.resort_id.isin(mismatch)
     manual_prices = ~sample.price_source.eq("scraped")
     map_review = sample.coordinate_check.eq("access_point_within_7km_review") | sample.coordinate_method.eq("manual_correction_approximate")
+    if map_review_ids is not None:
+        map_review |= sample.resort_id.isin(map_review_ids)
     dates = pd.to_datetime(fx.date, errors="raise")
     rates = fx.loc[dates.dt.year.eq(2025)].copy()
     if rates.empty or not np.isfinite(rates.eur_chf).all() or (rates.eur_chf <= 0).any():
@@ -221,7 +223,9 @@ def run_checks(root):
     out = root / "data/processed"
     features = pd.read_csv(out / "resorts_features.csv")
     sample, missing = prepare_sample(features, pd.read_csv(out / "country_stats.csv"))
-    scenarios, meta = make_scenarios(sample, pd.read_csv(out / "resort_coordinate_verification.csv"), pd.read_csv(out / "fx_eur_chf_daily.csv"))
+    review_file = root / "data/config/resort_location_review_20261202.csv"
+    review_ids = pd.read_csv(review_file).resort_id if review_file.exists() else None
+    scenarios, meta = make_scenarios(sample, pd.read_csv(out / "resort_coordinate_verification.csv"), pd.read_csv(out / "fx_eur_chf_daily.csv"), review_ids)
     rows, coefs, predictions, folds, anovas = [], [], [], [], []
     with threadpool_limits(limits=1):
         for name, frame in scenarios.items():

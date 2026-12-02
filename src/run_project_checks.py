@@ -50,7 +50,7 @@ def run(root):
         if (checked[column + "_new"] - checked[column + "_saved"]).abs().gt(1e-8).any():
             raise ValueError("Measured summary changed: review it before reporting prior slide values.")
     measured_loss = float(elevation.loc[elevation.elevation_group.eq("all_stations"), "lost_days"].iloc[0])
-    state = {"checked_on": "2026-12-01", "operational_sample_changed": False,
+    state = {"checked_on": "2026-12-02", "operational_sample_changed": False,
              "scope": scope, "price_checks_completed": int(models.scenario.nunique()),
              "checkpoint_map_selected_areas": len(checkpoint_map["resorts"]),
              "price_cross_validation": prices["cv_preprocessing"],
@@ -61,7 +61,7 @@ def run(root):
                  "submission_status": "Already submitted in the existing public project record",
                  "technical_resolution_documented_in_repository": False},
              "method_choices": "Operational assumptions retained; other team members' approval is not inferred.",
-             "remaining": ["Visual review of 27 unique positions in the overlapping 8/20 lists",
+             "remaining": ["Choose appropriate climate points/elevations using the completed 27-area visual screening",
                  "Review CERRA source precision and model terrain/site representation",
                  "Further early/recent and held-out snow validation if a suitable source is established",
                  "Team confirmation of proposed methods; final course submission and video"]}
@@ -70,6 +70,9 @@ def run(root):
     environment = "\n".join(f"{p}=={importlib.metadata.version(p)}" for p in package_names)
     (root / "docs/project_checks_environment.txt").write_text(environment + "\n")
     report(root, models, prices, scope, cerra, elevation)
+    from resort_location_followup import REVIEW, write_report
+    if (root / REVIEW).exists():
+        write_report(root)
     print("Ready: docs/project_progress_20261201.md; notebooks/09_project_checks.ipynb; docs/resort_location_review.html", flush=True)
     print("Snow-risk and climate-price conclusions remain unvalidated. The scope and price checks above are completed work.", flush=True)
     return state
@@ -91,13 +94,13 @@ def report(root, models, prices, scope, cerra, elevation):
     base = models.loc[models.scenario.eq("current_sample")].set_index("model")
     text = f'''# Project progress: completed saved-data checks
 
-1 December 2026. Read this first, then open `notebooks/09_project_checks.ipynb` and choose **Run All**. It needs no account, credential or API download. Run from the terminal with `python src/run_project_checks.py`.
+1 December checks; location-review follow-up on 2 December 2026. Read this first, then open `notebooks/09_project_checks.ipynb` and choose **Run All**. It needs no account, credential or API download. Run from the terminal with `python src/run_project_checks.py`.
 
 ## What was completed
 
 ### 1. All 293 resort points checked against a sourced Alpine perimeter
 
-The official 2025 Alpine Convention reference layer is bundled with a source URL, retrieval date, licence and SHA-256 receipt. **All {scope['n_selected']} selected points are inside it, and all 24 excluded points are outside it.** No sample inclusion flag, country assignment or existing coordinate was changed.
+The official 2025 Alpine Convention reference layer is bundled with a source URL, retrieval date, licence and SHA-256 receipt. **All {scope['n_selected']} selected points are inside it, and all 24 excluded points are outside it.** Sample inclusion and country assignments are preserved. The 2 December follow-up corrects three source access positions; see [the location review](location_review_20261202.md).
 
 This is an independent, coordinate-based reference check for each entry. The perimeter is administrative and a point is not the full resort footprint; the previous **15 individually reviewed / 254 pending** scope labels are preserved. The existing source-listed access references agree with the perimeter classification too. This closes the missing systematic perimeter check, while retaining the limits of point locations.
 
@@ -105,7 +108,7 @@ This is an independent, coordinate-based reference check for each entry. The per
 
 Open [the standalone location-review map](resort_location_review.html) after downloading the HTML, or serve the repository locally. Its default outlines, boundary, points and lines work offline. Click a coloured point to see the source-page link and review status. Black points are retained listed lift-access references; lines connect them to the stored positions. The access reference was selected in the original source audit; it is not necessarily a new nearest-point search over every access point.
 
-The 8 distance-review cases and 20 hand-corrected cases overlap at **Lagorai/Passo Brocon**, so they are **{scope['n_unique_map_review_positions']} unique areas**, not 28. Their row-by-row checklist is `data/processed/resort_visual_review.csv`. The map contains both review layers and the overlapping area appears in both. Manual map review is still pending; creating a map does not complete it.
+The 8 distance-review cases and 20 hand-corrected cases overlap at **Lagorai/Passo Brocon**, so they are **{scope['n_unique_map_review_positions']} unique areas**, not 28. Their row-by-row checklist is `data/processed/resort_visual_review.csv`. The map contains both review layers and the overlapping area appears in both. All 27 original positions have now been visually screened by the assistant against OpenStreetMap; source access pages were re-read. Three positions were corrected. Original summit, glacier, village and feeder-access roles remain explicit; this does not certify ski-base elevation or team approval. See [the dated review](location_review_20261202.md).
 
 The existing checkpoint map has also been fixed: its main resort layer now uses **269 selected areas**, matching the price analysis, rather than the earlier 275 candidates that included six excluded locations. The full roster is retained, the 24-point unvalidated model demonstration is still labelled, and closure points remain approximate municipality locations.
 
@@ -137,7 +140,7 @@ The existing public [technical record](cerra_land_provider_question.md) already 
 
 ## What remains before an all-resort snow analysis
 
-1. Review the 27 unique flagged positions using the map and listed access evidence; agree what each point represents. Proximity does not certify ski-base elevation.
+1. Use the completed 27-area visual screening and named access references to select defensible climate points/elevations. Summit, village and feeder-access coordinates are not interchangeable. Proximity does not certify ski-base elevation.
 2. Obtain and assess the provider's precision explanation and review the model terrain/site mismatch. Lower error than ERA5 alone is insufficient.
 3. If the source and extraction are suitable, test additional early/recent winters and held-out behaviour before deciding whether decade changes or threshold risk classes are defensible.
 4. Confirm proposed method choices with the team. Until validated snow risk exists, retain the Swiss measured findings, separate price models and explicitly labelled altitude comparisons. The climate-risk price question stays open.
@@ -148,15 +151,18 @@ The existing public [technical record](cerra_land_provider_question.md) already 
 Verification of this update: **145 tests passed, plus 12 subtests**. The 10 original-checkpoint and four new-notebook code cells were evaluated sequentially in IPython with HTTP disabled. A separate Jupyter kernel could not bind sockets in this executor; this does not claim a Codespaces frontend/transport test. The standalone map has bundled assets and syntactically checked JavaScript; browser screenshot verification was unavailable locally. Static figures were inspected. These are the verification results for the 1 December update, not tests automatically rerun by this report command.
 
 - `resort_scope_reference_audit.csv`: all 293 point/reference results with original flags preserved.
-- `resort_visual_review.csv`: 27 unique cases and their source references, still pending manual review.
+- `resort_visual_review.csv`: 27 unique historical cases, with completed assistant screening, point roles and source references.
 - `price_sensitivity_models.csv`, `price_sensitivity_coefficients.csv`: all six checks, with full-sample coefficients and HC3 intervals.
 - `price_sensitivity_fold_audit.csv`, `price_sensitivity_heldout_predictions.csv`: fold-level training audit and held-out predictions.
 - `price_sensitivity_country_anova.csv`: raw-EUR country comparisons for each complete-feature scenario; the 269-price-row ANOVA is separately retained in `price_sensitivity_status.json`.
 - `project_progress_status.json`: completed work and unresolved gates, without unsupported completion claims.
 - `project_checks_environment.txt`: versions used to reproduce this update.
 
-The original feature table, roster coordinates, database, SQ3 presentation outputs and group-approval status are preserved. The new analyses use existing data plus one attributed public boundary layer. Source: Eurac Research & Permanent Secretariat of the Alpine Convention (2025), [Alpine Convention perimeter](https://doi.org/10.48784/VK93-8P54), CC BY 4.0. Technical reference: [scikit-learn on training-only preprocessing](https://scikit-learn.org/stable/common_pitfalls.html#data-leakage).
+The feature table and matching snow roster include the three sourced coordinate corrections and their dependent distance/hotel updates. The database can be rebuilt from the current inputs; group-approval status is preserved. Historical source/validation inputs remain unchanged. The new analyses use existing data plus one attributed public boundary layer. Source: Eurac Research & Permanent Secretariat of the Alpine Convention (2025), [Alpine Convention perimeter](https://doi.org/10.48784/VK93-8P54), CC BY 4.0. Technical reference: [scikit-learn on training-only preprocessing](https://scikit-learn.org/stable/common_pitfalls.html#data-leakage).
 '''
+    receipt = Path(root) / "data/config/location_review_verification_20261202.json"
+    if receipt.exists():
+        text += "\n\n**2 December verification:** 150 tests and 12 subtests passed; 71 code cells in six notebooks evaluated offline. See `data/config/location_review_verification_20261202.json`.\n"
     (Path(root) / "docs/project_progress_20261201.md").write_text(text)
 
 

@@ -1,5 +1,12 @@
 # Matthias: snow validation and next steps
 
+## Latest follow-up — 2 December
+
+The initial **27-location visual screening is complete**. Three named source-access corrections are applied, including Monte Bondone's hotel count changing from 6 to 12. The feature table, snow roster, SQLite database, maps and price outputs have been refreshed. [Read the complete review](location_review_20261202.md).
+
+The next snow task is to choose climate reference sites/elevations using these recorded point roles, then test suitable corrected CERRA data once its release is confirmed. No new snow download or support message was submitted. Exact ski-base elevation, full-resort snow risk and team method approval remain open.
+
+
 **Current continuation, 1 December 2026:** start with [the new progress report](project_progress_20261201.md) and `notebooks/09_project_checks.ipynb`. The technical question is already recorded as submitted; private correspondence is excluded from this update. Six price sensitivities, training-only preprocessing within CV, and the all-point official-perimeter audit are complete. The sections below preserve the earlier validation record; further CERRA winter requests remain conditional on precision and site checks. The 27 unique flagged locations have a prepared review map and checklist, without automatic manual approval.
 
 ## Completed on 22 November 2026

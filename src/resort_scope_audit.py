@@ -125,7 +125,7 @@ def load_boundary(root):
     return data
 
 
-def review_register(features, access, boundary):
+def review_register(features, access, boundary, reviewed=None):
     if not features.resort_id.is_unique or not access.resort_id.is_unique or set(features.resort_id) != set(access.resort_id):
         raise ValueError("A one-to-one complete resort/access join is required.")
     f = features.merge(access[["resort_id", "nearest_access_latitude", "nearest_access_longitude",
@@ -150,12 +150,27 @@ def review_register(features, access, boundary):
         "review_selected_point_outside_reference", "review_excluded_point_inside_reference",
         "review_boundary_or_access_point", "reference_inside_manual_review_still_pending"], default="reference_consistent")
     f["manual_map_review_status"] = "pending"
+    f["reviewed_point_role"] = "not_screened_in_this_followup"
+    f["visual_review_note"] = ""
+    if reviewed is not None:
+        if not reviewed.resort_id.is_unique or not set(reviewed.resort_id) <= set(f.resort_id):
+            raise ValueError("Visual review requires unique matching IDs.")
+        # Preserve the original 8/20 review cohorts after applying three corrections.
+        ref = reviewed.set_index("resort_id")
+        selected = f.resort_id.isin(ref.index)
+        for dest, source in [("is_8_distance_review", "was_distance_flag"),
+                             ("is_20_manual_position_review", "was_manual_position"),
+                             ("manual_map_review_status", "review_status"),
+                             ("reviewed_point_role", "original_point_role"),
+                             ("visual_review_note", "map_observation")]:
+            f.loc[selected, dest] = f.loc[selected, "resort_id"].map(ref[source])
     columns = ["resort_id", "resort_name", "country", "country_memberships", "in_alpine_analysis_set",
         "scope_decision", "manual_scope_review_pending", "latitude", "longitude", "coordinate_method", "coordinate_check",
         "nearest_access_latitude", "nearest_access_longitude", "current_to_retained_access_km", "source_url", "retrieved_utc",
         "point_inside_reference_perimeter", "listed_access_inside_reference_perimeter", "perimeter_distance_approx_km",
         "is_8_distance_review", "is_20_manual_position_review", "is_border_or_country_mismatch",
-        "reference_disagrees_with_current_inclusion", "boundary_or_point_review", "scope_review_action", "manual_map_review_status"]
+        "reference_disagrees_with_current_inclusion", "boundary_or_point_review", "scope_review_action", "manual_map_review_status",
+        "reviewed_point_role", "visual_review_note"]
     return f[columns].sort_values(["reference_disagrees_with_current_inclusion", "boundary_or_point_review", "resort_id"], ascending=[False, False, True]).reset_index(drop=True)
 
 
@@ -173,8 +188,8 @@ def build_review_map(root, register, boundary):
                    style_function=lambda _: {"color": "#9ca9b0", "weight": .7, "fillColor": "#eef2f4", "fillOpacity": .6}).add_to(m)
     folium.GeoJson(boundary, name="2025 Alpine Convention reference perimeter",
                    style_function=lambda _: {"color": "#007b78", "weight": 1.5, "fillColor": "#007b78", "fillOpacity": .07}).add_to(m)
-    groups = {"distance": folium.FeatureGroup(name="8 positions 5-7 km from listed access", show=True),
-              "manual": folium.FeatureGroup(name="20 hand-corrected positions: manual review pending", show=True),
+    groups = {"distance": folium.FeatureGroup(name="Original 8 distance-review cases", show=True),
+              "manual": folium.FeatureGroup(name="Original 20 approximate corrections: screening recorded", show=True),
               "scope": folium.FeatureGroup(name="Other scope/boundary discrepancies", show=True),
               "other": folium.FeatureGroup(name="All other retained resort entries", show=False)}
     for row in register.itertuples(index=False):
@@ -189,7 +204,9 @@ def build_review_map(root, register, boundary):
                  f"<br>Existing scope: {html.escape(row.scope_decision)}<br>Action: {html.escape(row.scope_review_action)}"
                  f"<br>Distance to retained access reference: {row.current_to_retained_access_km:.2f} km"
                  f"<br><a href='{html.escape(row.source_url, quote=True)}' target='_blank' rel='noopener'>Listed lift-access evidence</a>"
-                 "<br>Manual map review remains pending. This is not a ski-base elevation check.")
+                 f"<br>Visual screening: {html.escape(row.manual_map_review_status)}"
+                 f"<br>Original point role: {html.escape(row.reviewed_point_role)}"
+                 f"<br>Original point observation: {html.escape(row.visual_review_note)}<br>This is not a ski-base elevation check.")
         for category in categories:
             color = {"distance": "#d55e00", "manual": "#0072b2", "scope": "#b2182b", "other": "#778b96"}[category]
             folium.CircleMarker([row.latitude, row.longitude], radius=5, color=color, fill=True,
@@ -207,7 +224,8 @@ def build_review_map(root, register, boundary):
                       [float(flagged.latitude.max())+.15, float(flagged.longitude.max())+.15]])
     notice = ("<div style='position:fixed;bottom:22px;left:12px;z-index:1000;background:white;padding:12px;max-width:410px;font:13px Arial'>"
               "<b>Location review - no scope decisions changed</b><br>Coloured points: stored positions. Black points: retained listed access references. "
-              "Lines compare the two. The default map works offline; source-page links need internet.<br>"
+              "Lines compare the two. The 27-case assistant visual screening and three corrections are documented separately; no ski-base elevation is certified. "
+              "The default map works offline; source-page links need internet.<br>"
               "Boundary: Eurac Research & Permanent Secretariat of the Alpine Convention (2025), CC BY 4.0. "
               "An administrative perimeter is a reference, not a resort footprint or elevation measurement.</div>")
     m.get_root().html.add_child(folium.Element(notice))
@@ -221,7 +239,9 @@ def run_audit(root):
     boundary = load_boundary(root)
     features = pd.read_csv(root / "data/processed/resorts_features.csv")
     access = pd.read_csv(root / "data/processed/resort_coordinate_verification.csv")
-    register = review_register(features, access, boundary)
+    from resort_location_followup import REVIEW, load_review
+    reviewed = load_review(root) if (root / REVIEW).exists() else None
+    register = review_register(features, access, boundary, reviewed)
     register.to_csv(root / "data/processed/resort_scope_reference_audit.csv", index=False)
     flagged = register[register.is_8_distance_review | register.is_20_manual_position_review].copy()
     flagged.to_csv(root / "data/processed/resort_visual_review.csv", index=False)
@@ -234,6 +254,8 @@ def run_audit(root):
                "n_map_review_overlap": int((register.is_8_distance_review & register.is_20_manual_position_review).sum()),
                "manual_scope_reviews_pending_selected": int((register.in_alpine_analysis_set & register.manual_scope_review_pending).sum()),
                "manual_map_reviews_completed_by_this_script": 0,
+               "assistant_visual_screenings_recorded": 0 if reviewed is None else len(reviewed),
+               "source_access_corrections_recorded": 0 if reviewed is None else int(reviewed.action.eq("replace_with_named_source_access").sum()),
                "sample_changed": False, "source_manifest": MANIFEST}
     (root / "data/processed/resort_scope_reference_status.json").write_text(json.dumps(summary, indent=2) + "\n")
     return register, summary

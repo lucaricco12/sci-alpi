@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-12-01",
+  "checked_on": "2026-12-02",
   "operational_sample_changed": false,
   "scope": {
     "n_retained": 293,
@@ -12,6 +12,8 @@
     "n_map_review_overlap": 1,
     "manual_scope_reviews_pending_selected": 254,
     "manual_map_reviews_completed_by_this_script": 0,
+    "assistant_visual_screenings_recorded": 27,
+    "source_access_corrections_recorded": 3,
     "sample_changed": false,
     "source_manifest": "data/config/alpine_convention_perimeter_2025_source.json"
   },
@@ -31,7 +33,7 @@
   },
   "method_choices": "Operational assumptions retained; other team members' approval is not inferred.",
   "remaining": [
-    "Visual review of 27 unique positions in the overlapping 8/20 lists",
+    "Choose appropriate climate points/elevations using the completed 27-area visual screening",
     "Review CERRA source precision and model terrain/site representation",
     "Further early/recent and held-out snow validation if a suitable source is established",
     "Team confirmation of proposed methods; final course submission and video"

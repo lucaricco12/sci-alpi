@@ -1,0 +1,13 @@
+{
+  "checked_on": "2026-12-02",
+  "tests_passed": 150,
+  "subtests_passed": 12,
+  "notebooks_evaluated": 6,
+  "code_cells_evaluated": 71,
+  "http_disabled": true,
+  "harness": "In-process IPython with inline figures and rich last-expression outputs",
+  "live_jupyter_frontend_transport_tested": false,
+  "postgresql_live_tested": false,
+  "public_cerra_release_confirmation_found": false,
+  "release_check_source": "https://forum.ecmwf.int/c/announcements/c3s-announcements/7"
+}

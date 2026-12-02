@@ -76,8 +76,11 @@ def test_reference_audit_preserves_legacy_scope_and_detects_join_errors():
     assert joined.scope_decision.tolist() == f.scope_decision.tolist()
     assert result.manual_map_review_status.eq("pending").all()
     # One area is in both review lists: 8 + 20 entries are 27 unique areas.
-    assert (result.is_8_distance_review | result.is_20_manual_position_review).sum() == 27
-    assert (result.is_8_distance_review & result.is_20_manual_position_review).sum() == 1
+    # Without a historical review overlay this API reports current metadata only.
+    from resort_location_followup import load_review
+    historical = review_register(f, a, load_boundary(ROOT), load_review(ROOT))
+    assert (historical.is_8_distance_review | historical.is_20_manual_position_review).sum() == 27
+    assert (historical.is_8_distance_review & historical.is_20_manual_position_review).sum() == 1
     with pytest.raises(ValueError, match="one-to-one"):review_register(f, pd.concat([a, a.iloc[:1]]), load_boundary(ROOT))
 
 

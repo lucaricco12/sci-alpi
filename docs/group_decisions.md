@@ -46,7 +46,7 @@ This file records the four method proposals and the operational assumptions alre
 
 - Lorenzo and Matthias confirm the four decisions above.
 - The station-level CERRA-Land handover has been received and reproduced (see below). Further winter checks remain conditional on resolving source precision and reviewing site representation; they are not an instruction to repeat the completed download.
-- Visual map review of the 8 distance flags and 20 hand-corrected positions: they overlap at Lagorai/Passo Brocon, so this is 27 unique areas. A standalone map and row-by-row register are ready in the [1 December progress report](project_progress_20261201.md); no manual review is automatically approved.
+- The overlapping 8/20 lists have now been visually screened: **27 cases**, with three named access corrections applied on 2 December. See [the completed review and dependent-data refresh](location_review_20261202.md). Climate reference sites/elevations and team sign-off remain separate; no ski-base elevation or snow model was certified.
 
 ## Completed robustness checks (1 December)
 

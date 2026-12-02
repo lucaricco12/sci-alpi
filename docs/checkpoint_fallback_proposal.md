@@ -24,3 +24,6 @@ The source-precision question is already recorded as submitted in the existing [
 
 The message is a draft for Matthias to send. The other three group decision proposals remain subject to team confirmation.
 
+
+
+**2 December follow-up:** all 27 original map flags were screened by the assistant; three source access coordinates and their dependent inputs were corrected. The full row-by-row evidence is in [the location review](location_review_20261202.md). This completes the initial visual screening, while climate-site/elevation selection and snow validation remain open.
