@@ -232,7 +232,8 @@ def write_report(root, comparison, metrics, audit, sensitivity):
                         "The coarse station values already occur in the decoded downloaded fields; the much finer encoding capacity does not establish original source precision. "
                         "Earlier quantisation followed by finer repacking is a hypothesis, not a verified cause. The screenshot shows only three of the five monthly lines; "
                         "this is not a recheck of every field or independent raw decoding in this workspace. Details are retained in `cerra_land_2025_reported_packing_audit.csv`. "
-                        "A [precise support question](cerra_land_provider_question.md) is drafted; it has not been sent.")
+                        "The existing [technical support question](cerra_land_provider_question.md) records the reproducible issue and submitted status. "
+                        "This reconstruction does not check a live support ticket or publish private follow-up correspondence.")
     text = f'''# CERRA-Land 2025: verified station-table review
 
 29 November 2026. The handover's 12 payload hashes and two reference-file hashes agree; all **{len(comparison)} stations × 136 days = {audit['station_days']} records** are present. Recomputing the 30 cm, 06 UTC counts reproduces the uploaded comparison and summary metrics. The ZIP retains headers/source hashes, not raw GRIB fields, so raw decoding has not been independently repeated here.

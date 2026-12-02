@@ -9,6 +9,7 @@ lxml
 folium
 geopy
 scikit-learn
+threadpoolctl
 statsmodels
 scipy
 sqlalchemy

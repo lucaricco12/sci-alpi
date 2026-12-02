@@ -1,5 +1,7 @@
 # Matthias: snow validation and next steps
 
+**Current continuation, 1 December 2026:** start with [the new progress report](project_progress_20261201.md) and `notebooks/09_project_checks.ipynb`. The technical question is already recorded as submitted; private correspondence is excluded from this update. Six price sensitivities, training-only preprocessing within CV, and the all-point official-perimeter audit are complete. The sections below preserve the earlier validation record; further CERRA winter requests remain conditional on precision and site checks. The 27 unique flagged locations have a prepared review map and checklist, without automatic manual approval.
+
 ## Completed on 22 November 2026
 
 The next notebook is `notebooks/03.2_snow_analysis.ipynb`. Run All reads committed results, recalculates the comparison and recreates the figures without downloading data. The optional download switch refreshes model seasons with a cache.

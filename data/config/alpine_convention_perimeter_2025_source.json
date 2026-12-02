@@ -1,0 +1,14 @@
+{
+  "source_url": "https://www.atlas.alpconv.org/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=geonode%3AAlpine_Convention_Perimeter_2025&outputFormat=application%2Fjson&srsName=EPSG%3A4326",
+  "metadata_url": "https://www.atlas.alpconv.org/catalogue/csw_to_extra_format/098dfdfc-4ab4-11f0-abce-0050568ea38e/Alpine%20Convention%20Perimeter.html",
+  "layer": "geonode:Alpine_Convention_Perimeter_2025",
+  "citation": "Eurac Research & Permanent Secretariat of the Alpine Convention (2025). Alpine Convention perimeter, Version 2025. https://doi.org/10.48784/VK93-8P54",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "retrieved_utc": "2026-12-01T17:19:29.934112+00:00",
+  "sha256": "c884947456230954a854979aa857a53e633c021e5770ce2947279030a325f2f1",
+  "n_features": 10,
+  "coordinate_system": "EPSG:4326, longitude then latitude",
+  "transformation": "Server reprojection requested from source EPSG:3035 to EPSG:4326; response bytes otherwise unchanged.",
+  "limitation": "Administrative reference perimeter; not the legally binding Annex, a ski-area extent or an individual manual scope review."
+}

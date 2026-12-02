@@ -14,7 +14,9 @@
 
 First determine whether the specific retrieved values have sufficient source precision for a 30 cm indicator. Then review the elevation/site representation of the largest mismatches. If a suitable model/extraction is available, evaluate further early/recent winters and held-out performance before deciding whether the full two-decade comparison is supportable. A provider reply or one extra winter alone cannot validate all resort scores.
 
-Copernicus support request **SD-133706** is submitted and Open. The precise question and reproduction details are in [cerra_land_provider_question.md](cerra_land_provider_question.md). There is no provider answer yet.
+The source-precision question is already recorded as submitted in the existing [technical record](cerra_land_provider_question.md). A technical resolution has not been added to the repository; private follow-up correspondence is excluded from this public update.
+
+**Completed while awaiting clarification (1 December):** the [saved-data project checks](project_progress_20261201.md) add six price sensitivities, training-only preprocessing in CV, and a sourced perimeter check of all 293 resort points. All 269 selected points are inside the official reference and all 24 excluded points outside. The map-review lists overlap, leaving 27 unique positions to review. These additions do not confirm a group method choice or create validated resort snow risk.
 
 ## Suggested group message
 

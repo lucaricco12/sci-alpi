@@ -53,7 +53,7 @@ def write_report(root, results, map_result, join_audit):
 ## What is ready
 
 - Snow exploration: descriptive statistics, distributions, elevation groups, correlations, period comparisons and interpretation.
-- An interactive map of candidate ski areas and the extracted Italian closure records, plus a static overview.
+- An interactive map of selected analysis ski areas and the extracted Italian closure records, plus a static overview.
 - SQ1: an elevation regression using measured Swiss records, and separate four-country model regressions with country/elevation interactions, coefficient tables, diagnostics and five-fold validation errors.
 - SQ2: matched model–station errors, Pearson/Spearman comparisons of station changes, a paired change-error test and station-resampled uncertainty.
 - The old pilot IDs mapped to current source IDs, integration into qualified SQLite tables, and reproducible notebooks/code.
@@ -102,7 +102,7 @@ These tests use one value per station (n=20), not 400 independent locations. Pea
 
 Open [the standalone interactive map](ski_resorts_closures_map.html) after downloading it, or run the new notebook to view it. Leaflet/jQuery are bundled and the default outlines do not require a tile service.
 
-- {len(map_result['resorts'])} Alpine candidate areas are shown using the repaired roster. The {count} model-study locations retain their independent source-reviewed extraction points, so plotted model results remain paired with the locations actually queried. Coordinate review does not certify snow depth at the minimum ski elevation. Six further scope flags remain pending the group's decision.
+- {len(map_result['resorts'])} selected analysis areas are shown using the same inclusion flag as the price analysis. The {count} model-study locations retain their independent source-reviewed extraction points, so plotted model results remain paired with the locations actually queried. Coordinate review does not certify snow depth at the minimum ski elevation. Other retained entries remain excluded from this layer; the source roster itself is preserved.
 - **{int(located)}/{len(closures)} extracted closure records** have approximate municipality/locality positions. The remaining {len(closures)-int(located)} ambiguous records are retained in `closure_locations_unresolved.csv` and are not plotted. Search aliases and their reasons are explicit; source municipality wording is preserved.
 - Purple/brown points represent abandoned/temporarily closed facilities. Several facilities may share a municipality point. Positions identify municipalities/localities, not individual lift GPS coordinates.
 - The closure table is the group's **184-record extracted sample**, not a complete census of Italian closures. It includes places outside the Alps, shown in the interactive map.
@@ -153,7 +153,7 @@ CERRA and CERRA-Land are separate products. The earlier Open-Meteo CERRA test la
 - The Swiss measurements show **{periods.observed_lost_days:.1f} fewer snow days per winter** in the selected 20-station sample. Lower stations lost more; the regression associates +100 m with about {abs(slope.estimate):.1f} fewer days of loss.
 - The model check is a real finding: it counts about **{source_metrics.bias_days:.0f} extra snow days** and does not reproduce the measured change well. We should not call its raw counts reliable resort risk.
 - The country regression is implemented on **{count} source-checked model reference areas**, six per country. It demonstrates the method and its limits; it is not a validated conclusion about all four countries.
-- The interactive map combines {len(map_result['resorts'])} candidate ski areas, the model reference sample and {int(located)} approximately located closure records. {len(closures)-int(located)} ambiguous closure entries remain listed and unplotted.
+- The interactive map combines {len(map_result['resorts'])} selected analysis ski areas, the model reference sample and {int(located)} approximately located closure records. {len(closures)-int(located)} ambiguous closure entries remain listed and unplotted.
 - I fixed the pilot-ID crosswalk: {len(crosswalk)} entries now join to {crosswalk.canonical_resort_id.nunique()} current source areas. The map uses the corrected positions. The checkpoint runner/Run All applies the explicit latitude/longitude-only refresh to local SQLite, preserving other team values; the whole database binary is not republished. New results are in clearly labelled checkpoint tables.
 
 **Open:** `notebooks/03.3_matthias_checkpoints.ipynb` → Run All. Tables and figures appear below the cells. The separate [map file](ski_resorts_closures_map.html) opens after downloading it.

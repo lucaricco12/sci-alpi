@@ -1,0 +1,79 @@
+{
+  "working_eur_per_chf": 1.05,
+  "alternative_eur_per_chf": 1.0672005738609516,
+  "alternative_definition": "Reciprocal of mean CHF per EUR in available calendar-2025 daily observations",
+  "n_fx_observations": 255,
+  "fx_first_date": "2025-01-02",
+  "fx_last_date": "2025-12-31",
+  "border_or_country_mismatch_ids": [
+    "espace-san-bernardo-la-rosiere-la-thuile",
+    "fellhorn-kanzelwand-oberstdorf-riezlern",
+    "ischgl-samnaun-silvretta-arena",
+    "kanin-sella-nevea-bovec",
+    "les-portes-du-soleil-morzine-avoriaz-les-gets-chatel-morgins-champery",
+    "via-lattea-sestriere-sauze-doulx-san-sicario-claviere-montgenevre",
+    "zermatt-breuil-cervinia-valtournenche-matterhorn"
+  ],
+  "manual_price_ids": [
+    "alta-badia",
+    "galtuer-silvapark"
+  ],
+  "map_review_position_ids": [
+    "balme-les-autannes-vallorcine-le-tour",
+    "belpiano-schoeneben-malga-san-valentino-haideralm",
+    "belvedere-col-rodella-ciampac-buffaure-canazei-campitello-alba-pozza-di-fassa",
+    "eggli-la-videmanette-gstaad-saanen-rougemont",
+    "first-grindelwald",
+    "galtuer-silvapark",
+    "glungezer-tulfes",
+    "gurgl-obergurgl-hochgurgl",
+    "hoch-imst-imst",
+    "kitzsteinhorn-maiskogel-kaprun",
+    "lagorai-passo-brocon-castello-tesino",
+    "les-portes-du-mont-blanc-combloux-megeve-le-jaillet-la-giettaz",
+    "monte-bondone",
+    "nara-leontica",
+    "nassfeld-hermagor",
+    "pila",
+    "pitztal-glacier-pitztaler-gletscher",
+    "rosskopf-monte-cavallo-sterzing-vipiteno",
+    "saas-fee",
+    "sainte-foy-tarentaise",
+    "schilthorn-muerren-lauterbrunnen",
+    "st-anton-st-christoph-stuben-lech-zuers-warth-schroecken-ski-arlberg",
+    "titlis-engelberg",
+    "valchiavenna-madesimo-campodolcino"
+  ],
+  "scope": "Additional sensitivity checks; operational sample and group decisions unchanged",
+  "n_analysis_prices": 269,
+  "n_complete_model_cases": 268,
+  "missing_feature_ids": [
+    "aiguille-du-midi-chamonix"
+  ],
+  "all_price_rows_country_anova": {
+    "f_statistic": 36.197431158819406,
+    "p_value": 1.2239439304333627e-19,
+    "eta_squared": 0.2906705929770506
+  },
+  "features": [
+    "elevation_top_m",
+    "vertical_drop_m",
+    "rating_stars",
+    "slope_km",
+    "lifts_count",
+    "hotels_4_5_star_10km"
+  ],
+  "cv_seed": 42,
+  "cv_folds": 5,
+  "cluster_starts": 50,
+  "cv_preprocessing": "Scaler, k selection (2-6; smallest group >=15), clusters and regression fitted within each training fold",
+  "snow_risk_included": false,
+  "limitations": [
+    "No validated climate-risk input",
+    "One price season; associations only",
+    "National PLI held as an external covariate",
+    "No smearing correction: exponentiated log predictions are not guaranteed arithmetic mean euro prices",
+    "Groups are refitted for each scenario; their composition may change",
+    "Random-fold validation does not establish geographic or future-season generalisation"
+  ]
+}

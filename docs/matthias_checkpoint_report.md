@@ -3,7 +3,7 @@
 ## What is ready
 
 - Snow exploration: descriptive statistics, distributions, elevation groups, correlations, period comparisons and interpretation.
-- An interactive map of candidate ski areas and the extracted Italian closure records, plus a static overview.
+- An interactive map of selected analysis ski areas and the extracted Italian closure records, plus a static overview.
 - SQ1: an elevation regression using measured Swiss records, and separate four-country model regressions with country/elevation interactions, coefficient tables, diagnostics and five-fold validation errors.
 - SQ2: matched model–station errors, Pearson/Spearman comparisons of station changes, a paired change-error test and station-resampled uncertainty.
 - The old pilot IDs mapped to current source IDs, integration into qualified SQLite tables, and reproducible notebooks/code.
@@ -62,7 +62,7 @@ These tests use one value per station (n=20), not 400 independent locations. Pea
 
 Open [the standalone interactive map](ski_resorts_closures_map.html) after downloading it, or run the new notebook to view it. Leaflet/jQuery are bundled and the default outlines do not require a tile service.
 
-- 275 Alpine candidate areas are shown using the repaired roster. The 24 model-study locations retain their independent source-reviewed extraction points, so plotted model results remain paired with the locations actually queried. Coordinate review does not certify snow depth at the minimum ski elevation. Six further scope flags remain pending the group's decision.
+- 269 selected analysis areas are shown using the same inclusion flag as the price analysis. The 24 model-study locations retain their independent source-reviewed extraction points, so plotted model results remain paired with the locations actually queried. Coordinate review does not certify snow depth at the minimum ski elevation. Other retained entries remain excluded from this layer; the source roster itself is preserved.
 - **181/184 extracted closure records** have approximate municipality/locality positions. The remaining 3 ambiguous records are retained in `closure_locations_unresolved.csv` and are not plotted. Search aliases and their reasons are explicit; source municipality wording is preserved.
 - Purple/brown points represent abandoned/temporarily closed facilities. Several facilities may share a municipality point. Positions identify municipalities/localities, not individual lift GPS coordinates.
 - The closure table is the group's **184-record extracted sample**, not a complete census of Italian closures. It includes places outside the Alps, shown in the interactive map.

@@ -4,18 +4,26 @@ Data Analytics project, ZHAW School of Management and Law, HS2026 (Dr. Mario Gel
 
 **Team:** Luca · Lorenzo · Matthias
 
-## Where the project stands (28 November 2026)
+## Continue the project from the saved data (1 December 2026)
+
+Open **[notebooks/09_project_checks.ipynb](notebooks/09_project_checks.ipynb)** and choose **Run All**, or run `python src/run_project_checks.py`. This adds six price sensitivity checks, training-only preprocessing inside cross-validation, a complete point/perimeter audit and a location-review map. It makes no API or CDS requests. Read **[the progress report](docs/project_progress_20261201.md)** for the completed results and remaining work.
+
+All 269 selected resort points are inside the official 2025 Alpine Convention reference perimeter; all 24 excluded points are outside. This is a sourced point check, not confirmation of every resort footprint or ski-base elevation. The 8 distance flags and 20 hand-corrected positions overlap at one area: **27 unique positions** remain on the manual map-review list. The existing inclusion flags and group-approval status are preserved.
+
+The source-precision question is already recorded as submitted in the public project documentation. Source precision and site/grid representation remain unresolved; no validated snow-risk variable has been added to the price models. Private support correspondence is not part of this public update.
+
+## Where the project stands
 
 | Part | Notebook / script | Status |
 | --- | --- | --- |
 | Country statistics (Eurostat, ECB rates) | `01_country_stats` | ✅ done |
 | Resort data (scraping, repair) | `02.4_resort_data_repair` (`02.2`, `02.3` are the first, **legacy** versions) | ✅ repaired and verified (293 positions checked, slope/lifts re-parsed, hotels counted in OpenStreetMap as a lower bound; one cable-car area without verified slope length) |
 | Closed Italian lifts | `04_legambiente_closures` | ✅ done |
-| Snow: measured stations, model checks, map | `03.3_matthias_checkpoints`, `src/run_snow_checkpoints.py` | ✅ 20 Swiss stations; 🔄 snow for all resorts pending (method not yet decided) |
+| Snow: measured stations, model checks, map | `03.3_matthias_checkpoints`, `src/run_snow_checkpoints.py` | ✅ 20 Swiss stations; 🔄 all-resort snow remains unvalidated; CERRA-Land is under review |
 | SQLite / PostgreSQL | `05_sqlite_database`, `05.2_postgresql_database` | ✅ |
 | SQ4 affordability, ANOVA, correlations | `05.3_affordability_and_tests` | ✅ (269 Alpine areas) |
 | Price EDA | `06_price_eda` | ✅ (269 Alpine areas; the 24 areas outside the Alps are flagged and excluded everywhere) |
-| SQ3 K-means + regression | `07_clustering_and_regression` | ✅ all features verified (K-means with 6 features, 2 groups; OLS + 5-fold CV); one area (Aiguille du Midi) left out because slope and lifts are missing; snow/climate risk is not in the model |
+| SQ3 K-means + regression | `07_clustering_and_regression`; additional checks in `09_project_checks` | ✅ six clustering features, two groups; OLS and CV; two manual prices remain flagged; one area (Aiguille du Midi) left out because verified slope/lifts are missing; snow/climate risk is not in the model |
 | SQ5 chi-squared (Italian closures) | `08_closures_chi_squared` | 🔄 **provisional** (risk class = altitude proxy, not days with snow) |
 | SQ1/SQ2 climate regression and station check | Matthias's checkpoint notebook | ✅ for 20 Swiss stations; four-country result pending |
 
@@ -42,7 +50,7 @@ Then run the notebooks in this order with **Run All**: `05` → `05.2` → `05.3
 
 | Question | Decision |
 | --- | --- |
-| Snow data for all resorts | **CERRA-Land**, checked against MeteoSwiss stations; ERA5-Land is not used for resort conclusions; Matiu et al. (2021) is the literature reference. Extended to all resorts only after a check on further winters (gate in `docs/group_decisions.md`) |
+| Snow data for all resorts | **Candidate: CERRA-Land**, with station checks; bulk use remains on hold while source precision and site representation are unresolved. Lower error than ERA5-Land or one extra winter alone does not establish suitability; see `docs/group_decisions.md` |
 | EUR/CHF | One fixed factor, **1 CHF = 1.05 EUR**, everywhere; sensitivity with the 2025 average shown (+1.6 %) |
 | Cross-border areas | One row and one country per area, flagged; Fellhorn/Kanzelwand and Kanin/Sella Nevea/Bovec keep the current country; sensitivity without them in the final project |
 | Areas outside the Alps | Main analysis set = 269 Alpine areas; the 24 others stay in the data, flagged |
@@ -70,7 +78,7 @@ The runner explicitly synchronises only the SQLite roster's latitude/longitude c
 
 The SQLite refresh was verified locally, but the whole database binary is not republished in this update. Run the checkpoint runner above or choose Run All in `03.3` to apply the coordinate refresh to your local database. The coordinate audit and reproducible update code are committed.
 
-**Next snow-data step:** the visible February–April local checks report zero discrepancy between full-array decoding, point decoding and saved station values for the inspected fields. Their nominal GRIB step is about 0.0000305 m, much finer than the observed station-value spacing. Source precision and grid representation remain unresolved; hold further bulk use. A [precise support question](docs/cerra_land_provider_question.md) is drafted, not submitted. No further download is needed to present the completed measured findings and model-quality review. `python src/cerra_screening_analysis.py` rebuilds that review offline.
+**Next snow-data step:** the visible February–April local checks report zero discrepancy between full-array decoding, point decoding and saved station values for the inspected fields. Their nominal GRIB step is about 0.0000305 m, much finer than the observed station-value spacing. Source precision and grid representation remain unresolved; hold further bulk use. The [technical support question](docs/cerra_land_provider_question.md) is already recorded as submitted; a technical resolution has not been added to the project record. No further download is needed to present the completed measured findings and model-quality review. `python src/cerra_screening_analysis.py` rebuilds that review offline.
 
 ## Research question
 
@@ -120,7 +128,7 @@ sci-alpi/
 ├── db/               # SQLite database sci_alpi.db (rebuilt by notebook 05)
 ├── notebooks/        # 01 … 08, see the table at the top
 ├── src/              # scripts: scraping parser, hotel download, coordinate verification, Matthias's snow workflow
-├── tests/            # python -m pytest (126 passed and 9 skipped tests, including data-integrity tests)
+├── tests/            # python -m pytest (145 passed + 12 subtests at the 1 December verification)
 ├── docs/             # ai_log.md, data_dictionary.md, integration_log.md, figures/, Matthias's reports
 ├── requirements.txt
 └── README.md

@@ -1,15 +1,15 @@
 # Group decisions (29 November 2026)
 
-This file is the one place where the four open methodological choices of the project are fixed. Luca asked the AI assistant to decide and document them on 29 November; the assistant followed the recommendations that Matthias wrote on 28 November (`docs/matthias_coordinate_handover.md`) where they were sound. **Status: proposed by Luca and Claude, to be confirmed by Lorenzo and Matthias.** If a decision changes, change it here first and then the files listed under "Where it is applied".
+This file records the four method proposals and the operational assumptions already used by the project. Luca asked the AI assistant to document them on 29 November, using Matthias's recommendations (`docs/matthias_coordinate_handover.md`) where supported. **Status: proposed by Luca and Claude, to be confirmed by Lorenzo and Matthias.** The 1 December checks retain the working assumptions and do not infer anyone else's approval. If an agreed decision changes, change it here first and then the files listed under "Where it is applied".
 
 ## 1. Snow data for all resorts: CERRA-Land, checked against stations
 
 | | |
 | --- | --- |
-| **Decision** | The snow indicator for all resorts (SQ1, and the climate-risk variable in the price model) comes from **CERRA-Land** (5.5 km grid, one method for all four countries). Measured station data (MeteoSwiss) are the benchmark against which the model is checked. Matiu et al. (2021) is the literature reference for observed snow trends and is **not** the data source, because its data end in 2019 and some stations need the consent of the data holders. |
-| **Why** | In the first complete screening (winter 2025, 20 Swiss stations) CERRA-Land's mean absolute error is 48.1 snow days per winter against 66.2 for ERA5-Land (RMSE 62.8 against 78.1; signed bias +20.7 against +65.5). It is the only option that covers all four countries and the recent period with one method. |
+| **Proposed source, not yet approved for bulk use** | **CERRA-Land** is the regional candidate for a common snow indicator across four countries. Measured station data (MeteoSwiss) are the current benchmark. Source precision, terrain/site representation and suitability for the period comparison remain unresolved. Matiu et al. (2021) supplies literature context rather than the current measured input. |
+| **Why investigate it** | In the first complete screening (winter 2025, 20 Swiss stations) CERRA-Land's MAE is 48.1 days against ERA5-Land's 66.2 (RMSE 62.8 vs 78.1; signed bias +20.7 vs +65.5). This is a reason to investigate the candidate, not sufficient evidence of accuracy or proof that no alternative source exists. |
 | **Limits that must be stated** | One winter, Switzerland only, numbers transcribed from Matthias's terminal output (`data/processed/cerra_land_2025_reported_screening.csv`); an average error of 48 days is still large. ERA5-Land is not used for resort conclusions (it counts about 54 to 65 snow days too many and does not reproduce the measured loss of 15.4 days per winter). |
-| **Gate before extending to all resorts** | Matthias repeats the comparison for further winters (at least one early and one recent winter). **Go** if CERRA-Land again has a lower error than ERA5-Land and reproduces the direction of the measured change at most stations. **Fallback** if not: no modelled snow variable; the climate part is reported from the measured stations (elevation and country, SQ1/SQ2) and the resorts are ranked by elevation only, with the limit stated. These criteria are the assistant's proposal; Matthias may tighten them. |
+| **Validation gate: not passed** | First review source precision and terrain/site representation. If a suitable extraction is established, assess additional early/recent winters and held-out behaviour for the actual 30 cm counts and period changes. Lower error than ERA5 or one extra winter alone is insufficient. The team must review acceptance criteria before bulk application. **Working fallback:** measured Swiss findings and explicitly labelled altitude comparisons, without a modelled snow-risk covariate. A Swiss-only sample cannot estimate country differences. |
 | **Until the gate is passed** | No snow variable enters the price model (notebook 07 says so), and the closures test (notebook 08) uses the altitude proxy, labelled as a proxy. |
 
 ## 2. One EUR/CHF rate: the fixed factor 1.05
@@ -45,8 +45,16 @@ This file is the one place where the four open methodological choices of the pro
 ## Still open (not decisions of method)
 
 - Lorenzo and Matthias confirm the four decisions above.
-- Matthias runs the additional-winter check for gate 1 and sends the station-level CERRA-Land table (ZIP of `python src/export_cerra_screening.py`).
-- Visual check on a map of 8 areas whose stored position is 5 to 7 km from the listed lift access, and of the 20 hand-corrected positions.
+- The station-level CERRA-Land handover has been received and reproduced (see below). Further winter checks remain conditional on resolving source precision and reviewing site representation; they are not an instruction to repeat the completed download.
+- Visual map review of the 8 distance flags and 20 hand-corrected positions: they overlap at Lagorai/Passo Brocon, so this is 27 unique areas. A standalone map and row-by-row register are ready in the [1 December progress report](project_progress_20261201.md); no manual review is automatically approved.
+
+## Completed robustness checks (1 December)
+
+`python src/run_project_checks.py` now checks the 293 stored points against the official 2025 Alpine Convention reference perimeter, without changing inclusion flags. All 269 selected points are inside and the 24 excluded points outside. This adds systematic spatial evidence; it does not certify the resort footprint or snow-model elevation, and preserves the 15 individually reviewed / 254 pending scope labels.
+
+Price comparisons have been rerun without the seven recognised cross-border/country-mismatch cases, at the available 2025 FX factor (1.067201 EUR/CHF), without the two manual prices, without flagged map positions, and with combined exclusions. The working 1.05 factor and source country assignments are unchanged. Scaling, choosing k and clustering are fitted inside each training fold for the new CV results. The positive group association persists; details and intervals are in the saved outputs. These checks are completed and need not be deferred to the final week.
+
+The earlier 29 November gate relied on "better than ERA5 and direction agreement"; this revision states why that is insufficient. Precision/site prerequisites remain working limits: no bulk use or snow-risk label while they are unresolved, and an additional winter alone cannot validate both ten-winter means. The measured fallback remains Swiss-only. The technical source-precision question is recorded as submitted in the existing public project record; no technical resolution is documented here. Private correspondence is excluded from this update.
 
 ## New station-level evidence from Matthias (29 November)
 

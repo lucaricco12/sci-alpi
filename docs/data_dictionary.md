@@ -194,3 +194,25 @@ The SQLite additions use `checkpoint_` table names plus `pilot_resort_id_crosswa
 | `sq3_status.json` | `07` | Features used, features excluded because unverified, sample size, seed. |
 | `sq5_chi_squared_results.csv` | `08` | One row per chi-squared test of SQ5 (main test A, status test B, sensitivity rows): counts, chi², p-value (also Yates and Fisher), odds ratio with 95 % CI, Cramér's V, smallest expected count. |
 | `sq5_status.json` | `08` | States that the risk class is an altitude proxy, not days with snow (**PROVISIONAL**). |
+
+## Saved-data quality checks (1 December 2026)
+
+`notebooks/09_project_checks.ipynb` / `src/run_project_checks.py` add the outputs below. They preserve the source feature table, price records, inclusion flags and roster coordinates. The checkpoint map is now filtered to the same 269 selected areas as the price analysis.
+
+| File | Meaning and limits |
+| --- | --- |
+| `alpine_convention_perimeter_2025.geojson` | Official 2025 reference perimeter, server-reprojected to EPSG:4326. Administrative extent, not a resort footprint; CC BY 4.0. URL, citation, retrieval time and exact response hash: `data/config/alpine_convention_perimeter_2025_source.json`. |
+| `resort_scope_reference_audit.csv` | One row per retained source ID (293); point/perimeter and listed-access checks, old scope flags preserved. All 269 selected points inside and all 24 excluded points outside the reference. A point check does not approve a manual footprint/elevation review. |
+| `resort_visual_review.csv` | 27 unique positions from the overlapping 8-distance/20-manual lists; all manual map-review statuses remain pending. `docs/resort_location_review.html` plots stored and retained source access points. |
+| `price_sensitivity_models.csv` | Six scenarios, four price models per scenario. Full-sample log-relative-price R-squared; CV euro/log RMSE with scaler, k selection, clustering and regression fitted inside each training fold. |
+| `price_sensitivity_coefficients.csv` | Full-sample log coefficients, HC3 standard errors, p-values and transformed intervals. Highest-vs-lowest group is a combined size/prestige association, never an isolated prestige or snow effect. |
+| `price_sensitivity_fold_audit.csv` | Each fold's train/test sizes, training-only scaler means, chosen k and hash of training IDs. |
+| `price_sensitivity_heldout_predictions.csv` | Exactly one held-out prediction per resort/model/scenario. Changing samples means RMSE should be compared between models within a scenario. |
+| `price_sensitivity_country_anova.csv` | Ordinary raw-EUR ANOVA on each complete-feature scenario; the separate all-269-price-row comparison is in `price_sensitivity_status.json`. |
+| `project_progress_status.json` | Completed scientific checks, existing submitted-question status and unresolved snow gates. It does not certify all-resort risk or approve team proposals. |
+
+The working FX factor stays 1.05 EUR/CHF. The alternative is 1 / mean(CHF per EUR), restricted to calendar 2025: 255 saved daily observations, 2 January-31 December, factor 1.067200574. The seven border/country checks include the five marked cross-border systems plus the two source-country mismatches. Two manual prices remain flagged. Missing verified slope length excludes Aiguille du Midi from the 268 modelling cases. Group membership can change when scenarios are refitted.
+
+The original notebook-07 CV used groups prepared on all feature rows. Its saved presentation values remain available; the new output names distinguish the stricter training-only pipeline. New results are not a snow-risk premium or a causal effect.
+
+The legacy `sq3_status.json` provisional flag describes feature availability only; it is not a certificate of overall source accuracy, causal validity, team approval or validated climate risk.

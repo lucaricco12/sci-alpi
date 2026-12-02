@@ -77,6 +77,16 @@ def geo_layer(features, name, color, radius=5, show=True, fields=None, aliases=N
     return layer
 
 
+def selected_map_roster(roster, features):
+    """Use the same inclusion flag as price analysis; retain the full roster elsewhere."""
+    if not roster.resort_id.is_unique or not features.resort_id.is_unique:
+        raise ValueError("Map inputs require unique resort IDs.")
+    if set(roster.resort_id) != set(features.resort_id):
+        raise ValueError("Map roster and feature IDs do not agree.")
+    selected = set(features.loc[features.in_alpine_analysis_set, "resort_id"])
+    return roster.loc[roster.resort_id.isin(selected)].copy()
+
+
 def build_map(root):
     root = Path(root)
     folder = root / "docs/assets"
@@ -84,12 +94,15 @@ def build_map(root):
         if not (folder / name).is_file():
             raise FileNotFoundError("Map assets are missing. Run python src/snow_checkpoint_map.py --download-assets once.")
     roster = pd.read_csv(root / "data/processed/resorts_snow_roster.csv")
-    resorts = roster.loc[roster.include_in_alpine_candidate_set].copy().set_index("resort_id")
+    features = pd.read_csv(root / "data/processed/resorts_features.csv")
+    resorts = selected_map_roster(roster, features).set_index("resort_id")
     sample = pd.read_csv(root / "data/processed/checkpoint_resorts_24.csv")
     summary = pd.read_csv(root / "data/processed/model_resort_summary_checkpoint.csv")
     closures = pd.read_csv(root / "data/processed/legambiente_closure_locations.csv")
     observed = pd.read_csv(root / "data/processed/snow_station_changes.csv")
     for row in sample.itertuples(index=False):
+        if row.resort_id not in resorts.index:
+            raise ValueError("The model demonstration must not reinsert an excluded area into the selected map.")
         resorts.loc[row.resort_id, ["latitude", "longitude", "coordinate_method"]] = [row.lat, row.lon, "source_first_listed_lift_access"]
         resorts.loc[row.resort_id, ["source_url", "retrieved_utc", "response_sha256", "access_point_name"]] = [
             row.coordinate_source_url, row.source_retrieved_utc, row.coordinate_source_sha256, row.access_point_name]
@@ -121,7 +134,7 @@ def build_map(root):
             "Base elevation": f"{row.elevation_base_m} m (source-listed)",
             "Coordinates": row.coordinate_method,
             "Snow data": "Not a validated resort snow-risk measurement"}))
-    geo_layer(points, f"{len(resorts)} Alpine candidate areas (source locations)", lambda f: "#768A96", radius=4,
+    geo_layer(points, f"{len(resorts)} selected analysis areas (source locations)", lambda f: "#768A96", radius=4,
               fields=["Name", "Country", "Base elevation", "Coordinates", "Snow data"]).add_to(m)
     limit = max(1., float(summary.lost_snow_days.abs().max()))
     colors = LinearColormap(["#2166AC", "#F7F7F7", "#B2182B"], vmin=-limit, vmax=limit)
@@ -168,7 +181,7 @@ def build_map(root):
         <strong style="font-size:17px">SCI · Snow and ski-area locations</strong><br>
         Winters ending 1986–1995 versus 2016–2025.<br>
         <strong>Model layer: exploratory, not validated resort risk.</strong><br>
-        {len(resorts)} candidate areas from the repaired roster; 24 model points retain their own source-reviewed extraction positions. Six scope flags remain pending agreement.<br>
+        {len(resorts)} areas selected by the same inclusion flag as the price analysis; 24 model points retain their source-reviewed extraction positions. Other retained entries are excluded from this layer.<br>
         Closures: {len(located)}/{len(closures)} extracted records located approximately; {len(unresolved)} unresolved and not plotted.<br>
         This is the 184-record extracted sample, not a complete census of Italian closures.<br>
         <span style="color:#762A83">●</span> Abandoned &nbsp; <span style="color:#9A651B">●</span> Temporarily closed<br>
@@ -179,7 +192,7 @@ def build_map(root):
     m.get_root().html.add_child(folium.Element(panel))
     target = root / "docs/ski_resorts_closures_map.html"
     m.save(target)
-    count_table = pd.DataFrame([{"layer": "candidate_resorts", "source_records": len(resorts), "plotted_records": len(resorts)},
+    count_table = pd.DataFrame([{"layer": "selected_analysis_resorts", "source_records": len(resorts), "plotted_records": len(resorts)},
                                {"layer": "model_reference_sample", "source_records": len(summary), "plotted_records": len(summary)},
                                {"layer": "measured_swiss_stations", "source_records": len(observed), "plotted_records": len(observed)},
                                {"layer": "extracted_closure_records", "source_records": len(closures), "plotted_records": len(located)},
@@ -194,7 +207,7 @@ def static_map(root, geometry, resorts, sample, closures, colors):
     for feature in geometry["features"]:
         for polygon in feature["geometry"]["coordinates"]:
             ax.add_patch(Polygon(polygon[0], facecolor="#EDF1F0", edgecolor="#A4B2BA", lw=.6))
-    ax.scatter(resorts.longitude, resorts.latitude, color="#A7B5BD", s=9, alpha=.6, label="Alpine candidate areas")
+    ax.scatter(resorts.longitude, resorts.latitude, color="#A7B5BD", s=9, alpha=.6, label=f"Selected analysis areas (n={len(resorts)})")
     plotted = closures.loc[closures.latitude.between(43, 49.2) & closures.longitude.between(4, 17.5)]
     ax.scatter(plotted.longitude, plotted.latitude, marker="x", s=22, c="#762A83", label=f"Closure records in this view (n={len(plotted)})")
     ax.scatter(sample.lon, sample.lat, c=[colors.rgb_hex_str(v) for v in sample.lost_snow_days], s=55,
@@ -205,7 +218,7 @@ def static_map(root, geometry, resorts, sample, closures, colors):
     ax.set_aspect(1/np.cos(np.radians(46)))
     ax.set_title("Study locations and extracted closure records", loc="left", fontsize=16, fontweight="bold", pad=16)
     ax.legend(loc="upper left", framealpha=.95, fontsize=9)
-    fig.text(.08, .055, "Coloured points: unvalidated model loss (red = fewer recent days). Gray points: candidates; six scope flags remain.", fontsize=9)
+    fig.text(.08, .055, "Coloured points: unvalidated model loss (red = fewer recent days). Gray points: selected analysis areas.", fontsize=9)
     fig.text(.08, .03, "Closures are approximate municipality positions. The interactive map includes all located Italian entries and exact source notes.", fontsize=9)
     fig.text(.08, .008, "Sources: Skiresort / Open-Meteo / Legambiente / OpenStreetMap / Natural Earth · Full methods: docs/matthias_checkpoint_report.md", fontsize=8)
     fig.tight_layout(rect=(.03, .08, .98, .98))

@@ -1,0 +1,39 @@
+{
+  "checked_on": "2026-12-01",
+  "operational_sample_changed": false,
+  "scope": {
+    "n_retained": 293,
+    "n_selected": 269,
+    "selected_points_outside_reference": 0,
+    "excluded_points_inside_reference": 0,
+    "n_distance_reviews": 8,
+    "n_manual_position_reviews": 20,
+    "n_unique_map_review_positions": 27,
+    "n_map_review_overlap": 1,
+    "manual_scope_reviews_pending_selected": 254,
+    "manual_map_reviews_completed_by_this_script": 0,
+    "sample_changed": false,
+    "source_manifest": "data/config/alpine_convention_perimeter_2025_source.json"
+  },
+  "price_checks_completed": 6,
+  "checkpoint_map_selected_areas": 269,
+  "price_cross_validation": "Scaler, k selection (2-6; smallest group >=15), clusters and regression fitted within each training fold",
+  "snow_risk_ready": false,
+  "snow_risk_added_to_price_model": false,
+  "measured_station_winters_rechecked": 400,
+  "measured_mean_loss_days": 15.38,
+  "cerra_validated_winters": 1,
+  "cerra_precision_issue_resolved": false,
+  "support": {
+    "technical_question_record": "docs/cerra_land_provider_question.md",
+    "submission_status": "Already submitted in the existing public project record",
+    "technical_resolution_documented_in_repository": false
+  },
+  "method_choices": "Operational assumptions retained; other team members' approval is not inferred.",
+  "remaining": [
+    "Visual review of 27 unique positions in the overlapping 8/20 lists",
+    "Review CERRA source precision and model terrain/site representation",
+    "Further early/recent and held-out snow validation if a suitable source is established",
+    "Team confirmation of proposed methods; final course submission and video"
+  ]
+}
