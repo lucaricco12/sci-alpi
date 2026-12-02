@@ -1,3 +1,5 @@
+> **Update, 2 December 2026:** The full tested implementation has now been published to [main, commit 9f8d026](https://github.com/lucaricco12/sci-alpi/commit/9f8d0261af9a458b0943b01bea8eeb04e3cca811). Start with the [current project report](https://github.com/lucaricco12/sci-alpi/blob/main/docs/project_progress_20261201.md) and [notebook 09](https://github.com/lucaricco12/sci-alpi/blob/main/notebooks/09_project_checks.ipynb). The workspace/publication blocker described in the snapshot below is resolved. Its scientific limitations remain applicable.
+
 # Verified project progress — 1 December 2026
 
 ## Publication status
