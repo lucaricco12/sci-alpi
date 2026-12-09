@@ -1,0 +1,41 @@
+{
+  "dataset": "reanalysis-cerra-land",
+  "version": "2",
+  "announcement": "https://forum.ecmwf.int/t/new-version-for-cerra-land-data-for-the-period-may-2021-july-2025/15720",
+  "metadata_snapshot": "data/config/cerra_land_cds_v2",
+  "default_version_without_keyword": "1",
+  "coverage": "May 2021 to July 2025 only; not all 20 study winters",
+  "probe_request": {
+    "variable": [
+      "snow_depth"
+    ],
+    "level_type": [
+      "surface"
+    ],
+    "product_type": [
+      "forecast"
+    ],
+    "year": [
+      "2025"
+    ],
+    "month": [
+      "02"
+    ],
+    "day": [
+      "15"
+    ],
+    "time": [
+      "03:00"
+    ],
+    "leadtime_hour": [
+      "3"
+    ],
+    "data_format": "grib",
+    "version": "2"
+  },
+  "n_fields": 1,
+  "valid_time_utc": "2025-02-15T06:00:00+00:00",
+  "cache_file": "data/raw/cerra_land/3979910a3286421e150b.grib",
+  "status": "plan_only; no authenticated V2 result verified",
+  "limits": "The rerun announcement does not certify snow precision, station agreement or decade trends."
+}

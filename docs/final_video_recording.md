@@ -1,0 +1,91 @@
+# Final video: record the project you actually completed
+
+Use the group's existing completed deck. This is a recording guide, not a replacement presentation. The team plan specifies **15 minutes total, approximately five per student**, with Matthias assembling the clips and Luca uploading. Aim for about **4 minutes 50 seconds per person** to leave room for pauses/transitions. Check the actual course timing rules before export.
+
+## Suggested running order
+
+| Time budget | Speaker | Explain in ordinary language | Visuals already available |
+| --- | --- | --- | --- |
+| 0:00–4:50 | Luca | Question; multiple sources; joining and storing data; price differences and the affordability index | Existing introduction/data slides; database query; country plot; working-hours matrix |
+| 4:50–9:40 | Matthias | Measured snow change; checking the snow models; what the price model can and cannot say | Station change chart, separate model check, k-means/price figure and model comparison |
+| 9:40–14:30 | Lorenzo | Resort/hotel collection and repair; Italian closure comparison; joint conclusions, limitations and AI reflection | Existing collection, closure and conclusion slides |
+
+This is a proposed order to avoid repeating one another, not confirmation that everyone has accepted it. Each student should describe their actual contribution and be able to explain the overall project. Move existing slides as needed; exact slide numbers depend on the final deck, which this workflow has not edited or verified.
+
+## Matthias: a plain-English version to practise
+
+Use the following to understand the story. Then record from the short cues underneath, not by reading it word for word. About 600 words at 125–130 words per minute is roughly five minutes; time your own recording.
+
+**What did we count?**
+
+“My part was mainly the snow data and checking whether we could trust it. We wanted to count how many days a place had at least 30 centimetres of snow on the ground. So this is snow depth, not how much fresh snow fell. We used the same winter window each time, from December to mid-April, and compared ten older winters with ten recent winters.
+
+**What did the real measurements show?**
+
+“We started with measurements from 20 Swiss stations, all above 1000 metres. Each station had all 20 winters. The average went from about 78 qualifying days to 63. That is around 15 fewer days per winter. The 11 stations below 1500 metres lost about 22 days. The nine higher stations lost about seven. That supports a stronger decline at the lower stations in our sample. It does not tell us what happened in every Alpine country, because all these stations are in Switzerland.
+
+**Why did we need a computer model?**
+
+“We also wanted comparable snow data for the ski resorts, where we do not have the same long measurement records. A weather reanalysis gives an estimate for each cell on a map. But an estimate still needs checking. A cell can represent a different height or terrain from the actual station, which matters a lot in the mountains.
+
+**Did the models work?**
+
+“We compared their counts with the station measurements. First, ERA5-Land counted far too many snow-covered days and did not reproduce the measured decline. Then we tested CERRA-Land. This next comparison is separate: it uses just the winter ending in 2025, not the whole twenty-winter study. CERRA counted about 21 days too many on average, compared with about 66 for ERA5. But its average absolute error was still 48 days per station. Positive and negative mistakes can cancel in the average bias, so the smaller bias does not mean the model is accurate.
+
+**What happened with Copernicus?**
+
+“We also found that the original extracted snow depths came in 12.5-centimetre steps. That matters when our cutoff is 30 centimetres. We contacted the provider. A new Version 2 is now available for part of the period, but it must be selected explicitly; the default still gives the old version. We prepared a small separate test. We cannot yet say it fixes our snow data, and even finer values would not automatically solve the grid-elevation problem. That is why we did not turn the unverified model into a risk score for every resort.
+
+**What can we say about prices?**
+
+“The separate price analysis is already possible. Resorts were grouped using six size and prestige indicators, such as slope length, lift numbers and nearby tagged four- and five-star hotels. Price was not used to make the groups. We then compared prices while accounting for base elevation, distance and country. The larger, higher-scoring group had an association of about 26 percent with higher adjusted prices when country was included. That is an association, not proof that prestige causes the difference.
+
+**How did we check the price model?**
+
+“We repeatedly left some resorts out, fitted the model on the others and predicted the left-out prices. The country-plus-characteristics model had a root-mean-square error of about 12 euros, compared with about 19 euros for a simple baseline. We also checked alternative exchange rates and questionable observations. So our useful result is the measured Swiss snow decline and the separate price patterns. Whether climate risk itself affects prices remains an unanswered question.”
+
+## The short cue card
+
+1. **Count:** ground depth ≥30 cm; Dec–mid-April; same observation time.
+2. **Measured:** 20 Swiss stations; 78 → 63 days; lower −22, higher −7; Swiss sample only.
+3. **Check models:** station measurement versus map-cell estimate; height/terrain mismatch.
+4. **Separate winter 2025:** CERRA bias +21, MAE 48; ERA bias +66; bias can cancel errors.
+5. **Provider:** original 12.5 cm steps; Version 2 now available but not yet verified; no all-resort risk claim.
+6. **Prices:** six features → two groups; price excluded from grouping; adjusted association about +26%.
+7. **Prediction:** full training-fold procedure; EUR 12 RMSE versus 19 baseline; no causal or climate-premium claim.
+
+If this runs long, shorten the price section and coordinate it with Luca. Keep the distinction between measured long-run change and the separate one-winter model test.
+
+## Recording steps
+
+1. Use the same final slide file and a 16:9 canvas. Close notifications. Record at 1080p if possible.
+2. Record **screen + your microphone**; face camera can be included if the course requires it. Use headphones to avoid echo. Everyone records their own part.
+3. Make a 10-second test and play it back. Check speech volume and chart readability before recording five minutes.
+4. Keep the slide visible while explaining its meaning. A recording of scrolling through code is useful only when the audience can follow why it matters.
+5. Save the three recordings as `01_luca.mp4`, `02_matthias.mp4`, `03_lorenzo.mp4` in a local `recordings` folder. Other source video formats are accepted too.
+
+Do not add a copied support email, token or private browser profile to the recording. The public release notice is enough to describe the new version.
+
+## Assemble the actual recordings
+
+FFmpeg and ffprobe must be installed. In the repository, run:
+
+```bash
+python src/assemble_project_video.py \
+  recordings/01_luca.mp4 \
+  recordings/02_matthias.mp4 \
+  recordings/03_lorenzo.mp4 \
+  --output submission/video_recording_sci_alpi.mp4
+```
+
+The command preserves the original files and makes a 1080p, 25 fps H.264/AAC MP4 with consistent audio settings. Default total duration is 14–15 minutes; if it exceeds the limit, edit or re-record the relevant part. The script does not cut or speed up anybody. Use `--output submission/video_recording_group_ACTUALNUMBER.mp4` with the real group number if required.
+
+Play the whole final MP4, including both joins. A successful encoding does not prove correct content, good spoken delivery or that the upload is complete. Listen for missing words, echo or uneven volume; check legible labels and that all three contributions are present. If Moodle's size limit is lower than the result, use the course's permitted upload/splitting method rather than deleting a speaker's contribution.
+
+## Last scientific checks before recording
+
+- The original CERRA MAE is **48.05 days**, not 21; 21 is signed bias.
+- **+26.17%** is a conditional group-price association. It is not 26% of explained variation. The raw-price country ANOVA's **29.1%** refers to a different quantity and uses 269 rows.
+- EUR **11.97** is RMSE for M3 with country. M2 without country is EUR **15.32**. The baseline EUR **19.24** predicts the training mean log-relative price, then converts it back to EUR; it is not simply the same raw mean euro price for everyone.
+- Prestige is an imperfect combined proxy, including size and location indicators. Do not say hotel counts prove how rich visitors are or why an operator sets its prices.
+- Country snow differences, all-resort risk and a climate-risk price premium remain untested.

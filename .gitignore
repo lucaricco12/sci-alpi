@@ -223,3 +223,7 @@ data/raw/
 # Private Copernicus credentials belong outside the repository.
 .cdsapirc
 .cdsapirc.*
+
+# Local final exports and students' own recordings; never include these in source.
+submission/
+recordings/

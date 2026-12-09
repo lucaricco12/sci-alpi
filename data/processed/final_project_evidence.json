@@ -1,0 +1,240 @@
+{
+  "as_of": "2026-12-09",
+  "retained_resorts": 293,
+  "selected_alpine_resorts": 269,
+  "excluded_outside_scope": 24,
+  "measured_station_winters": 400,
+  "snow_definition": "Depth >= 30 cm, daily 06 UTC, 1 Dec--15 Apr; winter labelled by ending year",
+  "periods": {
+    "past": "1986--1995",
+    "recent": "2016--2025"
+  },
+  "measured_snow": [
+    {
+      "group": "All 20 stations",
+      "n_stations": 20,
+      "past_days": 78.33999999999999,
+      "recent_days": 62.959999999999994,
+      "lost_days": 15.38
+    },
+    {
+      "group": "Below 1500 m",
+      "n_stations": 11,
+      "past_days": 55.32727272727273,
+      "recent_days": 33.07272727272727,
+      "lost_days": 22.254545454545454
+    },
+    {
+      "group": "At least 1500 m",
+      "n_stations": 9,
+      "past_days": 106.46666666666667,
+      "recent_days": 99.4888888888889,
+      "lost_days": 6.977777777777774
+    }
+  ],
+  "country_prices": [
+    {
+      "country": "AT",
+      "size": 74,
+      "mean": 72.43648648648649,
+      "median": 73.0,
+      "std": 8.507524056287355,
+      "min": 47.0,
+      "max": 86.5
+    },
+    {
+      "country": "CH",
+      "size": 73,
+      "mean": 72.73767123287672,
+      "median": 70.35,
+      "std": 15.55164286789055,
+      "min": 40.95,
+      "max": 121.8
+    },
+    {
+      "country": "FR",
+      "size": 53,
+      "mean": 51.03207547169811,
+      "median": 46.0,
+      "std": 14.318489574200981,
+      "min": 26.0,
+      "max": 84.2
+    },
+    {
+      "country": "IT",
+      "size": 69,
+      "mean": 61.65942028985507,
+      "median": 62.0,
+      "std": 14.460008937843833,
+      "min": 24.0,
+      "max": 89.0
+    }
+  ],
+  "country_anova_269_prices": {
+    "n": 269,
+    "F": 36.197431158819406,
+    "p_value": 1.2239439304333627e-19,
+    "eta_squared": 0.2906705929770506
+  },
+  "price_models": [
+    {
+      "model": "M0",
+      "specification": "Mean-log-relative-price baseline",
+      "n": 268,
+      "r_squared_log_relative": -2.220446049250313e-16,
+      "adjusted_r_squared_log_relative": -2.220446049250313e-16,
+      "cv_rmse_eur": 19.239946101500074,
+      "group_difference_pct": null
+    },
+    {
+      "model": "M1",
+      "specification": "Country",
+      "n": 268,
+      "r_squared_log_relative": 0.44376638493257814,
+      "adjusted_r_squared_log_relative": 0.437445548397721,
+      "cv_rmse_eur": 13.575821049665207,
+      "group_difference_pct": null
+    },
+    {
+      "model": "M2",
+      "specification": "Group + base elevation + distance",
+      "n": 268,
+      "r_squared_log_relative": 0.3558684986690587,
+      "adjusted_r_squared_log_relative": 0.3485488225175707,
+      "cv_rmse_eur": 15.316597153831843,
+      "group_difference_pct": 27.55261072888111
+    },
+    {
+      "model": "M3",
+      "specification": "M2 + country",
+      "n": 268,
+      "r_squared_log_relative": 0.5802514424447096,
+      "adjusted_r_squared_log_relative": 0.5706020503170017,
+      "cv_rmse_eur": 11.970385228197333,
+      "group_difference_pct": 26.17235210195749
+    }
+  ],
+  "price_cv": "Five random folds; scaling, k selection, clustering and regression fitted in each training fold",
+  "affordability_hours": {
+    "CH": {
+      "CH": 1.5600559610765994,
+      "AT": 1.5535962401228296,
+      "FR": 1.0945207922706945,
+      "IT": 1.322452926376311
+    },
+    "AT": {
+      "CH": 3.023083405806821,
+      "AT": 3.0105657297049917,
+      "FR": 2.1209672774434574,
+      "IT": 2.5626551844524483
+    },
+    "FR": {
+      "CH": 3.957773544145219,
+      "AT": 3.9413855982437482,
+      "FR": 2.7767372089501112,
+      "IT": 3.35498811323256
+    },
+    "IT": {
+      "CH": 4.6070181979944,
+      "AT": 4.587941925905131,
+      "FR": 3.232241236137779,
+      "IT": 3.905350096288927
+    }
+  },
+  "earnings_year_by_origin": {
+    "CH": 2023,
+    "AT": 2025,
+    "FR": 2025,
+    "IT": 2025
+  },
+  "earnings_proxy": "Annual Eurostat net earnings divided by 1760 assumed working hours; not actual hourly pay of each skier",
+  "cerra_original_one_winter": [
+    {
+      "winter": 2025,
+      "model": "cerra_land",
+      "n_stations": 20,
+      "bias_days": 20.65,
+      "mae_days": 48.05,
+      "rmse_days": 62.78574679017524,
+      "evidence_status": "daily_table_recomputed; one_winter_only; precision_and_elevation_unresolved"
+    },
+    {
+      "winter": 2025,
+      "model": "era5_land",
+      "n_stations": 20,
+      "bias_days": 65.5,
+      "mae_days": 66.2,
+      "rmse_days": 78.11337913571528,
+      "evidence_status": "daily_table_recomputed; one_winter_only; precision_and_elevation_unresolved"
+    }
+  ],
+  "closures_main": {
+    "n": 185.0,
+    "closed_at_risk": 68.0,
+    "closed_not": 48.0,
+    "other_at_risk": 6.0,
+    "other_not": 63.0,
+    "p_value": 2.0394120259148274e-11,
+    "odds_ratio": 14.875,
+    "or_ci_low": 5.955904915834021,
+    "or_ci_high": 37.150630865807834
+  },
+  "sqlite_table_counts": {
+    "resort_roster": 293,
+    "resorts": 293,
+    "closures": 184,
+    "country_stats": 123,
+    "fx_eur_chf_daily": 4098,
+    "station_winters": 400,
+    "snow_summary_pilot": 10,
+    "snow_winters_pilot": 20,
+    "pilot_resort_id_crosswalk": 10,
+    "checkpoint_snow_model_winters": 480,
+    "checkpoint_snow_model_summary": 24,
+    "checkpoint_closure_locations": 184,
+    "checkpoint_climate_model_metrics": 3,
+    "checkpoint_climate_coefficients": 15,
+    "checkpoint_station_tests": 5,
+    "checkpoint_data_quality": 3
+  },
+  "not_established": [
+    "Four-country snow change",
+    "Validated snow risk for 269 resorts",
+    "Climate-risk price premium",
+    "Snow as a cause of closure"
+  ],
+  "cerra_v2": {
+    "announced": "2026-12-04",
+    "required_api_selection": {
+      "version": "2"
+    },
+    "coverage": "May 2021--July 2025",
+    "status": "Public metadata verified; authenticated V2 snow test not yet available here",
+    "announcement": "https://forum.ecmwf.int/t/new-version-for-cerra-land-data-for-the-period-may-2021-july-2025/15720"
+  },
+  "source_sha256": {
+    "resorts_features.csv": "4e2f4c9f023ffde2018035b5408e3e21299b3577abcdf1fb60b5afab2045a90e",
+    "resorts_snow_roster.csv": "8da4da621a9dafb70304daea35b65f29cee52b298fee48c9d571c9c3c60f685b",
+    "country_stats.csv": "d5fc1db4bf34f97cb9505fe3565109850376c107802ab48bb667abdea0e5f5cc",
+    "meteoswiss_station_winters.csv": "8e9764399d0d27ef9c137a6ac3eafa7383154cf54c3e0cbce18e66b9e4c43520",
+    "snow_measured_elevation_summary.csv": "1b3d3183f02112a092f2f2b330eaacddc165e3c9c99854e5a719866a96247d55",
+    "snow_station_changes.csv": "e62ff06f471bd8a7ffba8c09f93a0f86d1b1fedc250b8f793ee810f306ac75f2",
+    "snow_validation_metrics.csv": "a973a9bfc51a68a6f50d8bc1cf0f04ad2df05536492f2eb57bacbc35287f8c59",
+    "cerra_land_2025_metrics.csv": "9ecd02cb411f34eb7111a9ec4b7c69fc8fc7f01f8040273ea4a94555c063ec20",
+    "cerra_land_2025_station_depths.csv": "8b0fa7eec2782168d8404d332956dc1adf46f70e709561177467f20d6988e78c",
+    "price_sensitivity_models.csv": "20a15ba9c13cafacc0471822f1f2977788e2c9b2e901ea3ddb6ca16e63bd9eb1",
+    "price_sensitivity_coefficients.csv": "2ffe6bb90849b4583e4b888de631fa13fbff7af61b5d1c986be2edf241ef3d0b",
+    "price_sensitivity_heldout_predictions.csv": "bb7e21dc11afbc13e002df0de4c8c214b834f36e5bc63cd94c1ce1f56bc91bb3",
+    "price_sensitivity_status.json": "7c9f0e2a2d8dd504096348a02e78a914971bc255aaab01f228692f97f993fd21",
+    "sq5_chi_squared_results.csv": "6ca5d081439e49d5ba59ae07328bf6daa3c0562b2e82d8564e56fe5be3e816dd",
+    "sq5_status.json": "8c8aca8b74b43dd9ed2581d9eb1d90b9f5fa9b332e2ac671ff0b213202c168f8"
+  },
+  "sqlite_sha256": "bde59479695f4d43d199fc58e1c8276a7ba004c65027772b97b72ca895eae302",
+  "software": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "statsmodels": "0.15.0"
+  }
+}

@@ -221,3 +221,14 @@ The legacy `sq3_status.json` provisional flag describes feature availability onl
 ## Location follow-up files (2 December 2026)
 
 `data/config/resort_location_review_20261202.csv`: 27 unique original cases; original coordinates and flag membership, assistant visual observation, point role, action, named access coordinates/description, source receipt and map link. `visual_screening_completed` is not elevation or snow certification. `resort_location_review_access_evidence.csv`: parsed access references from all 27 arrival pages; duplicate responsive-page entries may occur, so row count is not a count of distinct lifts. `location_review_hotels_snapshot_20261202.json`: reproducible hotel point sets and old/new-centre counts; Brocon mirror provider date is July 2026. `resort_location_correction_audit.csv`: three correction/hotel receipts. `resort_location_review_status.json`: completion and remaining gates. `price_sensitivity_models_before_location_review.csv`: prior saved summary. Coordinate method `source_named_access_review_20261202` and check `named_access_reference_verified` describe a named access reference, not a certified ski-base elevation. The retained source verification CSV is historical; the current map cohort is reconstructed using the dated review. Measured snow and CERRA handover tables are unchanged.
+
+
+## Final handover outputs (9 December 2026)
+
+- `final_project_evidence.json`: consolidated values and input hashes; `not_established` records unsupported questions; authenticated CERRA V2 is not claimed.
+- `final_model_metrics.csv`: current 268-case price sample, full-fit R²/adjusted R² on log PLI-relative prices, held-out RMSE in EUR and conditional group-price difference in percent. M0 is the mean-log-relative-price baseline, not a common raw mean EUR price.
+- `final_country_prices.csv`: 269 selected raw EUR list prices; country sample size, mean, median, standard deviation, minimum and maximum.
+- `final_affordability_hours.csv`: rows = earnings origin, columns = destination; mean destination pass divided by origin net annual earnings/1760. CH earnings are 2023; others 2025.
+- `data/config/cerra_land_cds_v2/`: separate public catalogue/form/constraints/notice and SHA-256 receipts retrieved 9 December; V2 covers May 2021–July 2025.
+- `data/config/cerra_land_v2_plan.json`: exact explicit-version one-field request, valid time and separate cache identity; offline plan, not successful retrieval evidence.
+- `data/raw/cerra_land_v2/` (not committed): optional probe and winter-screening diagnostics. Off-lattice depths mean finer values in that sample, not certified model accuracy or validated resort risk.

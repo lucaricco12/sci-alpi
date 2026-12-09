@@ -1,5 +1,17 @@
 # Climate Change, Snow Economics, and Ski Pass Pricing across the Alps
 
+## Final project and video handover (9 December 2026)
+
+The concept presentation is complete. Start with the [final checked findings](docs/final_project_report.md), [hand-in checklist](docs/final_submission_checklist.md) and [15-minute recording guide](docs/final_video_recording.md). The final scope is measured Swiss snow change and separate price, affordability and exploratory closure analyses. Four-country snow change and a climate-risk price premium have not been established.
+
+```bash
+python src/build_final_materials.py
+```
+
+This rebuilds final tables/report and a verified `submission/materials_sci_alpi.zip` from tracked project files, without network requests. Each student still needs to record their own part; `src/assemble_project_video.py` joins the three recordings. The completed deck and Moodle submission are separate items, not certified by this command.
+
+**Copernicus update:** Version 2 was publicly released on 4 December for May 2021–July 2025. Existing requests still default to Version 1. See the [exact version-aware one-field test](docs/cerra_v2_update_20261209.md); do not repeat the old bulk command expecting new data. Authenticated V2 data and the snow-risk validation gate remain unverified here.
+
 Data Analytics project, ZHAW School of Management and Law, HS2026 (Dr. Mario Gellrich).
 
 **Team:** Luca · Lorenzo · Matthias

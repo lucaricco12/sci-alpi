@@ -122,7 +122,8 @@ def validate_request(request, form, constraints):
         if key not in fields or not set(values).issubset(fields[key]["details"]["values"]):
             raise ValueError(f"Request field is absent or unsupported in the saved CDS form: {key}")
     keys = [key for key in request if key != "data_format"]
-    for values in itertools.product(*(request[key] for key in keys)):
+    selections = [request[key] if isinstance(request[key], list) else [request[key]] for key in keys]
+    for values in itertools.product(*selections):
         if not any(all(value in row.get(key, []) for key, value in zip(keys, values)) for row in constraints):
             raise ValueError("Request contains a combination unavailable in the CDS constraints snapshot.")
 

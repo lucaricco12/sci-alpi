@@ -1,0 +1,26 @@
+{
+  "retrieved_utc": "2026-12-09T12:09:54.855098+00:00",
+  "sources": [
+    {
+      "file": "catalogue.json",
+      "source_url": "https://cds.climate.copernicus.eu/api/catalogue/v1/collections/reanalysis-cerra-land",
+      "sha256": "e9d264edb275724a97c4e105173e0668a36d64afac3ae1baad46a276973c8488"
+    },
+    {
+      "file": "form.json",
+      "source_url": "https://object-store.os-api.cci2.ecmwf.int:443/cci2-prod-catalogue/resources/reanalysis-cerra-land/form_37c1549fb87be9633ff6c19c0e608a550d011b77b312903b663ae72713145ec6.json",
+      "sha256": "37c1549fb87be9633ff6c19c0e608a550d011b77b312903b663ae72713145ec6"
+    },
+    {
+      "file": "constraints.json",
+      "source_url": "https://object-store.os-api.cci2.ecmwf.int:443/cci2-prod-catalogue/resources/reanalysis-cerra-land/constraints_2471580ae790f10dce5a6c53d6870aee81f8873807b0518569cdc2fb89fb37ad.json",
+      "sha256": "2471580ae790f10dce5a6c53d6870aee81f8873807b0518569cdc2fb89fb37ad"
+    },
+    {
+      "file": "messages.json",
+      "source_url": "https://cds.climate.copernicus.eu/api/catalogue/v1/collections/reanalysis-cerra-land/messages",
+      "sha256": "d88a287360b3a824cc8f8be33279b9e44ef786b9f25253f417a681be1592c582"
+    }
+  ],
+  "note": "Public metadata, not authenticated snow data. Version 2 must be selected explicitly; Version 1 remains default."
+}

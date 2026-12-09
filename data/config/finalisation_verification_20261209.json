@@ -1,0 +1,31 @@
+{
+  "checked_on": "2026-12-09",
+  "base_commit": "eab2fd704de252f670b3c44cc242dcf65618ef05",
+  "tests": {
+    "passed": 162,
+    "subtests_passed": 16,
+    "command": "python -m pytest -q"
+  },
+  "saved_data_checks": [
+    "293 unique feature/roster IDs and identical coordinates",
+    "269 selected prices and 268 complete-feature model cases",
+    "400 complete measured station-winters; 15.38-day loss reproduced",
+    "Every saved held-out prediction reproduces its scenario/model RMSE",
+    "SQLite integrity plus current CSV/coordinate/price agreement",
+    "Public V2 catalogue/form/constraints/notice source hashes verified"
+  ],
+  "media_integration_test": {
+    "input": "Three temporary synthetic colour/audio clips, mixed resolution/aspect/frame rates and 44.1 kHz audio",
+    "output_verified": {
+      "video": "H.264, 1920x1080, 25/1 fps",
+      "audio": "AAC, 48000 Hz, stereo"
+    },
+    "actual_student_video_created": false
+  },
+  "authenticated_cds_v2_retrieved": false,
+  "old_snow_inputs_replaced": false,
+  "climate_risk_price_effect_established": false,
+  "final_presentation_edited_or_certified": false,
+  "moodle_deadline_or_submission_verified": false,
+  "postgresql_live_execution_verified": false
+}

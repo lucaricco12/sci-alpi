@@ -2,13 +2,15 @@
 
 This file records the four method proposals and the operational assumptions already used by the project. Luca asked the AI assistant to document them on 29 November, using Matthias's recommendations (`docs/matthias_coordinate_handover.md`) where supported. **Status: proposed by Luca and Claude, to be confirmed by Lorenzo and Matthias.** The 1 December checks retain the working assumptions and do not infer anyone else's approval. If an agreed decision changes, change it here first and then the files listed under "Where it is applied".
 
+**9 December follow-up:** the final handover uses the measured Swiss fallback and separate price/altitude analyses. Copernicus has publicly released V2 for May 2021–July 2025; a separate explicit-version probe is prepared, not yet authenticated here. See `docs/cerra_v2_update_20261209.md`. This update does not infer other team members' approval or certify the original snow-risk question.
+
 ## 1. Snow data for all resorts: CERRA-Land, checked against stations
 
 | | |
 | --- | --- |
 | **Proposed source, not yet approved for bulk use** | **CERRA-Land** is the regional candidate for a common snow indicator across four countries. Measured station data (MeteoSwiss) are the current benchmark. Source precision, terrain/site representation and suitability for the period comparison remain unresolved. Matiu et al. (2021) supplies literature context rather than the current measured input. |
 | **Why investigate it** | In the first complete screening (winter 2025, 20 Swiss stations) CERRA-Land's MAE is 48.1 days against ERA5-Land's 66.2 (RMSE 62.8 vs 78.1; signed bias +20.7 vs +65.5). This is a reason to investigate the candidate, not sufficient evidence of accuracy or proof that no alternative source exists. |
-| **Limits that must be stated** | One winter, Switzerland only, numbers transcribed from Matthias's terminal output (`data/processed/cerra_land_2025_reported_screening.csv`); an average error of 48 days is still large. ERA5-Land is not used for resort conclusions (it counts about 54 to 65 snow days too many and does not reproduce the measured loss of 15.4 days per winter). |
+| **Limits that must be stated** | One winter, Switzerland only. The station-level handover now reproduces the original screenshot metrics (`data/processed/cerra_land_2025_metrics.csv`); an average error of 48 days is still large. ERA5-Land is not used for resort conclusions (it counts about 54 to 65 snow days too many and does not reproduce the measured loss of 15.4 days per winter). |
 | **Validation gate: not passed** | First review source precision and terrain/site representation. If a suitable extraction is established, assess additional early/recent winters and held-out behaviour for the actual 30 cm counts and period changes. Lower error than ERA5 or one extra winter alone is insufficient. The team must review acceptance criteria before bulk application. **Working fallback:** measured Swiss findings and explicitly labelled altitude comparisons, without a modelled snow-risk covariate. A Swiss-only sample cannot estimate country differences. |
 | **Until the gate is passed** | No snow variable enters the price model (notebook 07 says so), and the closures test (notebook 08) uses the altitude proxy, labelled as a proxy. |
 
@@ -27,7 +29,7 @@ This file records the four method proposals and the operational assumptions alre
 | | |
 | --- | --- |
 | **Decision** | One row per Skiresort URL and one country per row, as in `resorts_features.csv`. Areas that belong to two countries are kept once (never counted twice in totals) and are identifiable: five carry `country_memberships` with two countries (Espace San Bernardo, Ischgl/Samnaun, Portes du Soleil, Via Lattea, Zermatt/Cervinia). Two more areas have a different country on the source page than in our table: **Fellhorn/Kanzelwand** (Germany/Austria) and **Kanin/Sella Nevea/Bovec** (Slovenia/Italy). They keep the current country and are flagged in `data/processed/resort_coordinate_verification.csv` (`country_match = False`); no unilateral reassignment. |
-| **For the final project** | Country comparisons are shown with and without the cross-border areas as a sensitivity check (not yet run). |
+| **For the final project** | Country comparisons with and without the seven border/country-mismatch cases have been run in notebook 09 and `price_sensitivity_*.csv`; source country assignments are retained. |
 
 ## 4. Areas outside the Alps
 
