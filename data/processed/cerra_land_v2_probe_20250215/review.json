@@ -1,0 +1,33 @@
+{
+  "version": "2",
+  "valid_time_utc": "2025-02-15T06:00:00+00:00",
+  "n_stations": 20,
+  "n_changed_depths": 19,
+  "n_nonzero_depths": 19,
+  "n_off_old_0_125m_lattice": 19,
+  "n_changed_30cm_classifications": 0,
+  "status": "one_field_diagnostic_only; model_accuracy_and_trends_not_validated",
+  "interpretation": "Values off the old lattice demonstrate finer values in this sample, not accurate station depths. No off-lattice values is inconclusive for one day.",
+  "checked_on": "2026-12-09",
+  "file_hashes_verified": true,
+  "reported_grib_header_consistent": true,
+  "reported_grib_response_sha256": "b1de6a4f51a2b8bdee9bd0a8740149fade94874ecec13a728726700a3d19477c",
+  "binary_grib_provided_for_independent_decode": false,
+  "n_above_30cm_original": 14,
+  "n_above_30cm_v2": 14,
+  "max_absolute_depth_difference_cm": 5.8258056640625,
+  "mean_absolute_depth_difference_cm": 2.500152587890625,
+  "all_original_depths_equal_nearest_12_5cm_rounding_of_v2": true,
+  "one_field_precision_check_passed": true,
+  "full_winter_v2_accuracy_verified": false,
+  "resort_risk_validated": false,
+  "original_winter_mae_days_unchanged": 48.05,
+  "conclusion": "Finer depths demonstrated at all 19 nonzero sampled points; no 30 cm classifications change on this day. No winter accuracy or trend claim follows.",
+  "payload_sha256": {
+    "v2_probe_2025-02-15.csv": "69e54fb03c8ed0ea36a5a47f1792722fe7143352a747dbf598fe04ece193a4ae",
+    "v2_probe_2025-02-15.json": "27025fa3d4aed674b4af17877ba8975832fe8d58ae39ef08067a1ea3cca7d5bd",
+    "grib_inspection.json": "7944fd696bae27781d712e14c2bd16c15592a22e1da3afb64217c0d1683d09ea",
+    "manifest.json": "ceedeb0839ee6d21b85f5744897ba52016a431cc8309c6b52ba9d795f693f807"
+  },
+  "source_zip_sha256": "0cb7e9523320e65cf8ea6caa1d1b0110ece8af590a9b2dd3623d5aa3389788b9"
+}

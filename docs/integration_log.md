@@ -187,3 +187,12 @@ Built on main eab2fd7. Retained all 293 feature/roster IDs, 269 selected prices,
 Added separate public CDS metadata for the 4 December Version 2 release. Version is explicit in each new request and therefore in cache identity. Probe comparison requires matching station/time/grid keys; it reports precision/threshold changes without calling them validation. V2 outputs remain under untracked raw data and can be shared through a small allowlisted ZIP. Source precision, site representation and full climate-risk inference remain unresolved. The final report documents the measured Swiss fallback and a separate price analysis rather than claiming the original all-resort question was solved.
 
 The materials builder archives only regular tracked project files, excludes private configuration/raw downloads/recordings and checks every archived hash. Video assembly uses students' existing recordings in an explicit order, standardises encoding/audio and preserves originals; actual recording, final deck verification, Moodle details and upload remain the group's tasks.
+
+
+## 9 December 2026 — Version 2 one-field handover received
+
+Source ZIP SHA-256: 0cb7e9523320e65cf8ea6caa1d1b0110ece8af590a9b2dd3623d5aa3389788b9. Retained its three original payloads and manifest under data/processed/cerra_land_v2_probe_20250215, plus an independently recomputed review. No raw account credentials or private correspondence are included. The input ZIP is not extracted by arbitrary member paths: only the four expected members, size limits and hash matches are accepted.
+
+Matched the explicit V2 snow field valid 15 February 2025 at 06 UTC to the same 20 IDs/time/grid cells and original depth values. Results: 19 changed/nonzero/finer depths; 14 above 30 cm in each extraction; 0 changed threshold classes; mean/max absolute differences between versions 2.50/5.83 cm. These centimetre differences are not station errors. Inspection reports 24 bits but the binary GRIB is not included; the reported binary hash cannot be rechecked locally. The one-field precision check is completed, while full-winter accuracy, elevation matching and trend/risk validation remain open.
+
+The final evidence generator now verifies the saved handover on regeneration and includes its hashes, results and limits. The report, recording guide and next steps reflect this evidence. No original winter table, 48.05-day MAE, measured decline, price model, country assignment or resort-risk classification is replaced.

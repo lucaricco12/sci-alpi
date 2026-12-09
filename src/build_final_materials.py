@@ -19,6 +19,7 @@ import numpy as np
 import pandas as pd
 
 from price_sensitivity import country_anova
+from cerra_v2_review import MEMBERS as V2_MEMBERS, SAVED as V2_SAVED, saved_review as saved_v2_review
 from snow_validation import load_observations, project_root
 
 SOURCE_FILES = ["resorts_features.csv", "resorts_snow_roster.csv", "country_stats.csv",
@@ -120,6 +121,12 @@ def collect_evidence(root):
                 "source_sha256": {name: digest(folder / name) for name in SOURCE_FILES},
                 "sqlite_sha256": digest(db_path),
                 "software": {name: importlib.metadata.version(name) for name in ["numpy", "pandas", "scipy", "scikit-learn", "statsmodels"]}}
+    v2 = saved_v2_review(root)
+    if v2 is not None:
+        evidence["cerra_v2"].update({"status": "One-field authenticated handover received; hashes and station comparison recomputed; winter accuracy remains unvalidated",
+                                      "probe_review": v2})
+        evidence["source_sha256"].update({str(Path(V2_SAVED).relative_to("data/processed")/name): digest(Path(root)/V2_SAVED/name)
+                                            for name in [*V2_MEMBERS, "review.json"]})
     return evidence, pd.DataFrame(snow), country.reset_index(), pd.DataFrame(model_rows), matrix
 
 
@@ -138,6 +145,9 @@ def write_report(root, evidence, snow, countries, models, matrix):
     country_show = countries[["country", "size", "mean", "median"]].copy()
     country_show[["mean", "median"]] = country_show[["mean", "median"]].round(2)
     a = evidence["country_anova_269_prices"]
+    v2 = evidence["cerra_v2"].get("probe_review")
+    v2_text = (f"The user has now supplied the Version 2 one-field handover for 15 February 2025 at 06 UTC. All member hashes and the same-station/time/grid comparison reproduce: {v2['n_changed_depths']}/20 depths change, all {v2['n_off_old_0_125m_lattice']} nonzero sampled depths are off the old 12.5 cm steps, and {v2['n_changed_30cm_classifications']}/20 stations change their 30 cm classification ({v2['n_above_30cm_v2']} remain above the cutoff). The largest depth difference is {v2['max_absolute_depth_difference_cm']:.2f} cm. All original depths equal the new values rounded to the nearest 12.5 cm in this sample, consistent with coarse rounding. This does not prove that rounding was the only production change. The small ZIP contains CSV and inspection receipts, not the underlying GRIB for a fresh independent decode. Finer sampled values are now demonstrated; the new full-winter bias/MAE, terrain representation and long-run validity remain unresolved. The original 48.05-day winter MAE is unchanged until a complete new winter is evaluated. See `docs/cerra_v2_probe_review_20261209.md`."
+               if v2 else "Authenticated V2 data have not been verified in this executor.")
     text = f'''# Final evidence and interpretation — 9 December 2026
 
 Climate Change, Snow Economics, and Ski Pass Pricing across the Alps. Team: Luca, Lorenzo and Matthias Gander. Repository: https://github.com/lucaricco12/sci-alpi
@@ -164,7 +174,9 @@ The ERA5-Land check over the 400 station-winters overcounts by about 54 days on 
 
 A **separate one-winter check** for winter ending 2025 compares both models with the same 20 stations. Original CERRA-Land bias is +20.65 days, mean absolute error 48.05 and RMSE 62.79; ERA5-Land bias is +65.50, MAE 66.20 and RMSE 78.11. Lower bias can coexist with large station errors because positive and negative errors cancel. All 2720 extracted original CERRA daily depths lie on 12.5 cm steps, including files encoded at 24 bits. Encoding capacity alone cannot prove source precision. Grid-cell elevation and point representation remain unresolved.
 
-Copernicus publicly released **Version 2 on 4 December** for May 2021–July 2025. Its form states that requests without `"version": "2"` still return Version 1. The new form, constraints and public notice are saved separately with hashes. The announcement alone does not prove that our snow-depth problem is fixed. `src/cerra_v2_check.py` prepares a separate one-field precision comparison and optional matched winter screening; it preserves previous inputs and publishes no risk classes. Authenticated V2 data have not been verified in this executor. Even a successful one-day or one-winter check would not validate the twenty-winter trend.
+Copernicus publicly released **Version 2 on 4 December** for May 2021–July 2025. Its form states that requests without `"version": "2"` still return Version 1. The new form, constraints and public notice are saved separately with hashes. `src/cerra_v2_check.py` keeps new requests and caches separate and publishes no risk classes. Even a successful one-day or one-winter check would not validate the twenty-winter trend.
+
+{v2_text}
 
 ## Prices and grouping
 

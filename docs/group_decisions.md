@@ -2,7 +2,7 @@
 
 This file records the four method proposals and the operational assumptions already used by the project. Luca asked the AI assistant to document them on 29 November, using Matthias's recommendations (`docs/matthias_coordinate_handover.md`) where supported. **Status: proposed by Luca and Claude, to be confirmed by Lorenzo and Matthias.** The 1 December checks retain the working assumptions and do not infer anyone else's approval. If an agreed decision changes, change it here first and then the files listed under "Where it is applied".
 
-**9 December follow-up:** the final handover uses the measured Swiss fallback and separate price/altitude analyses. Copernicus has publicly released V2 for May 2021–July 2025; a separate explicit-version probe is prepared, not yet authenticated here. See `docs/cerra_v2_update_20261209.md`. This update does not infer other team members' approval or certify the original snow-risk question.
+**9 December follow-up:** the final handover uses the measured Swiss fallback and separate price/altitude analyses. The received explicit-version V2 probe now shows finer values at all 19 nonzero sampled station points, with no changed 30 cm classifications on that one day. See `docs/cerra_v2_probe_review_20261209.md`. Complete-winter accuracy, grid/site representation and long-run resort risk remain unvalidated. This update does not infer other team members' approval or certify the original snow-risk question.
 
 ## 1. Snow data for all resorts: CERRA-Land, checked against stations
 

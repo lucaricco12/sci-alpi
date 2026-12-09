@@ -34,7 +34,7 @@ Use the following to understand the story. Then record from the short cues under
 
 **What happened with Copernicus?**
 
-“We also found that the original extracted snow depths came in 12.5-centimetre steps. That matters when our cutoff is 30 centimetres. We contacted the provider. A new Version 2 is now available for part of the period, but it must be selected explicitly; the default still gives the old version. We prepared a small separate test. We cannot yet say it fixes our snow data, and even finer values would not automatically solve the grid-elevation problem. That is why we did not turn the unverified model into a risk score for every resort.
+“We also found that the original extracted snow depths came in 12.5-centimetre steps. That matters when our cutoff is 30 centimetres. We contacted the provider. A new Version 2 is available for part of the period, but it must be selected explicitly. We tested one day: all 19 nonzero station points now have finer values, but none of the 20 stations changed sides of our cutoff. That is useful progress on precision. We still need a complete winter to check accuracy, and grid elevation remains unresolved. That is why we did not turn the model into a risk score for every resort.
 
 **What can we say about prices?**
 
@@ -50,7 +50,7 @@ Use the following to understand the story. Then record from the short cues under
 2. **Measured:** 20 Swiss stations; 78 → 63 days; lower −22, higher −7; Swiss sample only.
 3. **Check models:** station measurement versus map-cell estimate; height/terrain mismatch.
 4. **Separate winter 2025:** CERRA bias +21, MAE 48; ERA bias +66; bias can cancel errors.
-5. **Provider:** original 12.5 cm steps; Version 2 now available but not yet verified; no all-resort risk claim.
+5. **Provider:** original 12.5 cm steps; V2 one-day check has 19 finer nonzero depths, 0 changed classifications; winter accuracy pending.
 6. **Prices:** six features → two groups; price excluded from grouping; adjusted association about +26%.
 7. **Prediction:** full training-fold procedure; EUR 12 RMSE versus 19 baseline; no causal or climate-premium claim.
 

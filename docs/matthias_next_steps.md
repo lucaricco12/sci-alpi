@@ -4,7 +4,7 @@
 
 The presentation is complete. Use [the final handover checklist](final_submission_checklist.md) and [recording guide](final_video_recording.md) for the remaining video/materials work. The saved findings have been consolidated in [the final evidence report](final_project_report.md); a material ZIP can be rebuilt with `python src/build_final_materials.py`.
 
-Copernicus publicly released Version 2 on 4 December. The original command still requests the default Version 1; the [new small test](cerra_v2_update_20261209.md) explicitly selects Version 2 and preserves the original results. Run it once in the Codespace with your existing private CDS setup: `python src/cerra_v2_check.py --probe`. The final video need not wait for another complete winter: present the measured Swiss results and separate price models, with the unresolved snow-risk question stated honestly. No authenticated V2 data or all-resort snow validity is claimed by this update.
+Copernicus publicly released Version 2 on 4 December. The [received one-day V2 check](cerra_v2_probe_review_20261209.md) now reproduces: 19 nonzero depths have finer values; 0/20 stations change their 30 cm class on that day. The one-field precision prerequisite is passed in this sample; complete-winter accuracy, grid elevation and long-run suitability remain unresolved. The next limited check is `python src/cerra_v2_check.py --download-winter 2025` in the same Codespace. The final video need not wait for it: present measured Swiss findings and separate price models, with the unanswered snow-risk question stated honestly. The old 48.05-day winter MAE remains the original-data result.
 
 ## Latest follow-up — 2 December
 

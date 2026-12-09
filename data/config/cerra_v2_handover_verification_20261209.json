@@ -1,0 +1,17 @@
+{
+  "checked_on": "2026-12-09",
+  "tests_passed": 168,
+  "subtests_passed": 18,
+  "scope": "Received V2 one-field handover plus unchanged full project suite",
+  "source_zip_sha256": "0cb7e9523320e65cf8ea6caa1d1b0110ece8af590a9b2dd3623d5aa3389788b9",
+  "member_hashes_verified": true,
+  "comparison_recomputed_against_original": true,
+  "n_nonzero_finer_depths": 19,
+  "n_changed_30cm_classifications": 0,
+  "one_field_precision_check_passed": true,
+  "binary_grib_received_or_redecoded": false,
+  "v2_full_winter_accuracy_verified": false,
+  "original_winter_mae_days_unchanged": 48.05,
+  "new_cds_requests_submitted_by_this_review": 0,
+  "snow_or_price_source_tables_replaced": false
+}

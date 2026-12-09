@@ -22,7 +22,7 @@ The concept presentation is already complete. This checklist concerns the final 
 | AI reflection and log | `docs/ai_log.md`, report and video guide | Use the course's disclosure rules; explain what was checked |
 | Materials ZIP builder | `src/build_final_materials.py` | Tracked source, notebooks, processed data, SQLite, docs and SHA-256 manifest |
 | Video assembly | `src/assemble_project_video.py` | Requires the three students' real recordings; does not create their contributions |
-| New Copernicus version | `docs/cerra_v2_update_20261209.md` | Public metadata verified; one-field authenticated test still separate |
+| New Copernicus version | `docs/cerra_v2_probe_review_20261209.md` | Received one-day V2 handover verified; finer values at 19 nonzero points; winter accuracy still separate |
 
 Paths above are relative to the repository. The map/figure names can be opened without rerunning collection. Historical 24-area model demos remain explicitly unvalidated and are not final climate findings.
 
@@ -49,7 +49,7 @@ The ZIP contains processed inputs for reproducing the reported analysis, not eve
 - We have not established snow loss for all 269 resorts or country differences in snow loss.
 - We have not tested whether climate risk changes pass prices; a missing valid covariate is not a zero premium.
 - CERRA's lower average bias does not make its original 48-day absolute error acceptable.
-- Version 2 being available is not proof that our source-precision or grid-elevation problem is fixed.
+- The successful one-day V2 precision check is not proof of complete-winter accuracy, all-date precision or matched grid elevation.
 - Country-price variance, regression percentage differences and prediction errors measure different things and are not added together.
 - The closure test uses altitude proxies and different units; it does not prove climate caused closures.
 

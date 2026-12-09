@@ -232,3 +232,8 @@ The legacy `sq3_status.json` provisional flag describes feature availability onl
 - `data/config/cerra_land_cds_v2/`: separate public catalogue/form/constraints/notice and SHA-256 receipts retrieved 9 December; V2 covers May 2021–July 2025.
 - `data/config/cerra_land_v2_plan.json`: exact explicit-version one-field request, valid time and separate cache identity; offline plan, not successful retrieval evidence.
 - `data/raw/cerra_land_v2/` (not committed): optional probe and winter-screening diagnostics. Off-lattice depths mean finer values in that sample, not certified model accuracy or validated resort risk.
+
+
+### Received V2 probe evidence
+
+`data/processed/cerra_land_v2_probe_20250215/` retains the one-field CSV (metres), summary, GRIB inspection receipt and original member manifest. `review.json` records independent CSV/baseline recomputation, the source ZIP hash, 19 finer nonzero depths and zero changed 30 cm classes. Differences in centimetres compare two versions, not models versus measured stations. The full GRIB is absent and V2 winter MAE remains unavailable. `src/cerra_v2_review.py` verifies this evidence offline on every final-materials rebuild.

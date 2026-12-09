@@ -1,0 +1,53 @@
+{
+  "dataset": "reanalysis-cerra-land",
+  "response_sha256": "b1de6a4f51a2b8bdee9bd0a8740149fade94874ecec13a728726700a3d19477c",
+  "request": {
+    "variable": [
+      "snow_depth"
+    ],
+    "level_type": [
+      "surface"
+    ],
+    "product_type": [
+      "forecast"
+    ],
+    "year": [
+      "2025"
+    ],
+    "month": [
+      "02"
+    ],
+    "day": [
+      "15"
+    ],
+    "time": [
+      "03:00"
+    ],
+    "leadtime_hour": [
+      "3"
+    ],
+    "data_format": "grib",
+    "version": "2"
+  },
+  "fields_checked": 1,
+  "n_station_points": 20,
+  "fields": [
+    {
+      "paramId": 3066,
+      "units": "m",
+      "typeOfLevel": "surface",
+      "stepType": "instant",
+      "validityDate": 20250215,
+      "validityTime": 600,
+      "dataDate": 20250215,
+      "dataTime": 300,
+      "endStep": 3,
+      "bitsPerValue": 24,
+      "gridType": "lambert",
+      "md5GridSection": "cab8ce5c04c88dbecf9549e00c8107d9",
+      "valid_time_utc": "2025-02-15T06:00:00+00:00"
+    }
+  ],
+  "precision_note": "Packing check alone cannot confirm that the provider regenerated a file from the original higher-precision data.",
+  "status": "file_structure_checked; model_accuracy_and_grid_elevation_not_validated"
+}

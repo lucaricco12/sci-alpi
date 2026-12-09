@@ -1,0 +1,41 @@
+{
+  "version": "2",
+  "valid_time_utc": "2025-02-15T06:00:00+00:00",
+  "n_stations": 20,
+  "n_changed_depths": 19,
+  "n_nonzero_depths": 19,
+  "n_off_old_0_125m_lattice": 19,
+  "n_changed_30cm_classifications": 0,
+  "status": "one_field_diagnostic_only; model_accuracy_and_trends_not_validated",
+  "interpretation": "Values off the old lattice demonstrate finer values in this sample, not accurate station depths. No off-lattice values is inconclusive for one day.",
+  "request": {
+    "variable": [
+      "snow_depth"
+    ],
+    "level_type": [
+      "surface"
+    ],
+    "product_type": [
+      "forecast"
+    ],
+    "year": [
+      "2025"
+    ],
+    "month": [
+      "02"
+    ],
+    "day": [
+      "15"
+    ],
+    "time": [
+      "03:00"
+    ],
+    "leadtime_hour": [
+      "3"
+    ],
+    "data_format": "grib",
+    "version": "2"
+  },
+  "response_sha256": "b1de6a4f51a2b8bdee9bd0a8740149fade94874ecec13a728726700a3d19477c",
+  "announcement": "https://forum.ecmwf.int/t/new-version-for-cerra-land-data-for-the-period-may-2021-july-2025/15720"
+}

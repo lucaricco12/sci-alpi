@@ -10,7 +10,7 @@ python src/build_final_materials.py
 
 This rebuilds final tables/report and a verified `submission/materials_sci_alpi.zip` from tracked project files, without network requests. Each student still needs to record their own part; `src/assemble_project_video.py` joins the three recordings. The completed deck and Moodle submission are separate items, not certified by this command.
 
-**Copernicus update:** Version 2 was publicly released on 4 December for May 2021–July 2025. Existing requests still default to Version 1. See the [exact version-aware one-field test](docs/cerra_v2_update_20261209.md); do not repeat the old bulk command expecting new data. Authenticated V2 data and the snow-risk validation gate remain unverified here.
+**Copernicus update:** Version 2 was publicly released on 4 December for May 2021–July 2025. Existing requests still default to Version 1. The [received V2 one-day check](docs/cerra_v2_probe_review_20261209.md) now reproduces: 19 nonzero depths have finer values than the original 12.5 cm steps; none of the 20 stations changes its 30 cm classification on this day. The original 48.05-day winter MAE and unresolved all-resort validity are unchanged. The next limited check is the same full winter with V2; see the [exact commands](docs/cerra_v2_update_20261209.md).
 
 Data Analytics project, ZHAW School of Management and Law, HS2026 (Dr. Mario Gellrich).
 

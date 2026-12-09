@@ -6,11 +6,13 @@ Public announcement: https://forum.ecmwf.int/t/new-version-for-cerra-land-data-f
 
 Live dataset notice: https://cds.climate.copernicus.eu/api/catalogue/v1/collections/reanalysis-cerra-land/messages
 
+**Completed follow-up:** Matthias's one-day ZIP has now been received and independently checked. All 19 nonzero sampled values are finer than the original steps; 0/20 threshold classifications change on this day. See [the received-file review](cerra_v2_probe_review_20261209.md). The next proportionate accuracy check is `python src/cerra_v2_check.py --download-winter 2025` in the same Codespace, rather than repeating the completed probe. The instructions below remain reproducibility/setup guidance.
+
 The announcement describes a rerun following an input-data problem; it does not establish that the snow-depth quantisation we found is corrected. The saved form, constraints and public notice are in `data/config/cerra_land_cds_v2/`, with source URLs and hashes. The original metadata and previous results remain separate.
 
 ## One small test in the existing Codespace
 
-Use the Codespace where your private CDS account already works. No new login/token is needed if that configuration is still valid. This executor has no private CDS credentials; no authenticated V2 retrieval is claimed here.
+Use the Codespace where your private CDS account already works. No new login/token is needed if that configuration is still valid. This executor has no private CDS credentials; the received one-day evidence comes from Matthias's successful account-side retrieval, not a new download here.
 
 ```bash
 git pull --ff-only https://github.com/lucaricco12/sci-alpi.git main
