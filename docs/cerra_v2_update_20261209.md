@@ -1,5 +1,8 @@
 # Copernicus update: Version 2 is available — 9 December 2026
 
+> **Completed V2 follow-up — 10 December 2026:** the full 2720-value winter handover is checked. V2 has finer depths but MAE **48.85 days**, versus original **48.05**; no accuracy improvement in this selected winter. See [the current review](cerra_v2_winter_review_20261210.md) and updated video guide. No further bulk download is needed for the final scope. Earlier pending-winter/setup notes below are historical. The complete daily-data importer/updated course ZIP could not be published after the execution environment failed to restart; the current review and derived station-count summaries are available.
+
+
 **Timeout/recovery update, 10 December:** use [the V2-specific cache/queue check and resumable transfer](cerra_v2_recovery_20261210.md) before restarting an interrupted winter. Pending job references are now saved privately, and exact existing jobs can be reused. An interruption does not establish the provider's current job state.
 
 Copernicus published a new CERRA-Land Version 2 on **4 December 2026** for **May 2021–July 2025**. This is a rerun of that period, not a new full historical series. The public notice and current form say that **requests without a version still return Version 1**. Rerunning the original project command would therefore not test the new version.

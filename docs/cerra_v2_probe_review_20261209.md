@@ -32,29 +32,8 @@ The small handover contains a CSV, summary and inspection receipt, **not the bin
 
 Source ZIP SHA-256: `0cb7e9523320e65cf8ea6caa1d1b0110ece8af590a9b2dd3623d5aa3389788b9`. Reported GRIB SHA-256: `b1de6a4f51a2b8bdee9bd0a8740149fade94874ecec13a728726700a3d19477c`.
 
-## What remains unchanged
+## Completed follow-up — 10 December
 
-The **original winter-2025 CERRA MAE is still 48.05 days**. No V2 winter bias, MAE, RMSE or long-run trend has been calculated from one day. No measured snow finding, price coefficient, country assignment, resort-risk class or closure definition changes.
+The complete same-winter V2 handover has now been received and checked: **MAE 48.85 days versus original 48.05**. All 2570 nonzero daily depths are finer, but seasonal snow-day error does not improve in this selected winter. See [the full-winter review](cerra_v2_winter_review_20261210.md). The one-day result above remains valid; it did not predict winter accuracy. No further bulk download is needed for the final measured-Swiss and separate-price scope.
 
-The next proportionate check is the complete **same winter ending 2025**, using V2 at 06 UTC and the same 20 stations. This asks whether the new depths actually improve the indicator, not just its numeric precision. It is not approval for the full 20-winter or 269-resort pipeline.
-
-**10 December recovery note:** an interruption after about 80 minutes was reported. Before restarting, use the [read-only V2 cache/queue diagnostics](cerra_v2_recovery_20261210.md). The updated transfer can attach to saved or exact matching existing jobs. No complete V2 winter result has been supplied yet.
-
-In the existing Codespace, where the successful probe and private key are already saved, run **once**:
-
-```bash
-python src/cerra_v2_check.py --resume-winter 2025
-```
-
-The command checks the exact V2 probe receipt and reuses matching V2 files/jobs. It now makes one pass: if a server job is pending, it returns with **V2 winter NOT FINISHED**. Check `--job-status 2025` and repeat the same resume command later to collect ready results; a returned prompt alone is not completion. Once all five months are available, it saves `data/raw/cerra_land_v2/v2_winter_2025.zip`. The original screening is preserved. The one-day probe supports this limited next screening, not a winter-accuracy or grid-elevation claim.
-
-## Reproduce the received-file review offline
-
-```bash
-python src/cerra_v2_review.py
-python src/build_final_materials.py
-```
-
-The source member bytes and original manifest are retained under `data/processed/cerra_land_v2_probe_20250215/`; `review.json` records the independent results and limits. To import the original ZIP into a fresh checkout: `python src/cerra_v2_review.py /path/to/v2_probe_2025-02-15.zip`.
-
-For the video: **“The new version gives finer depths in our one-day check. We still need to check the complete winter before claiming that the snow model is more accurate.”**
+The original one-day source bytes and reviewer remain in the repository. For a local rerun of the complete winter from the already completed exact V2 GRIB caches, use `python src/cerra_v2_check.py --check-winter 2025`. This evaluates files only and submits no request.

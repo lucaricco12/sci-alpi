@@ -1,4 +1,4 @@
-# Final handover checklist — 9 December 2026
+# Final handover checklist — updated 10 December 2026
 
 The concept presentation is already complete. This checklist concerns the final project, the group's own video and the course hand-in. It does not mark an upload or another team member's approval as completed.
 
@@ -22,7 +22,7 @@ The concept presentation is already complete. This checklist concerns the final 
 | AI reflection and log | `docs/ai_log.md`, report and video guide | Use the course's disclosure rules; explain what was checked |
 | Materials ZIP builder | `src/build_final_materials.py` | Tracked source, notebooks, processed data, SQLite, docs and SHA-256 manifest |
 | Video assembly | `src/assemble_project_video.py` | Requires the three students' real recordings; does not create their contributions |
-| New Copernicus version | `docs/cerra_v2_probe_review_20261209.md` | Received one-day V2 handover verified; finer values at 19 nonzero points; winter accuracy still separate |
+| New Copernicus version | `docs/cerra_v2_winter_review_20261210.md`; `cerra_land_v2_2025_*.csv` in `data/processed/` | Completed winter: finer depths, MAE 48.85 vs original 48.05; resort risk remains unvalidated |
 
 Paths above are relative to the repository. The map/figure names can be opened without rerunning collection. Historical 24-area model demos remain explicitly unvalidated and are not final climate findings.
 
@@ -49,7 +49,7 @@ The ZIP contains processed inputs for reproducing the reported analysis, not eve
 - We have not established snow loss for all 269 resorts or country differences in snow loss.
 - We have not tested whether climate risk changes pass prices; a missing valid covariate is not a zero premium.
 - CERRA's lower average bias does not make its original 48-day absolute error acceptable.
-- The successful one-day V2 precision check is not proof of complete-winter accuracy, all-date precision or matched grid elevation.
+- The completed V2 winter check has finer depths but MAE 48.85 days, versus original 48.05. It does not establish accurate resort snow, matched grid elevation or historical trend validity.
 - Country-price variance, regression percentage differences and prediction errors measure different things and are not added together.
 - The closure test uses altitude proxies and different units; it does not prove climate caused closures.
 

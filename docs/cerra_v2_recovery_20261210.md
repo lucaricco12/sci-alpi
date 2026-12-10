@@ -1,5 +1,8 @@
 # V2: check once, leave server work pending, collect ready results
 
+> **Completed V2 follow-up — 10 December 2026:** the full 2720-value winter handover is checked. V2 has finer depths but MAE **48.85 days**, versus original **48.05**; no accuracy improvement in this selected winter. See [the current review](cerra_v2_winter_review_20261210.md) and updated video guide. No further bulk download is needed for the final scope. Earlier pending-winter/setup notes below are historical. The complete daily-data importer/updated course ZIP could not be published after the execution environment failed to restart; the current review and derived station-count summaries are available.
+
+
 10 December 2026. Matthias reported an interruption after about 80 minutes, then another after about 100 minutes. The exact error and whether the Codespace itself stopped remain unconfirmed. An earlier screenshot showed two of five monthly files complete; that is an earlier observation, not the current account state.
 
 The first recovery patch saved job references but still called the SDK's blocking download, which polls until a server result is ready. That protected the request but did not remove the long terminal wait. The current preferred workflow separates a read-only status check from a one-pass collection step.

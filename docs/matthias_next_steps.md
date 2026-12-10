@@ -1,5 +1,8 @@
 # Matthias: snow validation and next steps
 
+> **Completed V2 follow-up — 10 December 2026:** the full 2720-value winter handover is checked. V2 has finer depths but MAE **48.85 days**, versus original **48.05**; no accuracy improvement in this selected winter. See [the current review](cerra_v2_winter_review_20261210.md) and updated video guide. No further bulk download is needed for the final scope. Earlier pending-winter/setup notes below are historical. The complete daily-data importer/updated course ZIP could not be published after the execution environment failed to restart; the current review and derived station-count summaries are available.
+
+
 ## Timeout follow-up — 10 December
 
 Interruptions after about 80 and 100 minutes were reported; the exact errors remain unconfirmed. Start with `python src/cerra_v2_check.py --job-status 2025`, which reads exact saved job states once without submitting, downloading or polling the queue. The preferred `--resume-winter 2025` now returns when a server job is pending, saves the reference and collects ready results on later runs. See [the short-step recovery guide](cerra_v2_recovery_20261210.md). The earlier screenshot showed two cached month files; current progress and the interruption cause still require the account-side output. Scientific conclusions are unchanged.

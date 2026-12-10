@@ -34,7 +34,7 @@ Use the following to understand the story. Then record from the short cues under
 
 **What happened with Copernicus?**
 
-“We also found that the original extracted snow depths came in 12.5-centimetre steps. That matters when our cutoff is 30 centimetres. We contacted the provider. A new Version 2 is available for part of the period, but it must be selected explicitly. We tested one day: all 19 nonzero station points now have finer values, but none of the 20 stations changed sides of our cutoff. That is useful progress on precision. We still need a complete winter to check accuracy, and grid elevation remains unresolved. That is why we did not turn the model into a risk score for every resort.
+“We also found that the original snow depths came in 12.5-centimetre steps. We contacted the provider and then tested the new Version 2 for the same complete winter: 2,720 values at the same 20 station locations. The new depths are more detailed, but the average absolute error is still about 49 days, compared with 48 before. So better precision did not mean better accuracy in our sample. We still have not verified the height and terrain represented by each grid cell. That is why we did not turn the model into a risk score for every resort.
 
 **What can we say about prices?**
 
@@ -50,7 +50,7 @@ Use the following to understand the story. Then record from the short cues under
 2. **Measured:** 20 Swiss stations; 78 → 63 days; lower −22, higher −7; Swiss sample only.
 3. **Check models:** station measurement versus map-cell estimate; height/terrain mismatch.
 4. **Separate winter 2025:** CERRA bias +21, MAE 48; ERA bias +66; bias can cancel errors.
-5. **Provider:** original 12.5 cm steps; V2 one-day check has 19 finer nonzero depths, 0 changed classifications; winter accuracy pending.
+5. **Provider:** original 12.5 cm steps; complete V2 winter has finer depths but MAE 48.85 versus 48.05; grid/site and historical validity unresolved.
 6. **Prices:** six features → two groups; price excluded from grouping; adjusted association about +26%.
 7. **Prediction:** full training-fold procedure; EUR 12 RMSE versus 19 baseline; no causal or climate-premium claim.
 
@@ -84,7 +84,7 @@ Play the whole final MP4, including both joins. A successful encoding does not p
 
 ## Last scientific checks before recording
 
-- The original CERRA MAE is **48.05 days**, not 21; 21 is signed bias.
+- Original CERRA MAE is **48.05 days**, bias +20.65; completed V2 winter MAE is **48.85 days**, bias +21.65. Say “about 49 days” for V2. Precision and accuracy are separate.
 - **+26.17%** is a conditional group-price association. It is not 26% of explained variation. The raw-price country ANOVA's **29.1%** refers to a different quantity and uses 269 rows.
 - EUR **11.97** is RMSE for M3 with country. M2 without country is EUR **15.32**. The baseline EUR **19.24** predicts the training mean log-relative price, then converts it back to EUR; it is not simply the same raw mean euro price for everyone.
 - Prestige is an imperfect combined proxy, including size and location indicators. Do not say hotel counts prove how rich visitors are or why an operator sets its prices.

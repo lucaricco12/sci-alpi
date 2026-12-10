@@ -1,6 +1,6 @@
 # Climate Change, Snow Economics, and Ski Pass Pricing across the Alps
 
-## Final project and video handover (9 December 2026)
+## Final project and video handover (updated 10 December 2026)
 
 The concept presentation is complete. Start with the [final checked findings](docs/final_project_report.md), [hand-in checklist](docs/final_submission_checklist.md) and [15-minute recording guide](docs/final_video_recording.md). The final scope is measured Swiss snow change and separate price, affordability and exploratory closure analyses. Four-country snow change and a climate-risk price premium have not been established.
 
@@ -10,9 +10,9 @@ python src/build_final_materials.py
 
 This rebuilds final tables/report and a verified `submission/materials_sci_alpi.zip` from tracked project files, without network requests. Each student still needs to record their own part; `src/assemble_project_video.py` joins the three recordings. The completed deck and Moodle submission are separate items, not certified by this command.
 
-**Copernicus update:** Version 2 was publicly released on 4 December for May 2021–July 2025. Existing requests still default to Version 1. The [received V2 one-day check](docs/cerra_v2_probe_review_20261209.md) now reproduces: 19 nonzero depths have finer values than the original 12.5 cm steps; none of the 20 stations changes its 30 cm classification on this day. The original 48.05-day winter MAE and unresolved all-resort validity are unchanged. The next limited check is the same full winter with V2; see the [exact commands](docs/cerra_v2_update_20261209.md).
+**Copernicus V2 winter check completed (10 December):** all 2,720 daily values at the same 20 Swiss station/grid points were received and checked. Depths are finer, but mean absolute snow-day error is **48.85 days**, versus **48.05** originally; bias is +21.65 days. The update did not improve accuracy in this selected winter. [Read the completed review](docs/cerra_v2_winter_review_20261210.md). Keep the measured Swiss findings and separate price analysis; no further bulk download is needed for this final scope. This dated review supersedes the earlier pending-winter notes.
 
-**After repeated long waits (10 December):** use `python src/cerra_v2_check.py --job-status 2025` for a one-pass, read-only view including ready/failed saved jobs. `--resume-winter 2025` now returns when a server job is not ready, retaining its reference; it collects ready files on a later run. See the [short-step recovery guide](docs/cerra_v2_recovery_20261210.md). Provider queue time and the exact cause of the reported interruptions remain unconfirmed.
+**Transfer follow-up:** all five V2 monthly files have now been collected and the full winter handover checked. The [short-step recovery guide](docs/cerra_v2_recovery_20261210.md) remains available for reproducibility. The earlier interruption cause is still unconfirmed.
 
 Data Analytics project, ZHAW School of Management and Law, HS2026 (Dr. Mario Gellrich).
 
@@ -98,7 +98,7 @@ The runner explicitly synchronises only the SQLite roster's latitude/longitude c
 
 The SQLite refresh was verified locally, but the whole database binary is not republished in this update. Run the checkpoint runner above or choose Run All in `03.3` to apply the coordinate refresh to your local database. The coordinate audit and reproducible update code are committed.
 
-**Next snow-data step:** the visible February–April local checks report zero discrepancy between full-array decoding, point decoding and saved station values for the inspected fields. Their nominal GRIB step is about 0.0000305 m, much finer than the observed station-value spacing. Source precision and grid representation remain unresolved; hold further bulk use. The [technical support question](docs/cerra_land_provider_question.md) is already recorded as submitted; a technical resolution has not been added to the project record. No further download is needed to present the completed measured findings and model-quality review. `python src/cerra_screening_analysis.py` rebuilds that review offline.
+**Final snow-data outcome (10 December):** the V2 winter check is complete: finer values, MAE 48.85 versus original 48.05 days. Grid/site representation and historical suitability remain unresolved. Use the measured Swiss findings and this completed model-quality check in the video; no all-resort snow risk or climate-risk price premium has been established.
 
 ## Research question
 
