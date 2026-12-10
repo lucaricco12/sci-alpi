@@ -1,8 +1,5 @@
 # Copernicus update: Version 2 is available — 9 December 2026
 
-> **Completed V2 follow-up — 10 December 2026:** the full 2720-value winter handover is checked. V2 has finer depths but MAE **48.85 days**, versus original **48.05**; no accuracy improvement in this selected winter. See [the current review](cerra_v2_winter_review_20261210.md) and updated video guide. No further bulk download is needed for the final scope. Earlier pending-winter/setup notes below are historical. The complete daily-data importer/updated course ZIP could not be published after the execution environment failed to restart; the current review and derived station-count summaries are available.
-
-
 **Timeout/recovery update, 10 December:** use [the V2-specific cache/queue check and resumable transfer](cerra_v2_recovery_20261210.md) before restarting an interrupted winter. Pending job references are now saved privately, and exact existing jobs can be reused. An interruption does not establish the provider's current job state.
 
 Copernicus published a new CERRA-Land Version 2 on **4 December 2026** for **May 2021–July 2025**. This is a rerun of that period, not a new full historical series. The public notice and current form say that **requests without a version still return Version 1**. Rerunning the original project command would therefore not test the new version.
@@ -11,7 +8,7 @@ Public announcement: https://forum.ecmwf.int/t/new-version-for-cerra-land-data-f
 
 Live dataset notice: https://cds.climate.copernicus.eu/api/catalogue/v1/collections/reanalysis-cerra-land/messages
 
-**Completed follow-up:** Matthias's one-day ZIP has now been received and independently checked. All 19 nonzero sampled values are finer than the original steps; 0/20 threshold classifications change on this day. See [the received-file review](cerra_v2_probe_review_20261209.md). The next proportionate accuracy check is `python src/cerra_v2_check.py --resume-winter 2025` in the same Codespace, rather than repeating the completed probe. The instructions below remain reproducibility/setup guidance.
+**Completed follow-up, 10 December:** both the one-day and full-winter V2 handovers have been received and independently checked. The winter has 2,720 daily values, finer numeric depths and MAE 48.85 days versus original 48.05. See [the complete result](cerra_v2_winter_review_20261210.md). No repeat download is needed; the instructions below document how the received data were retrieved.
 
 The announcement describes a rerun following an input-data problem; it does not establish that the snow-depth quantisation we found is corrected. The saved form, constraints and public notice are in `data/config/cerra_land_cds_v2/`, with source URLs and hashes. The original metadata and previous results remain separate.
 

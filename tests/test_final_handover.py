@@ -1,6 +1,7 @@
 """Check the actual saved numbers and protect recordings/source files."""
 from pathlib import Path
 import sys
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -10,7 +11,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from assemble_project_video import assemble, probe
-from build_final_materials import collect_evidence
+from build_final_materials import collect_evidence, material_paths
 
 
 class FinalEvidenceTests(unittest.TestCase):
@@ -24,6 +25,16 @@ class FinalEvidenceTests(unittest.TestCase):
         self.assertTrue(np.isfinite(hours.to_numpy()).all())
         self.assertEqual(evidence["earnings_year_by_origin"]["CH"], 2023)
         self.assertIn("Climate-risk price premium", evidence["not_established"])
+        winter=evidence["cerra_v2"]["winter_review"]
+        self.assertEqual(winter["models"][1]["mae_days"],48.85)
+        self.assertFalse(winter["resort_risk_validated"])
+
+    def test_winter_review_inputs_must_be_tracked_before_packaging(self):
+        paths=subprocess.check_output(["git","ls-files","-z"],cwd=ROOT).split(b"\0")
+        missing=b"data/processed/cerra_land_v2_winter_2025/v2_winter_2025_station_depths.csv"
+        with patch("build_final_materials.subprocess.check_output",return_value=b"\0".join(p for p in paths if p!=missing)):
+            with self.assertRaisesRegex(ValueError,"tracked before packaging"):
+                material_paths(ROOT)
 
 
 class VideoProtectionTests(unittest.TestCase):

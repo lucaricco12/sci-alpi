@@ -1,7 +1,4 @@
-# Final evidence and interpretation — 9 December 2026
-
-> **Completed V2 follow-up — 10 December 2026:** the full 2720-value winter handover is checked. V2 has finer depths but MAE **48.85 days**, versus original **48.05**; no accuracy improvement in this selected winter. See [the current review](cerra_v2_winter_review_20261210.md) and updated video guide. No further bulk download is needed for the final scope. Earlier pending-winter/setup notes below are historical. The complete daily-data importer/updated course ZIP could not be published after the execution environment failed to restart; the current review and derived station-count summaries are available.
-
+# Final evidence and interpretation — 10 December 2026
 
 Climate Change, Snow Economics, and Ski Pass Pricing across the Alps. Team: Luca, Lorenzo and Matthias Gander. Repository: https://github.com/lucaricco12/sci-alpi
 
@@ -33,7 +30,15 @@ A **separate one-winter check** for winter ending 2025 compares both models with
 
 Copernicus publicly released **Version 2 on 4 December** for May 2021–July 2025. Its form states that requests without `"version": "2"` still return Version 1. The new form, constraints and public notice are saved separately with hashes. `src/cerra_v2_check.py` keeps new requests and caches separate and publishes no risk classes. Even a successful one-day or one-winter check would not validate the twenty-winter trend.
 
-The user has now supplied the Version 2 one-field handover for 15 February 2025 at 06 UTC. All member hashes and the same-station/time/grid comparison reproduce: 19/20 depths change, all 19 nonzero sampled depths are off the old 12.5 cm steps, and 0/20 stations change their 30 cm classification (14 remain above the cutoff). The largest depth difference is 5.83 cm. All original depths equal the new values rounded to the nearest 12.5 cm in this sample, consistent with coarse rounding. This does not prove that rounding was the only production change. The small ZIP contains CSV and inspection receipts, not the underlying GRIB for a fresh independent decode. Finer sampled values are now demonstrated; the new full-winter bias/MAE, terrain representation and long-run validity remain unresolved. The original 48.05-day winter MAE is unchanged until a complete new winter is evaluated. See `docs/cerra_v2_probe_review_20261209.md`.
+The complete Version 2 winter handover was received and checked on 10 December: 2720 daily values, the same 20 Swiss stations, 136 days at 06 UTC. Hashes, explicit-version selections, header receipts, unchanged grid points, seasonal counts and reported metrics reproduce. The new V2 bias is +21.65 days, MAE 48.85 and RMSE 63.29. MAE rises by 0.80 days from the original 48.05; two stations improve, five worsen and thirteen tie. These are descriptive results for one selected winter, not proof that V2 is generally worse.
+
+| model | bias_days | mae_days | rmse_days | n_stations |
+| --- | --- | --- | --- | --- |
+| cerra_land_v1 | 20.65 | 48.05 | 62.79 | 20 |
+| cerra_land_v2 | 21.65 | 48.85 | 63.29 | 20 |
+| era5_land | 65.5 | 66.2 | 78.11 | 20 |
+
+All 2570 nonzero new depths are finer than the original 12.5 cm steps, and every original depth equals the new depth rounded to those steps. Twenty station-days change their 30 cm classification, all becoming qualifying days. Finer numbers have therefore not solved the accuracy problem in this comparison. The received ZIP contains CSVs and reported GRIB inspection/hash receipts, not binary GRIB for a fresh independent decode. Grid elevation, terrain representation and historical trend validity remain unverified. No further bulk download is needed for the final measured-station and separate-price scope. See `docs/cerra_v2_winter_review_20261210.md`; the original results are retained alongside V2.
 
 ## Prices and grouping
 

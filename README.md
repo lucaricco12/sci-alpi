@@ -10,9 +10,9 @@ python src/build_final_materials.py
 
 This rebuilds final tables/report and a verified `submission/materials_sci_alpi.zip` from tracked project files, without network requests. Each student still needs to record their own part; `src/assemble_project_video.py` joins the three recordings. The completed deck and Moodle submission are separate items, not certified by this command.
 
-**Copernicus V2 winter check completed (10 December):** all 2,720 daily values at the same 20 Swiss station/grid points were received and checked. Depths are finer, but mean absolute snow-day error is **48.85 days**, versus **48.05** originally; bias is +21.65 days. The update did not improve accuracy in this selected winter. [Read the completed review](docs/cerra_v2_winter_review_20261210.md). Keep the measured Swiss findings and separate price analysis; no further bulk download is needed for this final scope. This dated review supersedes the earlier pending-winter notes.
+**Copernicus V2 winter check completed (10 December):** the received 2,720 daily values reproduce for the same 20 Swiss stations and winter ending 2025. New depths are finer, but mean absolute snow-day error is **48.85 days**, versus **48.05** for the original extraction; signed bias is +21.65 days. Precision improved in the sampled values; accuracy did not improve in this winter. [Read the complete review](docs/cerra_v2_winter_review_20261210.md). The complete daily handover, offline reviewer and both public count summaries are now integrated; `python src/cerra_v2_winter_review.py` rechecks them without downloads. The final scope remains measured Swiss snow findings and separate price analyses; no further bulk download is needed to finish it.
 
-**Transfer follow-up:** all five V2 monthly files have now been collected and the full winter handover checked. The [short-step recovery guide](docs/cerra_v2_recovery_20261210.md) remains available for reproducibility. The earlier interruption cause is still unconfirmed.
+**Transfer follow-up:** all five monthly V2 results have now been collected and the handover reviewed. The [short-step recovery guide](docs/cerra_v2_recovery_20261210.md) remains available for reproducing transfers; completed local caches can be evaluated offline. This completed download does not establish the cause of the earlier interruptions.
 
 Data Analytics project, ZHAW School of Management and Law, HS2026 (Dr. Mario Gellrich).
 
@@ -30,7 +30,7 @@ Open **[notebooks/09_project_checks.ipynb](notebooks/09_project_checks.ipynb)** 
 
 All 269 selected resort points are inside the official 2025 Alpine Convention reference perimeter; all 24 excluded points are outside. This is a sourced point check, not confirmation of every resort footprint or ski-base elevation. The 8 distance flags and 20 hand-corrected positions overlap at one area: **27 unique positions** form the historical review list; their assistant screening is now complete (see the follow-up above). The existing inclusion flags and group-approval status are preserved.
 
-The source-precision question is already recorded as submitted in the public project documentation. Source precision and site/grid representation remain unresolved; no validated snow-risk variable has been added to the price models. Private support correspondence is not part of this public update.
+The source-precision question was submitted. The completed V2 winter sample now demonstrates finer values, with no reduction in snow-day error. Site/grid representation and historical suitability remain unresolved; no validated snow-risk variable has been added to the price models. Private support correspondence is not part of this public update.
 
 ## Where the project stands
 
@@ -70,7 +70,7 @@ Then run the notebooks in this order with **Run All**: `05` → `05.2` → `05.3
 
 | Question | Decision |
 | --- | --- |
-| Snow data for all resorts | **Candidate: CERRA-Land**, with station checks; bulk use remains on hold while source precision and site representation are unresolved. Lower error than ERA5-Land or one extra winter alone does not establish suitability; see `docs/group_decisions.md` |
+| Snow data for all resorts | **Not validated:** the completed CERRA-Land V2 winter check has MAE 48.85 days despite finer depths; final snow conclusions use measured Swiss stations. No bulk resort-risk application; see `docs/group_decisions.md` |
 | EUR/CHF | One fixed factor, **1 CHF = 1.05 EUR**, everywhere; sensitivity with the 2025 average shown (+1.6 %) |
 | Cross-border areas | One row and one country per area, flagged; Fellhorn/Kanzelwand and Kanin/Sella Nevea/Bovec keep the current country; sensitivity without them in the final project |
 | Areas outside the Alps | Main analysis set = 269 Alpine areas; the 24 others stay in the data, flagged |
@@ -98,7 +98,7 @@ The runner explicitly synchronises only the SQLite roster's latitude/longitude c
 
 The SQLite refresh was verified locally, but the whole database binary is not republished in this update. Run the checkpoint runner above or choose Run All in `03.3` to apply the coordinate refresh to your local database. The coordinate audit and reproducible update code are committed.
 
-**Final snow-data outcome (10 December):** the V2 winter check is complete: finer values, MAE 48.85 versus original 48.05 days. Grid/site representation and historical suitability remain unresolved. Use the measured Swiss findings and this completed model-quality check in the video; no all-resort snow risk or climate-risk price premium has been established.
+**Final snow-data outcome (10 December):** the completed V2 winter check has finer values but a 48.85-day MAE, slightly above the original 48.05. Grid/site representation and historical suitability remain unresolved. The final video can report the measured Swiss findings and this negative quality check; resort-level snow risk and a climate-risk price premium are not established. `python src/cerra_v2_winter_review.py` reproduces the received-data review offline.
 
 ## Research question
 

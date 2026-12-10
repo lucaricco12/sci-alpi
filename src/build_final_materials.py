@@ -20,6 +20,8 @@ import pandas as pd
 
 from price_sensitivity import country_anova
 from cerra_v2_review import MEMBERS as V2_MEMBERS, SAVED as V2_SAVED, saved_review as saved_v2_review
+from cerra_v2_winter_review import (MEMBERS as V2_WINTER_MEMBERS, SAVED as V2_WINTER_SAVED,
+                                    SUMMARY_COUNTS, SUMMARY_METRICS, saved_review as saved_v2_winter_review)
 from snow_validation import load_observations, project_root
 
 SOURCE_FILES = ["resorts_features.csv", "resorts_snow_roster.csv", "country_stats.csv",
@@ -101,7 +103,7 @@ def collect_evidence(root):
     check = features[["resort_id", "latitude", "longitude", "price_day_eur"]].merge(sql, on="resort_id", validate="one_to_one", suffixes=("_csv", "_sql"))
     if len(check) != len(features) or any(not np.allclose(check[c+"_csv"], check[c+"_sql"], rtol=0, atol=1e-8) for c in ["latitude", "longitude", "price_day_eur"]):
         raise ValueError("The saved SQLite resort rows differ from current source tables.")
-    evidence = {"as_of": "2026-12-09", "retained_resorts": len(features), "selected_alpine_resorts": len(selected),
+    evidence = {"as_of": "2026-12-10", "retained_resorts": len(features), "selected_alpine_resorts": len(selected),
                 "excluded_outside_scope": len(features)-len(selected), "measured_station_winters": len(observations),
                 "snow_definition": "Depth >= 30 cm, daily 06 UTC, 1 Dec--15 Apr; winter labelled by ending year",
                 "periods": {"past": "1986--1995", "recent": "2016--2025"}, "measured_snow": snow,
@@ -127,6 +129,14 @@ def collect_evidence(root):
                                       "probe_review": v2})
         evidence["source_sha256"].update({str(Path(V2_SAVED).relative_to("data/processed")/name): digest(Path(root)/V2_SAVED/name)
                                             for name in [*V2_MEMBERS, "review.json"]})
+    winter_review = saved_v2_winter_review(root)
+    if winter_review is not None:
+        evidence["cerra_v2"].update({"status": "Complete winter 2025 handover checked; finer depths do not improve snow-day error; resort risk remains unvalidated",
+                                      "winter_review": winter_review})
+        evidence["source_sha256"].update({str(Path(V2_WINTER_SAVED).relative_to("data/processed")/name): digest(Path(root)/V2_WINTER_SAVED/name)
+                                            for name in [*V2_WINTER_MEMBERS, "review.json", "model_metrics.csv", "version_station_comparison.csv"]})
+        evidence["source_sha256"].update({str(Path(name).relative_to("data/processed")): digest(Path(root)/name)
+                                            for name in (SUMMARY_COUNTS, SUMMARY_METRICS)})
     return evidence, pd.DataFrame(snow), country.reset_index(), pd.DataFrame(model_rows), matrix
 
 
@@ -148,7 +158,15 @@ def write_report(root, evidence, snow, countries, models, matrix):
     v2 = evidence["cerra_v2"].get("probe_review")
     v2_text = (f"The user has now supplied the Version 2 one-field handover for 15 February 2025 at 06 UTC. All member hashes and the same-station/time/grid comparison reproduce: {v2['n_changed_depths']}/20 depths change, all {v2['n_off_old_0_125m_lattice']} nonzero sampled depths are off the old 12.5 cm steps, and {v2['n_changed_30cm_classifications']}/20 stations change their 30 cm classification ({v2['n_above_30cm_v2']} remain above the cutoff). The largest depth difference is {v2['max_absolute_depth_difference_cm']:.2f} cm. All original depths equal the new values rounded to the nearest 12.5 cm in this sample, consistent with coarse rounding. This does not prove that rounding was the only production change. The small ZIP contains CSV and inspection receipts, not the underlying GRIB for a fresh independent decode. Finer sampled values are now demonstrated; the new full-winter bias/MAE, terrain representation and long-run validity remain unresolved. The original 48.05-day winter MAE is unchanged until a complete new winter is evaluated. See `docs/cerra_v2_probe_review_20261209.md`."
                if v2 else "Authenticated V2 data have not been verified in this executor.")
-    text = f'''# Final evidence and interpretation — 9 December 2026
+    winter_review = evidence["cerra_v2"].get("winter_review")
+    if winter_review is not None:
+        winter_models = pd.DataFrame(winter_review["models"])
+        v2_text = f'''The complete Version 2 winter handover was received and checked on 10 December: 2720 daily values, the same 20 Swiss stations, 136 days at 06 UTC. Hashes, explicit-version selections, header receipts, unchanged grid points, seasonal counts and reported metrics reproduce. The new V2 bias is +21.65 days, MAE 48.85 and RMSE 63.29. MAE rises by 0.80 days from the original 48.05; two stations improve, five worsen and thirteen tie. These are descriptive results for one selected winter, not proof that V2 is generally worse.
+
+{table(winter_models.round(2))}
+
+All 2570 nonzero new depths are finer than the original 12.5 cm steps, and every original depth equals the new depth rounded to those steps. Twenty station-days change their 30 cm classification, all becoming qualifying days. Finer numbers have therefore not solved the accuracy problem in this comparison. The received ZIP contains CSVs and reported GRIB inspection/hash receipts, not binary GRIB for a fresh independent decode. Grid elevation, terrain representation and historical trend validity remain unverified. No further bulk download is needed for the final measured-station and separate-price scope. See `docs/cerra_v2_winter_review_20261210.md`; the original results are retained alongside V2.'''
+    text = f'''# Final evidence and interpretation — 10 December 2026
 
 Climate Change, Snow Economics, and Ski Pass Pricing across the Alps. Team: Luca, Lorenzo and Matthias Gander. Repository: https://github.com/lucaricco12/sci-alpi
 
@@ -247,7 +265,10 @@ def material_paths(root):
         paths.append(p)
     required = {"docs/final_project_report.md", "docs/final_video_recording.md", "docs/final_submission_checklist.md",
                 "data/processed/final_project_evidence.json", "src/build_final_materials.py", "src/assemble_project_video.py",
-                "src/cerra_v2_review.py", "src/cerra_resume.py"}
+                "src/cerra_v2_review.py", "src/cerra_v2_winter_review.py", "src/cerra_resume.py"}
+    if (root / V2_WINTER_SAVED).exists():
+        required.update(str(Path(V2_WINTER_SAVED)/name) for name in [*V2_WINTER_MEMBERS, "review.json", "model_metrics.csv", "version_station_comparison.csv"])
+        required.update((SUMMARY_COUNTS, SUMMARY_METRICS))
     if not required.issubset({str(p) for p in paths}):
         raise ValueError("New finalisation files must be tracked before packaging. Review and git add them first.")
     return sorted(paths)
@@ -258,7 +279,7 @@ def build_archive(root, output):
     paths = material_paths(root)
     manifest = {str(path): {"sha256": digest(root/path), "bytes": (root/path).stat().st_size} for path in paths}
     output.parent.mkdir(parents=True, exist_ok=True)
-    notice = """SCI-ALPI materials — final checked scope, 9 December 2026
+    notice = """SCI-ALPI materials — final checked scope, 10 December 2026
 
 Start with docs/final_project_report.md and docs/final_submission_checklist.md.
 Recorded clips and the completed presentation are separate hand-in files.
@@ -272,6 +293,8 @@ Tests: python -m pytest -q
 Rebuild handover: python src/build_final_materials.py
 The original 269-resort snow-risk / climate-price question is NOT established.
 Use the measured Swiss findings and separately checked price/altitude analyses.
+The complete CERRA-Land V2 winter check is included: finer depths, MAE 48.85 days
+versus original 48.05. Read docs/cerra_v2_winter_review_20261210.md.
 """
     with ZipFile(output, "w", ZIP_DEFLATED, compresslevel=6) as archive:
         archive.writestr("START_HERE.txt", notice)

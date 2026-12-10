@@ -1,0 +1,21 @@
+station_id,station_name,elev_m,snow_days_30cm,v2_days,v2_error_days,era5_land_days_06utc,era5_land_error_days,v1_days,v1_error_days,v2_minus_v1_days,absolute_error_change_days
+ABO,Adelboden,1321.0,11,136,125,136,125,136,125,0,0
+ARO,Arosa,1878.0,109,104,-5,134,25,104,-5,0,0
+BIV,Bivio,1856.0,70,79,9,131,61,74,4,5,5
+BOS,Bosco/Gurin,1486.0,87,136,49,136,49,136,49,0,0
+CHD,Château-d'Oex,1028.0,8,87,79,113,105,86,78,1,1
+CHM,Chaumont,1136.0,6,0,-6,0,-6,0,-6,0,0
+DAV,Davos,1594.0,91,3,-88,135,44,2,-89,1,-1
+DIS,Disentis,1197.0,11,124,113,136,125,118,107,6,6
+GAD,Gadmen,1190.0,83,136,53,136,53,136,53,0,0
+GRH,Grimsel Hospiz,1980.0,136,136,0,136,0,136,0,0,0
+GTT,Guttannen,1055.0,23,136,113,136,113,136,113,0,0
+ROB,Poschiavo / Robbia,1078.0,0,3,3,117,117,0,0,3,3
+SAM,Samedan,1709.0,57,0,-57,130,73,0,-57,0,0
+SBE,S. Bernardino,1639.0,96,115,19,129,33,115,19,0,0
+SCU,Scuol,1304.0,7,0,-7,133,126,0,-7,0,0
+SIA,Segl-Maria,1804.0,76,83,7,117,41,80,4,3,3
+SMM,"Sta. Maria, Val Müstair",1386.0,37,0,-37,129,92,0,-37,0,0
+URB,Urnerboden,1395.0,58,136,78,136,78,136,78,0,0
+WFJ,Weissfluhjoch,2691.0,136,64,-72,135,-1,63,-73,1,-1
+ZER,Zermatt,1638.0,79,136,57,136,57,136,57,0,0

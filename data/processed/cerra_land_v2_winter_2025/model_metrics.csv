@@ -1,0 +1,4 @@
+model,bias_days,mae_days,rmse_days,n_stations
+cerra_land_v1,20.65,48.05,62.78574679017524,20
+cerra_land_v2,21.65,48.85,63.286254431748446,20
+era5_land,65.5,66.2,78.11337913571528,20

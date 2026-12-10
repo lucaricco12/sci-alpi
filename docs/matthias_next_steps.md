@@ -1,17 +1,14 @@
 # Matthias: snow validation and next steps
 
-> **Completed V2 follow-up — 10 December 2026:** the full 2720-value winter handover is checked. V2 has finer depths but MAE **48.85 days**, versus original **48.05**; no accuracy improvement in this selected winter. See [the current review](cerra_v2_winter_review_20261210.md) and updated video guide. No further bulk download is needed for the final scope. Earlier pending-winter/setup notes below are historical. The complete daily-data importer/updated course ZIP could not be published after the execution environment failed to restart; the current review and derived station-count summaries are available.
+## Complete V2 winter received — 10 December
 
-
-## Timeout follow-up — 10 December
-
-Interruptions after about 80 and 100 minutes were reported; the exact errors remain unconfirmed. Start with `python src/cerra_v2_check.py --job-status 2025`, which reads exact saved job states once without submitting, downloading or polling the queue. The preferred `--resume-winter 2025` now returns when a server job is pending, saves the reference and collects ready results on later runs. See [the short-step recovery guide](cerra_v2_recovery_20261210.md). The earlier screenshot showed two cached month files; current progress and the interruption cause still require the account-side output. Scientific conclusions are unchanged.
+The full V2 winter has now been received and verified: 20 stations, 136 days and all five months. V2 MAE is 48.85 days versus original 48.05, despite finer depths. The earlier interruptions did not prevent the completed handover, but their exact cause is still unknown. Read [the complete winter result](cerra_v2_winter_review_20261210.md). No further download is needed for the final project scope; the recovery guide is retained for reproducibility.
 
 ## Final project / video — 9 December
 
 The presentation is complete. Use [the final handover checklist](final_submission_checklist.md) and [recording guide](final_video_recording.md) for the remaining video/materials work. The saved findings have been consolidated in [the final evidence report](final_project_report.md); a material ZIP can be rebuilt with `python src/build_final_materials.py`.
 
-Copernicus publicly released Version 2 on 4 December. The [received one-day V2 check](cerra_v2_probe_review_20261209.md) now reproduces: 19 nonzero depths have finer values; 0/20 stations change their 30 cm class on that day. The one-field precision prerequisite is passed in this sample; complete-winter accuracy, grid elevation and long-run suitability remain unresolved. The next limited check is `python src/cerra_v2_check.py --download-winter 2025` in the same Codespace. The final video need not wait for it: present measured Swiss findings and separate price models, with the unanswered snow-risk question stated honestly. The old 48.05-day winter MAE remains the original-data result.
+Copernicus V2 is now checked for the complete same winter. Finer numeric values did not improve the seasonal snow-day error; grid/site representation and long-run suitability remain unresolved. Use measured Swiss findings, the completed model-quality result and separate price models in the video. The original 48.05-day MAE and new 48.85-day MAE are separate version results. No all-resort snow-risk variable or climate-risk price premium is established.
 
 ## Latest follow-up — 2 December
 

@@ -1,0 +1,78 @@
+{
+  "checked_on": "2026-12-10",
+  "winter": 2025,
+  "version": "2",
+  "n_stations": 20,
+  "n_days_per_station": 136,
+  "n_station_days": 2720,
+  "n_months": 5,
+  "file_hashes_verified": true,
+  "reported_header_receipts_consistent": true,
+  "binary_grib_provided_for_independent_decode": false,
+  "same_station_time_grid_as_original": true,
+  "station_counts_and_metrics_recomputed": true,
+  "grid_elevation_verified": false,
+  "resort_risk_validated": false,
+  "historical_trend_validated": false,
+  "v2_reduces_mae_in_this_winter": false,
+  "models": [
+    {
+      "model": "cerra_land_v1",
+      "bias_days": 20.65,
+      "mae_days": 48.05,
+      "rmse_days": 62.78574679017524,
+      "n_stations": 20
+    },
+    {
+      "model": "cerra_land_v2",
+      "bias_days": 21.65,
+      "mae_days": 48.85,
+      "rmse_days": 63.286254431748446,
+      "n_stations": 20
+    },
+    {
+      "model": "era5_land",
+      "bias_days": 65.5,
+      "mae_days": 66.2,
+      "rmse_days": 78.11337913571528,
+      "n_stations": 20
+    }
+  ],
+  "mae_change_v2_minus_v1_days": 0.8000000000000043,
+  "n_changed_depths": 2570,
+  "n_nonzero_v2": 2570,
+  "n_off_old_0_125m_lattice": 2570,
+  "all_original_depths_equal_nearest_12_5cm_rounding_of_v2": true,
+  "max_absolute_depth_difference_cm": 6.2408447265625,
+  "n_changed_30cm_station_days": 20,
+  "n_gained_30cm_station_days": 20,
+  "n_lost_30cm_station_days": 0,
+  "n_stations_better_v2": 2,
+  "n_stations_worse_v2": 5,
+  "n_stations_tied_v2": 13,
+  "reported_grib_response_sha256": {
+    "2024-12": "403fa04d6883b43fa18bd48ea9a0658341f19497a9d73ee970f66228358e71c6",
+    "2025-01": "8284c1ea05c53d858d1cdd7f4d979bf53c5458f6001592f440054593d525a5b6",
+    "2025-02": "258af6e0b33d6456e57882e79d6c70fe0d184084612a3c1e4a6a9dac1d8f032a",
+    "2025-03": "cc5d606764750d315b0dcac86425315569cd4a5b0ce14166c6158710d30a8b1b",
+    "2025-04": "df2f362d1585cf31880c2834e4415ea9fce0b6829867472869829481af2da46d"
+  },
+  "payload_sha256": {
+    "2024-12_inspection.json": "56b2b0983875377140bf3c4c189d7685fb7c5624ee14dc4c7b7093d4d7436bf1",
+    "2025-01_inspection.json": "f280101a18940b8fa547ff092ad9380de2a3fab4f4417f7718e18e43d0859d95",
+    "2025-02_inspection.json": "f0f14a41e0c3f28849518de85e2167edcb1f5cacbd0896eb26df56870d97cd1c",
+    "2025-03_inspection.json": "f94002b6d925eb04c7c505fba0323d9a8d4f2ddf3f7f76b1cda27172872f2476",
+    "2025-04_inspection.json": "04d31dff9c67be6aafdd5afebb23d0798337d98f84d959131c5d58bea6b4dbc5",
+    "v2_winter_2025_station_depths.csv": "f9aa69d93c0ce8fce8682de268760317d277475843359cbfe8e479e103cc18f9",
+    "v2_winter_2025_station_comparison.csv": "139d6cecedef11bb1e699797b27c57540a32201242b7969c0326964b62e944d3",
+    "v2_winter_2025_summary.json": "faf70a03cfb1f6f7953b963ae85964bbd744b36c7c08b54aeaba53ab5caebc56",
+    "manifest.json": "d5d8a133f2ed22162616a15c20316aec53a99c353cc3394d090852a986626f65"
+  },
+  "reference_sha256": {
+    "cerra_land_2025_station_depths.csv": "8b0fa7eec2782168d8404d332956dc1adf46f70e709561177467f20d6988e78c",
+    "meteoswiss_station_winters.csv": "8e9764399d0d27ef9c137a6ac3eafa7383154cf54c3e0cbce18e66b9e4c43520",
+    "snow_station_validation.csv": "6f7c5c760ba5f0f2758a76d2991aaef8a13e4e1d9dc5251fd58e594606f658f2"
+  },
+  "conclusion": "Finer sampled depths do not improve 30 cm snow-day accuracy in this Swiss winter. Keep measured snow findings and separate price analysis; no all-resort snow-risk or climate-price claim.",
+  "source_zip_sha256": "0d9cbac16b3cba6c353690036cb043c08ec17ded1ac93243ed7b153920bf459b"
+}

@@ -34,6 +34,14 @@ Source ZIP SHA-256: `0cb7e9523320e65cf8ea6caa1d1b0110ece8af590a9b2dd3623d5aa3389
 
 ## Completed follow-up — 10 December
 
-The complete same-winter V2 handover has now been received and checked: **MAE 48.85 days versus original 48.05**. All 2570 nonzero daily depths are finer, but seasonal snow-day error does not improve in this selected winter. See [the full-winter review](cerra_v2_winter_review_20261210.md). The one-day result above remains valid; it did not predict winter accuracy. No further bulk download is needed for the final measured-Swiss and separate-price scope.
+The full same-winter V2 handover has now been received and checked: **MAE 48.85 days versus original 48.05**. All 2,570 nonzero daily values are finer, but the snow-day error did not improve in this selected winter. See [the full-winter review](cerra_v2_winter_review_20261210.md). The original one-day result above remains valid; it did not predict winter accuracy. No further download is needed to record the final measured-Swiss and separate-price project scope.
 
-The original one-day source bytes and reviewer remain in the repository. For a local rerun of the complete winter from the already completed exact V2 GRIB caches, use `python src/cerra_v2_check.py --check-winter 2025`. This evaluates files only and submits no request.
+Recheck the saved evidence without network access:
+
+```bash
+python src/cerra_v2_review.py
+python src/cerra_v2_winter_review.py
+python src/build_final_materials.py
+```
+
+The one-day source bytes remain in `data/processed/cerra_land_v2_probe_20250215/`. The complete winter has its own folder and independent review, preserving both versions and their provenance.
