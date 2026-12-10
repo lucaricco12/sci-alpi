@@ -18,7 +18,7 @@ import numpy as np
 import pandas as pd
 
 from cerra_land import (DATASET, cache_target, compare_winter, download_request,
-                        expected_times, file_hash, inspect_grib, monthly_requests,
+                        expected_times, file_hash, inspect_grib, last_error_command, monthly_requests,
                         request_for_dates, validate_request)
 from snow_validation import load_observations, project_root
 
@@ -143,6 +143,35 @@ def probe(root, cached_only=False):
     return summary
 
 
+def v2_cache_status(root, winter=2025):
+    """Read exact V2 file receipts and private job-record presence; no API call."""
+    from cerra_resume import read_job
+    items = [("probe", v2_request(root, [PROBE_DAY]))]
+    for item in monthly_requests(winter):
+        dates = [t.date() for t in expected_times(item["request"])]
+        items.append((item["calendar_month"], v2_request(root, dates)))
+    lines = ["LOCAL V2 cache check only; no key is read and no job is submitted."]
+    complete = 0
+    for label, request in items:
+        target = cache_target(root, request)
+        try:
+            download_request(root, request, cached_only=True)
+            state = "file + request + SHA-256 agree"
+            complete += label != "probe"
+        except FileNotFoundError:
+            state = "partial download present" if target.with_suffix(".part").exists() else "not downloaded here"
+        except (ValueError, OSError) as error:
+            state = "local file needs review: " + str(error)
+        saved = read_job(target.with_suffix(".job.json"), DATASET, request)
+        if saved is not None:
+            state += "; private job reference saved" if saved.get("job_id") else "; submission outcome needs checking"
+        lines.append(label + ": " + state)
+    lines.append(f"Complete V2 monthly cache files: {complete}/5. File checks do not establish model accuracy.")
+    lines.append(f"Next: --check-winter {winter} reads completed files only." if complete == 5
+                 else "Use --queue for remote status. --resume-winter reattaches to saved/exact matching jobs and preserves completed files.")
+    return "\n".join(lines)
+
+
 def screen_winter(root, winter, cached_only=False):
     # V2 covers only full study winters ending 2022--2025.
     items = monthly_requests(winter)
@@ -192,12 +221,18 @@ def main():
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--probe", action="store_true", help="Retrieve one explicit V2 field, not a winter.")
     modes.add_argument("--check-probe", action="store_true", help="Read the explicit V2 cache only; no network.")
-    modes.add_argument("--download-winter", type=int, choices=range(2022, 2026))
+    modes.add_argument("--cache-status", action="store_true", help="Read V2 file/job-record presence only; no network or key access.")
+    modes.add_argument("--queue", action="store_true", help="Read active CDS selections including version; no submissions or cancellations.")
+    modes.add_argument("--download-winter", "--resume-winter", dest="download_winter", type=int, choices=range(2022, 2026), help="Reuse files and exact existing V2 jobs; submit only missing monthly jobs sequentially.")
     modes.add_argument("--check-winter", type=int, choices=range(2022, 2026), help="Read V2 caches only; no network.")
     args = parser.parse_args()
     root = project_root(Path(__file__).resolve().parent)
     try:
-        if args.probe or args.check_probe:
+        if args.cache_status:
+            print(v2_cache_status(root))
+        elif args.queue:
+            print(last_error_command(queue=True, root=root, probe=v2_request(root, [PROBE_DAY])))
+        elif args.probe or args.check_probe:
             probe(root, cached_only=args.check_probe)
         elif args.download_winter or args.check_winter:
             screen_winter(root, args.download_winter or args.check_winter, cached_only=args.check_winter is not None)

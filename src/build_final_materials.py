@@ -246,7 +246,8 @@ def material_paths(root):
             raise ValueError("Path escaped project root.")
         paths.append(p)
     required = {"docs/final_project_report.md", "docs/final_video_recording.md", "docs/final_submission_checklist.md",
-                "data/processed/final_project_evidence.json", "src/build_final_materials.py", "src/assemble_project_video.py"}
+                "data/processed/final_project_evidence.json", "src/build_final_materials.py", "src/assemble_project_video.py",
+                "src/cerra_v2_review.py", "src/cerra_resume.py"}
     if not required.issubset({str(p) for p in paths}):
         raise ValueError("New finalisation files must be tracked before packaging. Review and git add them first.")
     return sorted(paths)

@@ -47,7 +47,7 @@ def read_queue(client, root, probe):
     output = ["READ-ONLY CERRA-Land queue check. No jobs will be cancelled or submitted.",
               "Configured one-field probe has a matching inspected cache: " + ("YES" if cached else "NO")]
     groups, completed_probe_copies, count = {}, [], 0
-    fields = ("variable", "level_type", "product_type", "year", "month", "day", "time", "leadtime_hour", "data_format", "area", "grid")
+    fields = ("version", "variable", "level_type", "product_type", "year", "month", "day", "time", "leadtime_hour", "data_format", "area", "grid")
     for job in rows:
         if job.get("processID") and job["processID"] != DATASET:
             continue

@@ -38,6 +38,8 @@ The **original winter-2025 CERRA MAE is still 48.05 days**. No V2 winter bias, M
 
 The next proportionate check is the complete **same winter ending 2025**, using V2 at 06 UTC and the same 20 stations. This asks whether the new depths actually improve the indicator, not just its numeric precision. It is not approval for the full 20-winter or 269-resort pipeline.
 
+**10 December recovery note:** an interruption after about 80 minutes was reported. Before restarting, use the [read-only V2 cache/queue diagnostics](cerra_v2_recovery_20261210.md). The updated transfer can attach to saved or exact matching existing jobs. No complete V2 winter result has been supplied yet.
+
 In the existing Codespace, where the successful probe and private key are already saved, run **once**:
 
 ```bash

@@ -196,3 +196,10 @@ Source ZIP SHA-256: 0cb7e9523320e65cf8ea6caa1d1b0110ece8af590a9b2dd3623d5aa33897
 Matched the explicit V2 snow field valid 15 February 2025 at 06 UTC to the same 20 IDs/time/grid cells and original depth values. Results: 19 changed/nonzero/finer depths; 14 above 30 cm in each extraction; 0 changed threshold classes; mean/max absolute differences between versions 2.50/5.83 cm. These centimetre differences are not station errors. Inspection reports 24 bits but the binary GRIB is not included; the reported binary hash cannot be rechecked locally. The one-field precision check is completed, while full-winter accuracy, elevation matching and trend/risk validation remain open.
 
 The final evidence generator now verifies the saved handover on regeneration and includes its hashes, results and limits. The report, recording guide and next steps reflect this evidence. No original winter table, 48.05-day MAE, measured decline, price model, country assignment or resort-risk classification is replaced.
+
+
+## 10 December 2026 — resumable V2 transfer and diagnostics
+
+Built on main 486a692. The existing transfer saved completed files but not a pending remote job ID. V2 now writes an owner-only, untracked `.job.json` record before waiting, can attach by ID after interruption, and can adopt older exact active/successful jobs after inspecting paginated selections. Version and complete date/time/product selections are checked before download. Unknown POST outcomes, incomplete/unknown job selections and failed saved jobs stop without a blind second submission. Automatic HTTP retries are disabled for V2 submissions.
+
+Added `--cache-status` (local V2 file/hash checks only), `--queue` (read-only current selections including version) and `--resume-winter` (alias for the updated sequential workflow). Legacy V1 requests, cache hashes, original measured/model inputs, final scientific results and all validation limits remain unchanged. Job IDs and credentials are not added to the public repository or handover ZIP. No live user cache or remote account was inspected for this patch; the exact 80-minute failure cause remains pending.

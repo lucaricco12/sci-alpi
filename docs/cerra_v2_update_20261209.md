@@ -1,5 +1,7 @@
 # Copernicus update: Version 2 is available — 9 December 2026
 
+**Timeout/recovery update, 10 December:** use [the V2-specific cache/queue check and resumable transfer](cerra_v2_recovery_20261210.md) before restarting an interrupted winter. Pending job references are now saved privately, and exact existing jobs can be reused. An interruption does not establish the provider's current job state.
+
 Copernicus published a new CERRA-Land Version 2 on **4 December 2026** for **May 2021–July 2025**. This is a rerun of that period, not a new full historical series. The public notice and current form say that **requests without a version still return Version 1**. Rerunning the original project command would therefore not test the new version.
 
 Public announcement: https://forum.ecmwf.int/t/new-version-for-cerra-land-data-for-the-period-may-2021-july-2025/15720

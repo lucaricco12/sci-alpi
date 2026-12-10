@@ -79,6 +79,14 @@ class QueueTests(unittest.TestCase):
             self.assertIn("SAME RECORDED", output)
             self.assertNotIn("Active copies of the completed probe:", output)
 
+    def test_queue_selection_shows_the_explicit_version(self):
+        probe = {**request_for_dates(["2025-02-15"]),"version":"2"}
+        client,_ = client_for([probe])
+        with tempfile.TemporaryDirectory() as directory:
+            text = read_queue(client,directory,probe)
+        self.assertIn('"version": "2"',text)
+        client.client.submit.assert_not_called()
+
 
 if __name__ == "__main__":
     unittest.main()

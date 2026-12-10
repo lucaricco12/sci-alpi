@@ -12,6 +12,8 @@ This rebuilds final tables/report and a verified `submission/materials_sci_alpi.
 
 **Copernicus update:** Version 2 was publicly released on 4 December for May 2021–July 2025. Existing requests still default to Version 1. The [received V2 one-day check](docs/cerra_v2_probe_review_20261209.md) now reproduces: 19 nonzero depths have finer values than the original 12.5 cm steps; none of the 20 stations changes its 30 cm classification on this day. The original 48.05-day winter MAE and unresolved all-resort validity are unchanged. The next limited check is the same full winter with V2; see the [exact commands](docs/cerra_v2_update_20261209.md).
 
+**After a timeout (10 December):** the V2 workflow now saves private job references before waiting and can reattach to existing exact selections. First use the [read-only cache/queue diagnostics](docs/cerra_v2_recovery_20261210.md); `--resume-winter 2025` preserves completed files and searches existing jobs before considering a missing request. The reported 80-minute interruption's exact cause and account state are not yet known.
+
 Data Analytics project, ZHAW School of Management and Law, HS2026 (Dr. Mario Gellrich).
 
 **Team:** Luca · Lorenzo · Matthias

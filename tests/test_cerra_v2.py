@@ -10,7 +10,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from cerra_land import cache_target, request_for_dates, validate_request
-from cerra_v2_check import probe_comparison, run_lock, v2_request
+from cerra_v2_check import probe_comparison, run_lock, v2_cache_status, v2_request
 
 
 class V2Tests(unittest.TestCase):
@@ -74,6 +74,14 @@ class V2Tests(unittest.TestCase):
             with run_lock(folder):
                 with self.assertRaisesRegex(RuntimeError, "already running"):
                     with run_lock(folder): pass
+
+    def test_cache_status_is_version_two_and_does_not_request_missing_files(self):
+        from unittest.mock import patch
+        with patch("cerra_v2_check.download_request",side_effect=FileNotFoundError) as download:
+            text = v2_cache_status(ROOT)
+        self.assertIn("Complete V2 monthly cache files: 0/5",text)
+        self.assertEqual(download.call_count,6)
+        self.assertTrue(all(call.kwargs.get("cached_only") is True and call.args[1]["version"]=="2" for call in download.call_args_list))
 
 
 if __name__ == "__main__":

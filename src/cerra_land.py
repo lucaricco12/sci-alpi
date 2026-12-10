@@ -24,6 +24,7 @@ import pandas as pd
 from scipy.spatial import cKDTree
 
 from cds_errors import provider_detail, retrieval_error
+from cerra_resume import RecoveryError
 from snow_validation import WINTERS, load_observations, project_root, season_dates
 
 DATASET = "reanalysis-cerra-land"
@@ -65,7 +66,7 @@ def read_last_error(client):
     return "No failed/rejected CERRA-Land job was found among the latest ten failed jobs. No new request was submitted."
 
 
-def last_error_command(queue=False, root=None):
+def last_error_command(queue=False, root=None, probe=None):
     if not (os.environ.get("CDSAPI_KEY") or (Path.home() / ".cdsapirc").is_file()):
         raise RuntimeError("No private CDS configuration found. Keep your key private; configure it with src/setup_cds.py.")
     try:
@@ -81,7 +82,7 @@ def last_error_command(queue=False, root=None):
         client = cdsapi.Client(**options)
         if queue:
             from cerra_queue import read_queue
-            return read_queue(client, root, build_plan(root)["probe_request"])
+            return read_queue(client, root, probe if probe is not None else build_plan(root)["probe_request"])
         return read_last_error(client)
     except Exception as error:
         raise RuntimeError(retrieval_error(error, secret_values=(os.environ.get("CDSAPI_KEY"), getattr(client, "key", None)))) from None
@@ -207,6 +208,11 @@ def download_request(root, request, cached_only=False):
         raise RuntimeError("Install requirements-cerra-land.txt first.") from error
     key = os.environ.get("CDSAPI_KEY")
     options = {"url": API, "quiet": True, "debug": False, "progress": False}
+    is_v2 = request.get("version") == "2"
+    if is_v2:
+        # Do not let the SDK automatically replay an uncertain submission POST.
+        # A private job ledger lets a later run reattach by ID instead.
+        options.update(timeout=60, retry_max=1, sleep_max=60)
     if key:
         options["key"] = key
     folder.mkdir(parents=True, exist_ok=True)
@@ -222,9 +228,18 @@ def download_request(root, request, cached_only=False):
         client = cdsapi.Client(**options)
         threading.Thread(target=waiting_notice, daemon=True).start()
         print("Waiting for CDS retrieval/download; progress notices appear every 45 seconds.", flush=True)
-        client.retrieve(DATASET, request, str(partial))
+        if is_v2:
+            from cerra_resume import resume_download
+            resume_download(client, DATASET, request, partial, target.with_suffix(".job.json"))
+        else:
+            client.retrieve(DATASET, request, str(partial))
+    except RecoveryError:
+        raise
     except Exception as error:
-        raise RuntimeError(retrieval_error(error, secret_values=(key, getattr(client, "key", None)))) from None
+        message = retrieval_error(error, secret_values=(key, getattr(client, "key", None)))
+        if is_v2 and target.with_suffix(".job.json").exists():
+            message += " The private V2 job/submission record is retained. Use cerra_v2_check.py --queue to inspect existing jobs before recovery."
+        raise RuntimeError(message) from None
     finally:
         stopped.set()
     if not partial.is_file() or partial.stat().st_size == 0:

@@ -1,0 +1,31 @@
+{
+  "checked_on": "2026-12-10",
+  "base_commit": "486a692560f7118b2706d240f8163682a2ae294f",
+  "tests_passed": 184,
+  "subtests_passed": 18,
+  "sdk_versions": {
+    "cdsapi": "0.7.7",
+    "ecmwf-datastores-client": "0.6.0"
+  },
+  "verified_synthetic_behaviour": [
+    "Pending job ID persisted before wait and reused after timeout",
+    "Old exact active/successful jobs adopted without a new submission",
+    "V1/V2 selection separation; scalar/list normalisation",
+    "Lost submission reply is never blindly replayed",
+    "Unknown, ambiguous or truncated job views stop new submissions",
+    "Private atomic owner-only ledgers exclude credentials",
+    "V2 cache status is local-only and queue output includes version",
+    "Completed file/cache contract and legacy V1 path preserved"
+  ],
+  "local_read_only_cli_exercised": true,
+  "user_codespace_or_private_account_inspected": false,
+  "reported_timeout_minutes_approximate": 80,
+  "exact_user_error_received": false,
+  "actual_timeout_cause_established": false,
+  "live_cds_requests_submitted_by_assistant": 0,
+  "source_snow_or_price_results_changed": false,
+  "sources": [
+    "https://github.com/ecmwf/ecmwf-datastores-client",
+    "https://ecmwf.github.io/ecmwf-datastores-client/"
+  ]
+}

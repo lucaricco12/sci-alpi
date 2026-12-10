@@ -1,5 +1,9 @@
 # Matthias: snow validation and next steps
 
+## Timeout follow-up — 10 December
+
+An interruption after roughly 80 minutes was reported; the exact error is still needed. The new [recovery guide](cerra_v2_recovery_20261210.md) starts with V2-specific local cache and read-only queue diagnostics. Finished files are preserved; the updated transfer saves pending job references and can attach to exact existing selections, including older jobs without a local reference. It stops on uncertain submissions or incomplete/uninspectable search rather than silently duplicating a job. This patch is not confirmation of the account-side state or completion of the winter. The video can still use the checked measured results while the model check remains pending.
+
 ## Final project / video — 9 December
 
 The presentation is complete. Use [the final handover checklist](final_submission_checklist.md) and [recording guide](final_video_recording.md) for the remaining video/materials work. The saved findings have been consolidated in [the final evidence report](final_project_report.md); a material ZIP can be rebuilt with `python src/build_final_materials.py`.
