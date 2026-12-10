@@ -1,48 +1,47 @@
-# Recover a V2 winter run after a timeout
+# V2: check once, leave server work pending, collect ready results
 
-10 December 2026. Matthias reported an interruption after roughly 80 minutes. The exact terminal error and current account-side job state have not yet been supplied. A local timeout, a stopped Codespace and a rejected provider job are different failures; elapsed time alone does not identify the cause.
+10 December 2026. Matthias reported an interruption after about 80 minutes, then another after about 100 minutes. The exact error and whether the Codespace itself stopped remain unconfirmed. An earlier screenshot showed two of five monthly files complete; that is an earlier observation, not the current account state.
 
-The original workflow already kept completed monthly files, but did not persist the ID of a pending request before waiting. The updated V2 transfer records that reference privately and can attach to a previously submitted exact request. It uses ECMWF's documented `submit`, `get_remote` and `download` API, verified against the installed client 0.6.0.
+The first recovery patch saved job references but still called the SDK's blocking download, which polls until a server result is ready. That protected the request but did not remove the long terminal wait. The current preferred workflow separates a read-only status check from a one-pass collection step.
 
-## First inspect the current state
-
-In the same Codespace, paste:
+## 1. Read the exact saved job state once
 
 ```bash
-git pull --ff-only https://github.com/lucaricco12/sci-alpi.git main && python src/cerra_v2_check.py --cache-status && python src/cerra_v2_check.py --queue
+git pull --ff-only https://github.com/lucaricco12/sci-alpi.git main && python src/cerra_v2_check.py --job-status 2025
 ```
 
-The first diagnostic reads **Version 2** file/request/hash agreement and job-reference presence locally, without a key or API call. The second reads active jobs and shows the version and date selection; it submits, downloads and cancels nothing. The active-job list alone does not list completed jobs; combine it with the local files and, if necessary, the retained error. Do not paste a key or private configuration into chat.
+This checks the five V2 cache files and reads any exact saved server job, including **successful, failed and rejected** states. It does not submit or download, does not enter the SDK's queue-wait loop, and does not cancel anything. Network calls use a 20-second timeout and one attempt; this is not a guarantee for total wall-clock runtime across several calls. Job IDs, private keys and signed result URLs are not printed. Available provider error fields/log tails are redacted.
 
-If all five monthly cache files are complete, evaluate them without any network request:
+- **LOCAL FILE COMPLETE:** request and SHA-256 agree; the file can be reused.
+- **SERVER ACCEPTED / RUNNING:** the provider has not reported completion. No local waiting is needed for this status command.
+- **SERVER SUCCESSFUL:** the server reports a finished job; the file still needs retrieving and checking locally.
+- **SERVER FAILED / REJECTED:** inspect the redacted reason before a new submission. A failed saved job is not silently replaced.
+- **No local saved job reference:** this is not proof that no remote job exists. `--queue` reads older active jobs; the collection step can also search older successful exact selections.
 
-```bash
-python src/cerra_v2_check.py --check-winter 2025
-```
+The status command can be used in a second terminal while an older worker is running. Do not start a second collecting worker in parallel. If the old blocking worker is still running and you choose to switch to short steps, stop that local process with Ctrl+C in its terminal first; this does not send a remote cancellation.
 
-If files remain missing and the error has not established an account, licence or permanent request failure, recovery can use:
+## 2. Collect what is ready, without waiting in the queue
 
 ```bash
 python src/cerra_v2_check.py --resume-winter 2025
 ```
 
-`--resume-winter` is an alias of the updated `--download-winter`, not another parallel worker. Run only one copy. It preserves completed files, reattaches to saved jobs, and also searches active/successful account jobs for an exact request from an older interrupted script. Only a missing request with a sufficiently complete, inspectable search can be submitted. Scalar/list choices are normalised, but version, dates, forecast timing and all selection fields must agree. A V1 job cannot satisfy a V2 request.
+`--resume-winter` (also `--step-winter`) now makes **one pass**. It reads completed files, attaches to exact existing jobs or submits a missing request when the safe search allows it. If a job is accepted/running, its private reference is retained and the command returns with **V2 winter NOT FINISHED**. It does not call the SDK's blocking result download for that pending job. Run it later to check/collect again; the interval does not determine provider priority.
 
-## What the update protects
+A result reported successful can be downloaded. Actual file transfer, HTTP errors and the final GRIB/station analysis still take time; the no-wait claim concerns queue polling, not a fixed runtime or a faster provider. Requests stay sequential. Later months are not queued past the first pending month. Scientific processing and the winter ZIP wait until all five files are present.
 
-- A job ID is saved before queue/download waiting, under ignored `data/raw/cerra_land/*.job.json`, with owner-only permissions. Keys, result URLs and cookies are not stored there or printed in status output.
-- On a download/polling interruption, rerunning uses that ID rather than submitting the same selection again.
-- Older pending/successful jobs without a local ID can be found through a paginated search and reused. A missing recorded selection or truncated search stops a new submission instead of guessing.
-- The SDK's automatic HTTP retries are disabled for V2 so an uncertain submission POST is not replayed invisibly. A marker is written before submission; if the reply was lost and no matching job can be found, the script stops for inspection rather than submitting twice.
-- A saved failed/rejected job is not silently replaced. Review `python src/cerra_land.py --last-error` for the retained redacted cause. The legacy diagnostic reports the latest matching CERRA-Land failure; compare the displayed time with the V2 run.
-- The original V1 workflow/cache identities remain unchanged. No remote job is deleted or cancelled, and no snow/price result is changed by recovery.
+Once all five files are complete, the same command inspects all fields and exports `data/raw/cerra_land_v2/v2_winter_2025.zip`. The offline alternative is `--check-winter 2025`. A returned shell prompt with **NOT FINISHED** is not a completed winter result.
 
-This prevents duplicate submissions through the supported recovery paths; it cannot guarantee provider availability or queue speed. A stopped Codespace stops its local program. `nohup` would not keep a stopped Codespace running. A remote request may still be active or complete, which the diagnostics check; the new saved ID is useful when the same persistent workspace is resumed. Do not delete its untracked caches or private job records merely to restart.
+`--download-winter 2025` remains an explicit **blocking** legacy option. Prefer the short-step mode for interactive use.
 
-## What is still unverified
+## What is protected
 
-No live authenticated account, current user cache or remote job was inspected by the assistant for this patch. The local cache-status invocation and synthetic interruption tests validate the code, not the user's current download state. A precise diagnosis still needs the final terminal error or the two read-only diagnostic outputs.
+Private, owner-only job records under ignored `data/raw/cerra_land/*.job.json` are saved before waiting. Interrupted jobs can be attached by ID; older active/successful selections can be adopted through a bounded paginated search. Versions, all dates, forecast timing and other selection fields must agree. Ambiguous metadata, a lost submission reply or a failed saved job do not trigger a blind second POST. V2 automatic HTTP retries are disabled. No remote job is deleted or cancelled, and completed caches are preserved.
 
-The one-day V2 precision result remains 19 finer nonzero values and no changed 30 cm classifications. Full-winter accuracy is still pending; the original 48.05-day MAE remains the original-data result. Recovery code is not new scientific evidence.
+`--cache-status` remains local-only. `--queue` remains read-only but lists **active** jobs only, so zero active jobs is not proof of either success or failure. `python src/cerra_land.py --last-error` reads the latest retained matching failure; compare its timestamp with the V2 run.
 
-Official API reference: https://github.com/ecmwf/ecmwf-datastores-client and https://ecmwf.github.io/ecmwf-datastores-client/ . Both document retrieving a previously submitted job by ID and downloading its result.
+The changes cannot guarantee provider availability, queue duration or that a stopped/deleted Codespace retained its local data. A remote job may still exist after the client stops; its actual state must be checked. No live private account or user cache was accessed by the assistant for this patch. Local synthetic tests validate the control flow, not the cause of the reported interruptions.
+
+The one-day V2 result remains 19 finer nonzero depths with no changed 30 cm classifications. Full-winter accuracy remains pending; the original 48.05-day MAE, measured Swiss findings and price analysis are unchanged.
+
+Official interface: https://github.com/ecmwf/ecmwf-datastores-client and https://ecmwf.github.io/ecmwf-datastores-client/ . The installed 0.6.0 implementation was inspected to distinguish saved-job reads from the blocking `Remote.download()` result-wait loop.

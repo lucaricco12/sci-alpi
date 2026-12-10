@@ -186,9 +186,11 @@ def cache_status(root, winter=2025):
     return "\n".join(lines)
 
 
-def download_request(root, request, cached_only=False):
+def download_request(root, request, cached_only=False, ready_only=False):
     """Retain request/hash, reuse verified files, and never change published tables."""
     target = cache_target(root, request)
+    if ready_only and request.get("version") != "2":
+        raise ValueError("The ready-only transfer is for explicit V2 selections.")
     folder = target.parent
     receipt = target.with_suffix(".json")
     if target.exists() or receipt.exists():
@@ -212,7 +214,7 @@ def download_request(root, request, cached_only=False):
     if is_v2:
         # Do not let the SDK automatically replay an uncertain submission POST.
         # A private job ledger lets a later run reattach by ID instead.
-        options.update(timeout=60, retry_max=1, sleep_max=60)
+        options.update(timeout=60, retry_max=1, sleep_max=60, delete=False)
     if key:
         options["key"] = key
     folder.mkdir(parents=True, exist_ok=True)
@@ -226,11 +228,16 @@ def download_request(root, request, cached_only=False):
             print(f"Still waiting for the CDS retrieval/download ({elapsed // 60} min {elapsed % 60} sec). No extra request has been submitted by this notice.", flush=True)
     try:
         client = cdsapi.Client(**options)
-        threading.Thread(target=waiting_notice, daemon=True).start()
-        print("Waiting for CDS retrieval/download; progress notices appear every 45 seconds.", flush=True)
+        if ready_only:
+            print("Checking the V2 job once; unfinished server jobs are left pending.", flush=True)
+        else:
+            threading.Thread(target=waiting_notice, daemon=True).start()
+            print("Waiting for CDS retrieval/download; progress notices appear every 45 seconds.", flush=True)
         if is_v2:
             from cerra_resume import resume_download
-            resume_download(client, DATASET, request, partial, target.with_suffix(".job.json"))
+            complete = resume_download(client, DATASET, request, partial, target.with_suffix(".job.json"), ready_only=ready_only)
+            if not complete:
+                return None
         else:
             client.retrieve(DATASET, request, str(partial))
     except RecoveryError:

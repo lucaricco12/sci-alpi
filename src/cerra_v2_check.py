@@ -11,16 +11,19 @@ from contextlib import contextmanager
 import fcntl
 import hashlib
 import json
+import os
 from pathlib import Path
+from types import SimpleNamespace
 from zipfile import ZIP_DEFLATED, ZipFile
 
 import numpy as np
 import pandas as pd
 
-from cerra_land import (DATASET, cache_target, compare_winter, download_request,
+from cerra_land import (API, DATASET, cache_target, compare_winter, download_request,
                         expected_times, file_hash, inspect_grib, last_error_command, monthly_requests,
                         request_for_dates, validate_request)
 from snow_validation import load_observations, project_root
+from cds_errors import provider_detail, retrieval_error
 
 SNAPSHOT = "data/config/cerra_land_cds_v2"
 ANNOUNCEMENT = "https://forum.ecmwf.int/t/new-version-for-cerra-land-data-for-the-period-may-2021-july-2025/15720"
@@ -168,11 +171,85 @@ def v2_cache_status(root, winter=2025):
         lines.append(label + ": " + state)
     lines.append(f"Complete V2 monthly cache files: {complete}/5. File checks do not establish model accuracy.")
     lines.append(f"Next: --check-winter {winter} reads completed files only." if complete == 5
-                 else "Use --queue for remote status. --resume-winter reattaches to saved/exact matching jobs and preserves completed files.")
+                 else f"Use --job-status {winter} for exact saved-job state. --resume-winter returns when a server job is not ready.")
     return "\n".join(lines)
 
 
-def screen_winter(root, winter, cached_only=False):
+def v2_job_status(root, winter):
+    """Read caches and exact saved job states once; never submit or download."""
+    from cerra_resume import RecoveryError, read_job, saved_job_metadata
+    lines = [f"V2 winter {winter}: read-only status, no submission, download or queue polling loop."]
+    client = None
+    complete = 0
+    key = os.environ.get("CDSAPI_KEY")
+    try:
+        for item in monthly_requests(winter):
+            dates = [t.date() for t in expected_times(item["request"])]
+            request = v2_request(root, dates)
+            target = cache_target(root, request)
+            try:
+                download_request(root, request, cached_only=True)
+                complete += 1
+                lines.append(item["calendar_month"] + ": LOCAL FILE COMPLETE (request/hash agree)")
+                continue
+            except FileNotFoundError:
+                pass
+            except ValueError:
+                lines.append(item["calendar_month"] + ": LOCAL CACHE NEEDS REVIEW (incomplete pair or hash mismatch)")
+            saved = read_job(target.with_suffix(".job.json"), DATASET, request)
+            if not saved or not saved.get("job_id"):
+                state = "submission outcome unknown" if saved else "no local saved job reference; use --queue for an older active job"
+                lines.append(item["calendar_month"] + ": " + state)
+                continue
+            if client is None:
+                if not (key or (Path.home()/".cdsapirc").is_file()):
+                    raise RecoveryError("Private CDS setup is needed to read the saved server job. No new job was submitted.")
+                import cdsapi
+                options = dict(url=API, quiet=True, debug=False, progress=False, timeout=20, retry_max=1, sleep_max=20, delete=False)
+                if key:
+                    options["key"] = key
+                client = cdsapi.Client(**options)
+            metadata = saved_job_metadata(client, DATASET, request, target.with_suffix(".job.json"))
+            status = metadata.get("status")
+            label = status if status in {"accepted", "running", "successful", "failed", "rejected", "dismissed", "deleted"} else "unknown state"
+            line = item["calendar_month"] + ": SERVER " + label.upper()
+            partial = target.with_suffix(".part")
+            if partial.is_file():
+                line += f"; partial file {partial.stat().st_size:,} bytes"
+            lines.append(line)
+            if status in {"failed", "rejected"}:
+                meta = metadata.get("metadata") or {}
+                details = {k: meta[k] for k in ("reason", "message", "detail", "error", "traceback") if meta.get(k)}
+                logs = meta.get("log")
+                if isinstance(logs, list) and logs:
+                    details["server_log"] = logs[-3:]
+                if details:
+                    lines.append("  Provider details (redacted): " + provider_detail(SimpleNamespace(json=lambda: details), (key,getattr(client,"key",None))))
+        lines.append(f"Complete local V2 month files: {complete}/5. Server success is not yet a locally verified snow result.")
+    except RecoveryError as error:
+        raise RecoveryError("\n".join(lines + ["STATUS CHECK STOPPED: " + str(error)])) from None
+    except Exception as error:
+        message = retrieval_error(error, secret_values=(key,getattr(client,"key",None)))
+        raise RuntimeError("\n".join(lines + ["STATUS READ FAILED: " + message])) from None
+    return "\n".join(lines)
+
+
+def ready_month_paths(root, items, requests):
+    paths = {}
+    for item, request in zip(items, requests):
+        print("V2 month", item["calendar_month"], "— reuse file or check readiness once", flush=True)
+        path = download_request(root, request, ready_only=True)
+        if path is None:
+            print("V2 winter NOT FINISHED. The server job is saved; this command is returning without waiting for the queue.", flush=True)
+            print("Check later with --job-status; use --resume-winter again to collect ready results. No new winter comparison was exported.", flush=True)
+            return None
+        paths[item["calendar_month"]] = path
+    return paths
+
+
+def screen_winter(root, winter, cached_only=False, ready_only=False):
+    if cached_only and ready_only:
+        raise ValueError("Choose cached-only evaluation or a ready-only server step.")
     # V2 covers only full study winters ending 2022--2025.
     items = monthly_requests(winter)
     requests = [v2_request(root, pd.to_datetime([t.date() for t in expected_times(x["request"])])) for x in items]
@@ -188,11 +265,14 @@ def screen_winter(root, winter, cached_only=False):
         if saved.get("n_off_old_0_125m_lattice", 0) < 1:
             raise ValueError("The one-day probe has not demonstrated finer snow values. Review its ZIP before another long download.")
     with run_lock(root) as folder:
+        paths = ready_month_paths(root,items,requests) if ready_only else None
+        if ready_only and paths is None:
+            return None
         stations = load_observations(root).drop_duplicates("station_id").reset_index(drop=True)
         panels, payloads, grid = [], {}, {}
         for item, request in zip(items, requests):
             print("V2 month", item["calendar_month"], "(sequential; reuses only exact V2 caches)", flush=True)
-            path = download_request(root, request, cached_only=cached_only)
+            path = paths[item["calendar_month"]] if ready_only else download_request(root, request, cached_only=cached_only)
             panels.append(inspect_grib(path, request, stations, grid))
             payloads[item["calendar_month"] + "_inspection.json"] = path.with_suffix(".inspection.json").read_bytes()
         daily = pd.concat(panels, ignore_index=True)
@@ -214,6 +294,7 @@ def screen_winter(root, winter, cached_only=False):
     print(json.dumps(metrics, indent=2))
     print("Screening ZIP:", target.relative_to(root))
     print("All-resort risk and the climate-price question remain unvalidated.")
+    return target
 
 
 def main():
@@ -223,7 +304,9 @@ def main():
     modes.add_argument("--check-probe", action="store_true", help="Read the explicit V2 cache only; no network.")
     modes.add_argument("--cache-status", action="store_true", help="Read V2 file/job-record presence only; no network or key access.")
     modes.add_argument("--queue", action="store_true", help="Read active CDS selections including version; no submissions or cancellations.")
-    modes.add_argument("--download-winter", "--resume-winter", dest="download_winter", type=int, choices=range(2022, 2026), help="Reuse files and exact existing V2 jobs; submit only missing monthly jobs sequentially.")
+    modes.add_argument("--job-status", type=int, choices=range(2022,2026), help="Read exact saved job states including successful/failed, once; no download or submission.")
+    modes.add_argument("--resume-winter", "--step-winter", dest="step_winter", type=int, choices=range(2022,2026), help="One pass: collect ready files and leave unfinished server jobs pending; no queue wait loop.")
+    modes.add_argument("--download-winter", type=int, choices=range(2022, 2026), help="Long blocking mode; prefer --resume-winter for short steps.")
     modes.add_argument("--check-winter", type=int, choices=range(2022, 2026), help="Read V2 caches only; no network.")
     args = parser.parse_args()
     root = project_root(Path(__file__).resolve().parent)
@@ -232,6 +315,10 @@ def main():
             print(v2_cache_status(root))
         elif args.queue:
             print(last_error_command(queue=True, root=root, probe=v2_request(root, [PROBE_DAY])))
+        elif args.job_status:
+            print(v2_job_status(root,args.job_status))
+        elif args.step_winter:
+            screen_winter(root,args.step_winter,ready_only=True)
         elif args.probe or args.check_probe:
             probe(root, cached_only=args.check_probe)
         elif args.download_winter or args.check_winter:

@@ -76,14 +76,19 @@ def selection(metadata):
     return wrapper.get("ids") if isinstance(wrapper, dict) else None
 
 
-def exact_remote(remote, dataset, request):
+def remote_metadata(remote, dataset, request):
     metadata = remote.json
     selected = selection(metadata)
     if (metadata.get("processID") != dataset or not isinstance(selected, dict)
             or normalise(selected) != normalise(request)):
         raise RecoveryError("Saved/remote selection differs in dataset, version or request; no download or new submission was made.")
+    return metadata
+
+
+def exact_remote(remote, dataset, request):
+    metadata = remote_metadata(remote, dataset, request)
     if metadata.get("status") not in ACTIVE_OR_READY:
-        raise RecoveryError("The saved CDS job is failed, rejected or unavailable. Inspect --last-error; it was not silently resubmitted.")
+        raise RecoveryError("The saved CDS job is failed, rejected or unavailable. Inspect with python src/cerra_land.py --last-error; it was not silently resubmitted.")
     return metadata["status"]
 
 
@@ -130,7 +135,7 @@ def find_existing(api, dataset, request, max_pages=5):
     raise RecoveryError("CDS job search was incomplete; no new request was submitted. Review the queue first.")
 
 
-def resume_download(client, dataset, request, partial, job_file):
+def resume_download(client, dataset, request, partial, job_file, ready_only=False):
     api = getattr(client, "client", None)
     if api is None or not all(callable(getattr(api, name, None)) for name in ("get_jobs", "get_remote", "submit")):
         raise RecoveryError("V2 recovery needs the current optional CDS client; install requirements-cerra-land.txt.")
@@ -154,5 +159,21 @@ def resume_download(client, dataset, request, partial, job_file):
             print("CDS job submitted and its reference saved privately before waiting.", flush=True)
     status = exact_remote(remote, dataset, request)
     print("CDS job status:", status, "— queue/processing time is controlled by the provider.", flush=True)
+    if ready_only and status != "successful":
+        print("The server job is not finished. Its reference is saved; returning without polling or downloading.", flush=True)
+        return False
+    print("Downloading the result of the CDS job.", flush=True)
     remote.download(str(partial))
     write_job(job_file, dataset, request, remote.request_id, phase="file_downloaded")
+    return True
+
+
+def saved_job_metadata(client, dataset, request, job_file):
+    """Read the exact saved job once, including failed/ready states; no wait."""
+    saved = read_job(job_file, dataset, request)
+    if saved is None or not saved.get("job_id"):
+        return None
+    api = getattr(client, "client", None)
+    if api is None or not callable(getattr(api, "get_remote", None)):
+        raise RecoveryError("The current CDS client is required to read saved job status.")
+    return remote_metadata(api.get_remote(saved["job_id"]), dataset, request)

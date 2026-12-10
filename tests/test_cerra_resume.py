@@ -11,7 +11,7 @@ from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from cerra_land import DATASET, cache_target, download_request, request_for_dates
-from cerra_resume import RecoveryError, find_existing, normalise, resume_download, write_job
+from cerra_resume import RecoveryError, find_existing, normalise, resume_download, saved_job_metadata, write_job
 
 
 def request(version="2"):
@@ -36,6 +36,37 @@ def api_for(remotes=()):
 
 
 class ResumableTransferTests(unittest.TestCase):
+    def test_ready_only_returns_for_pending_job_without_sdk_wait_or_download(self):
+        r = remote(); api, lookup = api_for(); api.submit.return_value=r; lookup[r.request_id]=r
+        with tempfile.TemporaryDirectory() as folder:
+            ledger=Path(folder)/"job.json"; target=Path(folder)/"file.part"
+            self.assertFalse(resume_download(SimpleNamespace(client=api),DATASET,request(),target,ledger,ready_only=True))
+            self.assertFalse(resume_download(SimpleNamespace(client=api),DATASET,request(),target,ledger,ready_only=True))
+            api.submit.assert_called_once(); r.download.assert_not_called()
+            self.assertTrue(ledger.is_file()); self.assertFalse(target.exists())
+            r.json["status"]="successful"
+            self.assertTrue(resume_download(SimpleNamespace(client=api),DATASET,request(),target,ledger,ready_only=True))
+            api.submit.assert_called_once(); r.download.assert_called_once()
+
+    def test_read_only_saved_status_includes_terminal_states_without_mutations(self):
+        for status in ["accepted","running","successful","failed","rejected"]:
+            with self.subTest(status=status),tempfile.TemporaryDirectory() as folder:
+                r=remote(status=status); api,_=api_for([r]); ledger=Path(folder)/"job.json"
+                write_job(ledger,DATASET,request(),r.request_id)
+                metadata=saved_job_metadata(SimpleNamespace(client=api),DATASET,request(),ledger)
+                self.assertEqual(metadata["status"],status)
+                api.submit.assert_not_called();r.download.assert_not_called();r.delete.assert_not_called()
+
+    def test_pending_wrapper_does_not_promote_a_missing_file_or_resubmit(self):
+        r=remote();api,lookup=api_for();api.submit.return_value=r;lookup[r.request_id]=r
+        with tempfile.TemporaryDirectory() as folder,patch.dict(os.environ,{"CDSAPI_KEY":"synthetic-test-key"}),patch("cdsapi.Client",return_value=SimpleNamespace(client=api)):
+            self.assertIsNone(download_request(folder,request(),ready_only=True))
+            target=cache_target(folder,request())
+            self.assertFalse(target.exists());self.assertFalse(target.with_suffix(".json").exists())
+            self.assertTrue(target.with_suffix(".job.json").exists())
+            self.assertIsNone(download_request(folder,request(),ready_only=True))
+            api.submit.assert_called_once();r.download.assert_not_called()
+
     def test_download_timeout_retains_job_and_restart_does_not_submit_twice(self):
         r = remote(); api, lookup = api_for(); api.submit.return_value = r; lookup[r.request_id] = r
         with tempfile.TemporaryDirectory() as folder:
@@ -141,6 +172,7 @@ class ResumableTransferTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ,{"CDSAPI_KEY":"synthetic-test-private-key"}), patch("cdsapi.Client",return_value=SimpleNamespace(client=api)) as construct:
             target = download_request(folder,request())
             self.assertEqual(construct.call_args.kwargs["retry_max"],1)
+            self.assertFalse(construct.call_args.kwargs["delete"])
             self.assertEqual(json.loads(target.with_suffix(".json").read_text())["request"],request())
             self.assertTrue(target.with_suffix(".job.json").is_file())
             self.assertNotIn("synthetic-test-private-key",target.with_suffix(".job.json").read_text())

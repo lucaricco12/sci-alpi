@@ -43,10 +43,10 @@ The next proportionate check is the complete **same winter ending 2025**, using 
 In the existing Codespace, where the successful probe and private key are already saved, run **once**:
 
 ```bash
-python src/cerra_v2_check.py --download-winter 2025
+python src/cerra_v2_check.py --resume-winter 2025
 ```
 
-The command checks the exact V2 probe receipt, reuses only matching V2 caches, retrieves five months sequentially and saves `data/raw/cerra_land_v2/v2_winter_2025.zip`. It does not overwrite the original screening. Leave it running; do not start another copy. The observed probe was sufficient for this limited next screening, not proof of winter accuracy or matched grid elevation.
+The command checks the exact V2 probe receipt and reuses matching V2 files/jobs. It now makes one pass: if a server job is pending, it returns with **V2 winter NOT FINISHED**. Check `--job-status 2025` and repeat the same resume command later to collect ready results; a returned prompt alone is not completion. Once all five months are available, it saves `data/raw/cerra_land_v2/v2_winter_2025.zip`. The original screening is preserved. The one-day probe supports this limited next screening, not a winter-accuracy or grid-elevation claim.
 
 ## Reproduce the received-file review offline
 

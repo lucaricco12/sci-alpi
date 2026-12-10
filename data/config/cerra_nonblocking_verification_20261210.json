@@ -1,0 +1,38 @@
+{
+  "checked_on": "2026-12-10",
+  "base_commit": "e86cb152dbe806a640100bef288ccf84904bca47",
+  "tests_passed": 191,
+  "subtests_passed": 23,
+  "test_command": "python -m pytest -q",
+  "sdk_versions_inspected": {
+    "cdsapi": "0.7.7",
+    "ecmwf-datastores-client": "0.6.0"
+  },
+  "verified_synthetic_behaviour": [
+    "Resume checks readiness once and returns without invoking SDK download for pending jobs",
+    "Repeated pending steps reuse the same saved job without another submission",
+    "Successful saved jobs can be downloaded and promote a receipt only after transfer",
+    "Pending months stop later requests and scientific processing",
+    "Read-only status includes saved failed/rejected/ready jobs as well as local files",
+    "Status without saved references requires no account or client",
+    "Provider details and HTTP failures redact secrets and private result URLs",
+    "Partial status diagnostics survive a failed network read",
+    "V2 SDK cleanup/delete is disabled for transfer and read-only status",
+    "Original file/cache contracts and scientific results are preserved"
+  ],
+  "reported_interruptions_minutes_approximate": [80, 100],
+  "exact_user_error_received": false,
+  "actual_timeout_cause_established": false,
+  "user_codespace_or_private_account_inspected": false,
+  "live_cds_requests_submitted_by_assistant": 0,
+  "source_snow_or_price_results_changed": false,
+  "limits": [
+    "No-wait behaviour concerns the provider queue, not a fixed total runtime",
+    "Actual file transfers and final GRIB processing still require time",
+    "No guarantee of provider availability, queue speed or completed winter accuracy"
+  ],
+  "sources": [
+    "https://github.com/ecmwf/ecmwf-datastores-client",
+    "https://ecmwf.github.io/ecmwf-datastores-client/"
+  ]
+}

@@ -2,7 +2,7 @@
 
 ## Timeout follow-up — 10 December
 
-An interruption after roughly 80 minutes was reported; the exact error is still needed. The new [recovery guide](cerra_v2_recovery_20261210.md) starts with V2-specific local cache and read-only queue diagnostics. Finished files are preserved; the updated transfer saves pending job references and can attach to exact existing selections, including older jobs without a local reference. It stops on uncertain submissions or incomplete/uninspectable search rather than silently duplicating a job. This patch is not confirmation of the account-side state or completion of the winter. The video can still use the checked measured results while the model check remains pending.
+Interruptions after about 80 and 100 minutes were reported; the exact errors remain unconfirmed. Start with `python src/cerra_v2_check.py --job-status 2025`, which reads exact saved job states once without submitting, downloading or polling the queue. The preferred `--resume-winter 2025` now returns when a server job is pending, saves the reference and collects ready results on later runs. See [the short-step recovery guide](cerra_v2_recovery_20261210.md). The earlier screenshot showed two cached month files; current progress and the interruption cause still require the account-side output. Scientific conclusions are unchanged.
 
 ## Final project / video — 9 December
 

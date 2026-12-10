@@ -8,7 +8,7 @@ Public announcement: https://forum.ecmwf.int/t/new-version-for-cerra-land-data-f
 
 Live dataset notice: https://cds.climate.copernicus.eu/api/catalogue/v1/collections/reanalysis-cerra-land/messages
 
-**Completed follow-up:** Matthias's one-day ZIP has now been received and independently checked. All 19 nonzero sampled values are finer than the original steps; 0/20 threshold classifications change on this day. See [the received-file review](cerra_v2_probe_review_20261209.md). The next proportionate accuracy check is `python src/cerra_v2_check.py --download-winter 2025` in the same Codespace, rather than repeating the completed probe. The instructions below remain reproducibility/setup guidance.
+**Completed follow-up:** Matthias's one-day ZIP has now been received and independently checked. All 19 nonzero sampled values are finer than the original steps; 0/20 threshold classifications change on this day. See [the received-file review](cerra_v2_probe_review_20261209.md). The next proportionate accuracy check is `python src/cerra_v2_check.py --resume-winter 2025` in the same Codespace, rather than repeating the completed probe. The instructions below remain reproducibility/setup guidance.
 
 The announcement describes a rerun following an input-data problem; it does not establish that the snow-depth quantisation we found is corrected. The saved form, constraints and public notice are in `data/config/cerra_land_cds_v2/`, with source URLs and hashes. The original metadata and previous results remain separate.
 
@@ -59,9 +59,9 @@ Some finer values would demonstrate that this sample has finer depths. They woul
 Only after reviewing the probe, an explicit optional command can screen the complete same winter:
 
 ```bash
-python src/cerra_v2_check.py --download-winter 2025
+python src/cerra_v2_check.py --resume-winter 2025
 ```
 
-This runs five months sequentially and is blocked unless the saved V2 probe matches its file and has demonstrated some off-lattice values. The resulting `data/raw/cerra_land_v2/v2_winter_2025.zip` contains daily station values, station count errors and metadata. No published V1 output is overwritten. The offline alternative is `--check-winter 2025`, which reads exact V2 caches only.
+Each call checks/collects ready files sequentially. If a server job is still pending, it returns with **V2 winter NOT FINISHED** instead of waiting in the queue. Use `--job-status 2025` and call `--resume-winter 2025` later to continue at the same job. The probe prerequisite remains checked. Only when all five files are ready does it write `data/raw/cerra_land_v2/v2_winter_2025.zip`, containing daily station values, station count errors and metadata. Published V1 output is preserved. `--check-winter 2025` evaluates complete exact V2 caches offline; it never submits a job.
 
 V2 supports complete winters ending 2022–2025 within this rerun. It cannot supply a V2 early-decade comparison. Even lower error in winter 2025 would still require suitable early/recent and held-out checks before an all-resort trend/risk model. The final materials therefore retain the measured Swiss conclusions and separate price analysis; no new long download is required to record that defensible scope.
