@@ -1,5 +1,7 @@
 # Concept presentation: speaker script (10 minutes, three speakers)
 
+> **Historical concept script:** the concept presentation is complete. For the current Group 4 results and later final video use `final_project_report.md`, `final_slide_checklist.md` and `next_group_meeting_20261211.md`. Old next-step/target dates below are retained history, not current instructions or verified final deadlines.
+
 **Matthias's four-slide section:** [short rehearsal text, sources and plain-language explanations](matthias_concept_rehearsal.md), for slides 10, 11, 13 and 14. [Checkpoint fallback proposal](checkpoint_fallback_proposal.md). Update 29 November: Copernicus support request **SD-133706** is submitted and Open; source precision remains unresolved.
 
 **Project:** Climate Change, Snow Economics, and Ski Pass Pricing across the Alps

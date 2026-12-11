@@ -1,6 +1,6 @@
 # Climate Change, Snow Economics, and Ski Pass Pricing across the Alps
 
-## Final project and video handover (updated 10 December 2026)
+## Current project handover — Group 4 (11 December 2026)
 
 The concept presentation is complete. Start with the [final checked findings](docs/final_project_report.md), [hand-in checklist](docs/final_submission_checklist.md) and [15-minute recording guide](docs/final_video_recording.md). The final scope is measured Swiss snow change and separate price, affordability and exploratory closure analyses. Four-country snow change and a climate-risk price premium have not been established.
 
@@ -8,11 +8,13 @@ The concept presentation is complete. Start with the [final checked findings](do
 python src/build_final_materials.py
 ```
 
-This rebuilds final tables/report and a verified `submission/materials_sci_alpi.zip` from tracked project files, without network requests. Each student still needs to record their own part; `src/assemble_project_video.py` joins the three recordings. The completed deck and Moodle submission are separate items, not certified by this command.
+This rebuilds final tables/report and a verified `submission/materials_group_4.zip` from tracked project files, without network requests. Video work is deferred by the user. When ready, each student records their own part; `src/assemble_project_video.py` joins the three recordings. The completed deck and Moodle submission are separate items, not certified by this command.
 
 **Copernicus V2 winter check completed (10 December):** the received 2,720 daily values reproduce for the same 20 Swiss stations and winter ending 2025. New depths are finer, but mean absolute snow-day error is **48.85 days**, versus **48.05** for the original extraction; signed bias is +21.65 days. Precision improved in the sampled values; accuracy did not improve in this winter. [Read the complete review](docs/cerra_v2_winter_review_20261210.md). The complete daily handover, offline reviewer and both public count summaries are now integrated; `python src/cerra_v2_winter_review.py` rechecks them without downloads. The final scope remains measured Swiss snow findings and separate price analyses; no further bulk download is needed to finish it.
 
 **Transfer follow-up:** all five monthly V2 results have now been collected and the handover reviewed. The [short-step recovery guide](docs/cerra_v2_recovery_20261210.md) remains available for reproducing transfers; completed local caches can be evaluated offline. This completed download does not establish the cause of the earlier interruptions.
+
+**Current non-video follow-up:** Group 4 is verified from the course registration list. Read [the evidence checklist](docs/project_evidence_checklist.md), [actual PostgreSQL execution](docs/postgresql_execution_20261211.md) and [the next meeting sheet](docs/next_group_meeting_20261211.md). Working method choices await team confirmation; the official final rubric/deadline and actual final slide file still need review. These are not new snow-download tasks.
 
 Data Analytics project, ZHAW School of Management and Law, HS2026 (Dr. Mario Gellrich).
 
@@ -39,13 +41,13 @@ The source-precision question was submitted. The completed V2 winter sample now 
 | Country statistics (Eurostat, ECB rates) | `01_country_stats` | ✅ done |
 | Resort data (scraping, repair) | `02.4_resort_data_repair` (`02.2`, `02.3` are the first, **legacy** versions) | ✅ repaired and verified (293 positions checked, slope/lifts re-parsed, hotels counted in OpenStreetMap as a lower bound; one cable-car area without verified slope length) |
 | Closed Italian lifts | `04_legambiente_closures` | ✅ done |
-| Snow: measured stations, model checks, map | `03.3_matthias_checkpoints`, `src/run_snow_checkpoints.py` | ✅ 20 Swiss stations; 🔄 all-resort snow remains unvalidated; CERRA-Land is under review |
-| SQLite / PostgreSQL | `05_sqlite_database`, `05.2_postgresql_database` | ✅ |
+| Snow: measured stations, model checks, map | `03.3_matthias_checkpoints`, `src/run_snow_checkpoints.py` | ✅ 20 Swiss stations; 🔄 all-resort snow remains unvalidated; original and V2 CERRA-Land quality checks complete; no resort-risk validity established |
+| SQLite / PostgreSQL | `05_sqlite_database`, `05.2_postgresql_database` | ✅ SQLite checked; real local PostgreSQL 17 run completed (19 code cells, nine tables/queries), with retained outputs and source hashes |
 | SQ4 affordability, ANOVA, correlations | `05.3_affordability_and_tests` | ✅ (269 Alpine areas) |
 | Price EDA | `06_price_eda` | ✅ (269 Alpine areas; the 24 areas outside the Alps are flagged and excluded everywhere) |
 | SQ3 K-means + regression | `07_clustering_and_regression`; additional checks in `09_project_checks` | ✅ six clustering features, two groups; OLS and CV; two manual prices remain flagged; one area (Aiguille du Midi) left out because verified slope/lifts are missing; snow/climate risk is not in the model |
 | SQ5 chi-squared (Italian closures) | `08_closures_chi_squared` | 🔄 **provisional** (risk class = altitude proxy, not days with snow) |
-| SQ1/SQ2 climate regression and station check | Matthias's checkpoint notebook | ✅ for 20 Swiss stations; four-country result pending |
+| SQ1/SQ2 climate regression and station check | Matthias's checkpoint notebook | ✅ for 20 Swiss stations; four-country result not established in the current limited scope |
 
 **Why some parts are still "provisional":** an audit on 27–28 November found that the resort table contained invented rows, a fabricated hotel column, lost and wrong coordinates and an artefact lift count. It was repaired (see `docs/integration_log.md`, `data/processed/resorts_repair_audit.csv`) and, on 28 November, the Codespace steps were run: all 293 positions were checked against the source pages, hotels were counted, slope length and lifts were parsed again. Anything that cannot be verified is left **empty or flagged** (`data/processed/data_status.json`), and every notebook reads these flags. *Missing is better than invented.*
 

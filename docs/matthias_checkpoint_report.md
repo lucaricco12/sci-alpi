@@ -1,5 +1,7 @@
 # Matthias's November 25 and December 2 checkpoint work
 
+> **11 December follow-up:** Group 4. Both original/V2 winter checks are complete; V2 MAE 48.85 vs original 48.05 days. Real local PostgreSQL execution is recorded. The checkpoint history below remains a method record, including the unvalidated 24-area demonstration. Current decisions and deferred work are in `next_group_meeting_20261211.md`; no repeat snow download is assigned.
+
 ## What is ready
 
 - Snow exploration: descriptive statistics, distributions, elevation groups, correlations, period comparisons and interpretation.

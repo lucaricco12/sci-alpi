@@ -23,6 +23,7 @@ from cerra_v2_review import MEMBERS as V2_MEMBERS, SAVED as V2_SAVED, saved_revi
 from cerra_v2_winter_review import (MEMBERS as V2_WINTER_MEMBERS, SAVED as V2_WINTER_SAVED,
                                     SUMMARY_COUNTS, SUMMARY_METRICS, saved_review as saved_v2_winter_review)
 from snow_validation import load_observations, project_root
+from postgres_review import RECEIPT as PG_RECEIPT, RESULTS as PG_RESULTS, saved_review as saved_postgres_review
 
 SOURCE_FILES = ["resorts_features.csv", "resorts_snow_roster.csv", "country_stats.csv",
                 "meteoswiss_station_winters.csv", "snow_measured_elevation_summary.csv",
@@ -103,7 +104,7 @@ def collect_evidence(root):
     check = features[["resort_id", "latitude", "longitude", "price_day_eur"]].merge(sql, on="resort_id", validate="one_to_one", suffixes=("_csv", "_sql"))
     if len(check) != len(features) or any(not np.allclose(check[c+"_csv"], check[c+"_sql"], rtol=0, atol=1e-8) for c in ["latitude", "longitude", "price_day_eur"]):
         raise ValueError("The saved SQLite resort rows differ from current source tables.")
-    evidence = {"as_of": "2026-12-10", "retained_resorts": len(features), "selected_alpine_resorts": len(selected),
+    evidence = {"as_of": "2026-12-11", "retained_resorts": len(features), "selected_alpine_resorts": len(selected),
                 "excluded_outside_scope": len(features)-len(selected), "measured_station_winters": len(observations),
                 "snow_definition": "Depth >= 30 cm, daily 06 UTC, 1 Dec--15 Apr; winter labelled by ending year",
                 "periods": {"past": "1986--1995", "recent": "2016--2025"}, "measured_snow": snow,
@@ -137,6 +138,16 @@ def collect_evidence(root):
                                             for name in [*V2_WINTER_MEMBERS, "review.json", "model_metrics.csv", "version_station_comparison.csv"]})
         evidence["source_sha256"].update({str(Path(name).relative_to("data/processed")): digest(Path(root)/name)
                                             for name in (SUMMARY_COUNTS, SUMMARY_METRICS)})
+    postgres = saved_postgres_review(root)
+    if postgres is not None:
+        evidence["postgresql"] = postgres
+        evidence["source_sha256"].update({str(Path(name).relative_to("data")):digest(Path(root)/name) for name in (PG_RECEIPT,PG_RESULTS)})
+    course = Path(root)/"data/config/course_handover_20261211.json"
+    if course.exists():
+        evidence["course_handover"] = json.loads(course.read_text())
+        if evidence["course_handover"].get("group_number_verified") is not True or not re.fullmatch(r"[0-9]+",str(evidence["course_handover"].get("group_number",""))):
+            raise ValueError("A verified course group number is required before using its filename.")
+        evidence["source_sha256"]["config/course_handover_20261211.json"] = digest(course)
     return evidence, pd.DataFrame(snow), country.reset_index(), pd.DataFrame(model_rows), matrix
 
 
@@ -166,9 +177,10 @@ def write_report(root, evidence, snow, countries, models, matrix):
 {table(winter_models.round(2))}
 
 All 2570 nonzero new depths are finer than the original 12.5 cm steps, and every original depth equals the new depth rounded to those steps. Twenty station-days change their 30 cm classification, all becoming qualifying days. Finer numbers have therefore not solved the accuracy problem in this comparison. The received ZIP contains CSVs and reported GRIB inspection/hash receipts, not binary GRIB for a fresh independent decode. Grid elevation, terrain representation and historical trend validity remain unverified. No further bulk download is needed for the final measured-station and separate-price scope. See `docs/cerra_v2_winter_review_20261210.md`; the original results are retained alongside V2.'''
-    text = f'''# Final evidence and interpretation — 10 December 2026
+    postgres_text = ("Notebook 05.2 has now been executed against a real disposable PostgreSQL 17 server: 19 code cells, nine loaded tables and nine query result sets passed their CSV/SQLite checks. The execution used sequential in-process IPython, not an external Jupyter kernel. Source/code/result hashes and actual outputs are retained; the builder verifies them offline. The server was stopped afterwards. This is execution evidence, not a deployed service or proof that bonus points are awarded. See `docs/postgresql_execution_20261211.md`." if evidence.get("postgresql") else "No real PostgreSQL execution is verified in this handover.")
+    text = f'''# Final evidence and interpretation — 11 December 2026
 
-Climate Change, Snow Economics, and Ski Pass Pricing across the Alps. Team: Luca, Lorenzo and Matthias Gander. Repository: https://github.com/lucaricco12/sci-alpi
+Climate Change, Snow Economics, and Ski Pass Pricing across the Alps. Group 4, verified from the course registration list. Team: Luca, Lorenzo and Matthias Gander. Repository: https://github.com/lucaricco12/sci-alpi
 
 ## Question and final scope
 
@@ -226,7 +238,9 @@ The main exploratory table compares **68/116 closed Alpine facilities** below a 
 
 Measured snow-cover days declined at the selected Swiss stations, especially the lower group. Resort prices are associated with country and the combined size/prestige group. The cross-border affordability index differs markedly by earnings origin. The closure comparison is exploratory and sensitive to its definitions. The originally proposed snow-risk price question remains unanswered because a trustworthy common resort-level snow variable has not been established.
 
-The supplied materials can support the final video without another bulk download. The team plan targets a 15-minute video, approximately five minutes each, and completion on 10 December; check the official course submission page for the actual deadline, group number and upload limits. The completed presentation remains the team's deck; this script does not replace or certify it. Everyone must record their own contribution, then the clips can be assembled using `src/assemble_project_video.py`. Moodle upload and any bonus claim for a live PostgreSQL run require their own verification; SQLite success is not PostgreSQL evidence.
+The supplied materials support the documented limited scope without another bulk snow download. The user has deferred video work. Group 4 is verified, while the official final rubric, deadline, upload limits and exact timing rules still need Moodle confirmation. The old 10 December internal target and the concept deck's 10 January date are not newly verified course deadlines. The team's working video plan is around fifteen minutes, five per student. The completed presentation remains the team's deck; the available older V2 concept file was checked for targeted updates but no current final file is certified. Everyone must record their own contribution when ready. Group confirmation of the working scope, currency, border and inclusion choices remains open; see `docs/next_group_meeting_20261211.md` and `docs/project_evidence_checklist.md`.
+
+{postgres_text}
 
 ## AI reflection and reproducibility
 
@@ -269,6 +283,10 @@ def material_paths(root):
     if (root / V2_WINTER_SAVED).exists():
         required.update(str(Path(V2_WINTER_SAVED)/name) for name in [*V2_WINTER_MEMBERS, "review.json", "model_metrics.csv", "version_station_comparison.csv"])
         required.update((SUMMARY_COUNTS, SUMMARY_METRICS))
+    if (root/PG_RECEIPT).exists():
+        required.update((PG_RECEIPT,PG_RESULTS,"src/postgres_review.py","notebooks/05.2_postgresql_database.ipynb"))
+    if (root/"data/config/course_handover_20261211.json").exists():
+        required.add("data/config/course_handover_20261211.json")
     if not required.issubset({str(p) for p in paths}):
         raise ValueError("New finalisation files must be tracked before packaging. Review and git add them first.")
     return sorted(paths)
@@ -279,7 +297,7 @@ def build_archive(root, output):
     paths = material_paths(root)
     manifest = {str(path): {"sha256": digest(root/path), "bytes": (root/path).stat().st_size} for path in paths}
     output.parent.mkdir(parents=True, exist_ok=True)
-    notice = """SCI-ALPI materials — final checked scope, 10 December 2026
+    notice = """SCI-ALPI materials — Group 4, checked scope, 11 December 2026
 
 Start with docs/final_project_report.md and docs/final_submission_checklist.md.
 Recorded clips and the completed presentation are separate hand-in files.
@@ -290,9 +308,13 @@ network access and optional CERRA retrieval needs the user's private account.
 Install: python -m pip install -r requirements.txt
 Run saved checks: python src/run_project_checks.py
 Tests: python -m pytest -q
-Rebuild handover: python src/build_final_materials.py
+Verify/rebuild report from an extracted ZIP: python src/build_final_materials.py --report-only
+Repack the handover from a Git checkout: python src/build_final_materials.py
 The original 269-resort snow-risk / climate-price question is NOT established.
 Use the measured Swiss findings and separately checked price/altitude analyses.
+The group number is verified; the official final rubric/deadline is not.
+Video work is deferred. Read docs/next_group_meeting_20261211.md.
+Real local PostgreSQL execution evidence is included, not a running service.
 The complete CERRA-Land V2 winter check is included: finer depths, MAE 48.85 days
 versus original 48.05. Read docs/cerra_v2_winter_review_20261210.md.
 """
@@ -312,7 +334,7 @@ versus original 48.05. Read docs/cerra_v2_winter_review_20261210.md.
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--group-id", help="Actual Moodle group number, if known; otherwise uses materials_sci_alpi.zip.")
+    parser.add_argument("--group-id", help="Override the verified saved course group number; without either, use materials_sci_alpi.zip.")
     parser.add_argument("--report-only", action="store_true")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
@@ -323,7 +345,8 @@ def main():
     write_report(root, evidence, snow, countries, models, matrix)
     print("Report and final tables rebuilt; source and held-out prediction checks passed.")
     if not args.report_only:
-        name = "materials_group_" + args.group_id + ".zip" if args.group_id else "materials_sci_alpi.zip"
+        group_id = args.group_id or evidence.get("course_handover",{}).get("group_number")
+        name = "materials_group_" + group_id + ".zip" if group_id else "materials_sci_alpi.zip"
         print(json.dumps(build_archive(root, args.output or root / "submission" / name), indent=2))
 
 

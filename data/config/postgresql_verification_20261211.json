@@ -1,0 +1,39 @@
+{
+  "checked_at_utc": "2026-12-11T10:40:07.478043+00:00",
+  "database_engine": "postgresql",
+  "server_version": "PostgreSQL 17.12 (Debian 17.12-0+deb13u1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+  "execution_scope": "Disposable local PostgreSQL database; not a deployed service or an award of course points",
+  "notebook": "notebooks/05.2_postgresql_database.ipynb",
+  "notebook_code_sha256": "1ed9f4ace29090654b68fd2bc659c8bf98fd04f9df1e8fc23e37e6a2e4746721",
+  "checks_passed": true,
+  "n_queries": 9,
+  "table_counts": {
+    "resort_roster": 293,
+    "resorts": 293,
+    "closures": 184,
+    "country_stats": 123,
+    "fx_eur_chf_daily": 4098,
+    "station_winters": 400,
+    "snow_summary_pilot": 10,
+    "snow_winters_pilot": 20,
+    "pilot_resort_id_crosswalk": 10
+  },
+  "resort_values_match_current_csv": true,
+  "table_counts_match_sqlite": true,
+  "source_sha256": {
+    "country_stats.csv": "d5fc1db4bf34f97cb9505fe3565109850376c107802ab48bb667abdea0e5f5cc",
+    "fx_eur_chf_daily.csv": "b6efa65ac58f8555aa6de8ec75229dfa8e924e9e3ff45686f39ee4353fd778e5",
+    "legambiente_closures.csv": "441d3f40f41dd8a4edda629ef06bda5149d938a3075e1e58af70370040dcbcc1",
+    "meteoswiss_station_winters.csv": "8e9764399d0d27ef9c137a6ac3eafa7383154cf54c3e0cbce18e66b9e4c43520",
+    "pilot_resort_id_crosswalk.csv": "c708015b5f806ab2097ab5e1c46e9cc0b2103532888a9a2c96b38688cada4a37",
+    "resorts_features.csv": "4e2f4c9f023ffde2018035b5408e3e21299b3577abcdf1fb60b5afab2045a90e",
+    "resorts_snow_roster.csv": "8da4da621a9dafb70304daea35b65f29cee52b298fee48c9d571c9c3c60f685b",
+    "snow_summary_10resorts.csv": "9e410312deb7fd7763cf173171a4aef666a4fb62319c1c07ea2b45de10774c63",
+    "snow_winters_pilot.csv": "2ba30042593ad5696cd3eb0cf9b98d32a39d95f21b35c872327ad75b24fbef13"
+  },
+  "sqlite_sha256": "bde59479695f4d43d199fc58e1c8276a7ba004c65027772b97b72ca895eae302",
+  "results_sha256": "3b4e9321fb0576c680a16ebc1b93459b927566511fc061c27e0ce9f0ff6c1bbf",
+  "execution_mode": "sequential in-process IPython notebook cells against a real local PostgreSQL server",
+  "executed_code_cells": 19,
+  "external_jupyter_kernel_used": false
+}

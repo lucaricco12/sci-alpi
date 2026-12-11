@@ -16,6 +16,8 @@ from price_sensitivity import run_checks
 from resort_scope_audit import run_audit
 from snow_checkpoint_map import build_map
 from snow_validation import load_observations, project_root
+from cerra_v2_winter_review import saved_review as saved_v2_winter_review
+from postgres_review import saved_review as saved_postgres_review
 
 
 def markdown_table(frame):
@@ -50,7 +52,7 @@ def run(root):
         if (checked[column + "_new"] - checked[column + "_saved"]).abs().gt(1e-8).any():
             raise ValueError("Measured summary changed: review it before reporting prior slide values.")
     measured_loss = float(elevation.loc[elevation.elevation_group.eq("all_stations"), "lost_days"].iloc[0])
-    state = {"checked_on": "2026-12-02", "operational_sample_changed": False,
+    state = {"checked_on": "2026-12-11", "operational_sample_changed": False,
              "scope": scope, "price_checks_completed": int(models.scenario.nunique()),
              "checkpoint_map_selected_areas": len(checkpoint_map["resorts"]),
              "price_cross_validation": prices["cv_preprocessing"],
@@ -61,10 +63,15 @@ def run(root):
                  "submission_status": "Already submitted in the existing public project record",
                  "technical_resolution_documented_in_repository": False},
              "method_choices": "Operational assumptions retained; other team members' approval is not inferred.",
-             "remaining": ["Choose appropriate climate points/elevations using the completed 27-area visual screening",
-                 "Review CERRA source precision and model terrain/site representation",
-                 "Further early/recent and held-out snow validation if a suitable source is established",
-                 "Team confirmation of proposed methods; final course submission and video"]}
+             "remaining": ["Team confirmation of the documented limited scope and working assumptions",
+                 "Verify official final rubric, Moodle deadline and upload limits",
+                 "Review the actual final slide file; video and submission deferred by user"],
+             "research_extensions_not_assigned_for_current_scope":["Validated resort-level historical snow source and terrain/site matching", "Four-country snow change and climate-risk price modelling"]}
+    v2 = saved_v2_winter_review(root)
+    postgres = saved_postgres_review(root)
+    state.update(group_number="4",v2_winter_check_completed=v2 is not None,
+                 v2_mae_days=v2["models"][1]["mae_days"] if v2 else None,
+                 postgres_live_execution_verified=postgres is not None,video_deferred=True)
     (root / "data/processed/project_progress_status.json").write_text(json.dumps(state, indent=2) + "\n")
     package_names = ["numpy", "pandas", "scipy", "scikit-learn", "statsmodels", "matplotlib", "folium", "pytest"]
     environment = "\n".join(f"{p}=={importlib.metadata.version(p)}" for p in package_names)
@@ -94,7 +101,7 @@ def report(root, models, prices, scope, cerra, elevation):
     base = models.loc[models.scenario.eq("current_sample")].set_index("model")
     text = f'''# Project progress: completed saved-data checks
 
-1 December checks; location-review follow-up on 2 December 2026. Read this first, then open `notebooks/09_project_checks.ipynb` and choose **Run All**. It needs no account, credential or API download. Run from the terminal with `python src/run_project_checks.py`.
+Updated 11 December 2026, Group 4. The saved perimeter/price/location checks below retain their original scope. The complete V2 winter now reproduces MAE 48.85 versus original 48.05 days, and real local PostgreSQL execution evidence is retained. Read [the current final report](final_project_report.md), [SQL review](postgresql_execution_20261211.md) and [remaining group decisions](next_group_meeting_20261211.md). Video is deferred. This command uses saved data without API requests; it does not re-run a PostgreSQL server or establish scientific resort-risk validity.
 
 ## What was completed
 
@@ -132,19 +139,15 @@ The FX alternative is **1 CHF = {prices['alternative_eur_per_chf']:.6f} EUR**, c
 
 The 400 station-winter input records were rechecked and reproduce the existing summary: **{measured.loc['all_stations','days_past']:.2f} to {measured.loc['all_stations','days_recent']:.2f} qualifying days per winter, a loss of {measured.loc['all_stations','lost_days']:.2f} days**, at {int(measured.loc['all_stations','n_stations'])} selected Swiss stations. The lower/higher losses remain about {measured.loc['below_1500m','lost_days']:.2f} and {measured.loc['at_least_1500m','lost_days']:.2f} days. Country differences cannot be inferred from this Swiss sample.
 
-The CERRA handover still reproduces all **2,720 daily values and 20 station comparisons for winter 2025**. MAE remains 48.05 days versus ERA5-Land's 66.20. The coarse-depth flag is **{cerra['precision']['coarse_lattice_flag']}**. No precision cause, grid-elevation match, additional winter, resort risk class or climate-risk price effect was established by this update. The report generator now links to the support record instead of falsely saying the question was never sent.
+The original CERRA/V1 handover reproduces **2,720 daily values and 20 station comparisons for winter 2025**, with MAE 48.05 days versus ERA5-Land's 66.20. The complete V2 follow-up has MAE 48.85 days despite finer depths; see the current final report. The coarse-depth flag is **{cerra['precision']['coarse_lattice_flag']}**. No precision cause, grid-elevation match, additional winter, resort risk class or climate-risk price effect was established by this update. The report generator now links to the support record instead of falsely saying the question was never sent.
 
 ## Copernicus: the technical question is already recorded as submitted
 
 The existing public [technical record](cerra_land_provider_question.md) already records submission of the source-precision question. A technical resolution has not been added to the repository. The reproducible request and public diagnostics remain available. Private follow-up correspondence and new ticket details are excluded from this public update. No new support message or CDS request is submitted by this workflow.
 
-## What remains before an all-resort snow analysis
+## Conditional research extensions, not active tasks for this hand-in scope
 
-1. Use the completed 27-area visual screening and named access references to select defensible climate points/elevations. Summit, village and feeder-access coordinates are not interchangeable. Proximity does not certify ski-base elevation.
-2. Obtain and assess the provider's precision explanation and review the model terrain/site mismatch. Lower error than ERA5 alone is insufficient.
-3. If the source and extraction are suitable, test additional early/recent winters and held-out behaviour before deciding whether decade changes or threshold risk classes are defensible.
-4. Confirm proposed method choices with the team. Until validated snow risk exists, retain the Swiss measured findings, separate price models and explicitly labelled altitude comparisons. The climate-risk price question stays open.
-5. Integrate the checked outputs into the final report, slides/video and course submission. Check the official course deadline; a repository plan is not submission confirmation.
+A larger future all-resort climate study would need defensible climate reference points/elevations, source/terrain assessment and early/recent held-out validation before period-change risk classes or climate-price effects. Those are research extensions, not repeated-download instructions for the current limited scope. Group confirmation, the actual final slide file and official assessment rules remain separate; see [the meeting sheet](next_group_meeting_20261211.md).
 
 ## Reproducible outputs
 

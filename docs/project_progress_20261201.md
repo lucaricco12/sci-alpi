@@ -1,5 +1,7 @@
 # Project progress: completed saved-data checks
 
+> **Current closeout, 11 December:** Group 4. Full V2 winter MAE 48.85 versus original 48.05; real PostgreSQL notebook execution is recorded. The dated checks below remain history; current scope/decisions are in `final_project_report.md` and `next_group_meeting_20261211.md`. Video is deferred.
+
 1 December checks; location-review follow-up on 2 December 2026. Read this first, then open `notebooks/09_project_checks.ipynb` and choose **Run All**. It needs no account, credential or API download. Run from the terminal with `python src/run_project_checks.py`.
 
 ## What was completed

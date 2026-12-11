@@ -1,6 +1,6 @@
-# Final evidence and interpretation — 10 December 2026
+# Final evidence and interpretation — 11 December 2026
 
-Climate Change, Snow Economics, and Ski Pass Pricing across the Alps. Team: Luca, Lorenzo and Matthias Gander. Repository: https://github.com/lucaricco12/sci-alpi
+Climate Change, Snow Economics, and Ski Pass Pricing across the Alps. Group 4, verified from the course registration list. Team: Luca, Lorenzo and Matthias Gander. Repository: https://github.com/lucaricco12/sci-alpi
 
 ## Question and final scope
 
@@ -85,7 +85,9 @@ The main exploratory table compares **68/116 closed Alpine facilities** below a 
 
 Measured snow-cover days declined at the selected Swiss stations, especially the lower group. Resort prices are associated with country and the combined size/prestige group. The cross-border affordability index differs markedly by earnings origin. The closure comparison is exploratory and sensitive to its definitions. The originally proposed snow-risk price question remains unanswered because a trustworthy common resort-level snow variable has not been established.
 
-The supplied materials can support the final video without another bulk download. The team plan targets a 15-minute video, approximately five minutes each, and completion on 10 December; check the official course submission page for the actual deadline, group number and upload limits. The completed presentation remains the team's deck; this script does not replace or certify it. Everyone must record their own contribution, then the clips can be assembled using `src/assemble_project_video.py`. Moodle upload and any bonus claim for a live PostgreSQL run require their own verification; SQLite success is not PostgreSQL evidence.
+The supplied materials support the documented limited scope without another bulk snow download. The user has deferred video work. Group 4 is verified, while the official final rubric, deadline, upload limits and exact timing rules still need Moodle confirmation. The old 10 December internal target and the concept deck's 10 January date are not newly verified course deadlines. The team's working video plan is around fifteen minutes, five per student. The completed presentation remains the team's deck; the available older V2 concept file was checked for targeted updates but no current final file is certified. Everyone must record their own contribution when ready. Group confirmation of the working scope, currency, border and inclusion choices remains open; see `docs/next_group_meeting_20261211.md` and `docs/project_evidence_checklist.md`.
+
+Notebook 05.2 has now been executed against a real disposable PostgreSQL 17 server: 19 code cells, nine loaded tables and nine query result sets passed their CSV/SQLite checks. The execution used sequential in-process IPython, not an external Jupyter kernel. Source/code/result hashes and actual outputs are retained; the builder verifies them offline. The server was stopped afterwards. This is execution evidence, not a deployed service or proof that bonus points are awarded. See `docs/postgresql_execution_20261211.md`.
 
 ## AI reflection and reproducibility
 

@@ -1,5 +1,7 @@
 # Matthias: what I can show the group now
 
+> **11 December follow-up:** Group 4. Both original/V2 winter checks are complete; V2 MAE 48.85 vs original 48.05 days. Real local PostgreSQL execution is recorded. The checkpoint history below remains a method record, including the unvalidated 24-area demonstration. Current decisions and deferred work are in `next_group_meeting_20261211.md`; no repeat snow download is assigned.
+
 **Saved workflow refreshed, 29 November:** both runners complete on the repaired resort table. The checkpoint notebook now has 10 code cells, including the imported CERRA review, evaluated with HTTP disabled. The host blocks Jupyter kernel sockets, so this verification used IPython cell-by-cell in one process. The earlier nine-cell station notebook remains available separately.
 
 **My part:** snow charts/map, the elevation-and-country regression, and checking whether the weather model agrees with real snow measurements.

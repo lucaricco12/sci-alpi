@@ -1,6 +1,6 @@
-# Final video: record the project you actually completed
+# Later video: record the completed Group 4 project
 
-Use the group's existing completed deck. This is a recording guide, not a replacement presentation. The team plan specifies **15 minutes total, approximately five per student**, with Matthias assembling the clips and Luca uploading. Aim for about **4 minutes 50 seconds per person** to leave room for pauses/transitions. Check the actual course timing rules before export.
+**Deferred by the user on 11 December.** Use this guide when the group is ready; it is not an instruction to record now. Group 4 is verified. Use the group's existing completed deck. This is a recording guide, not a replacement presentation. The team plan specifies **15 minutes total, approximately five per student**, with Matthias assembling the clips and Luca uploading. Aim for about **4 minutes 50 seconds per person** to leave room for pauses/transitions. Check the actual course timing rules before export.
 
 ## Suggested running order
 
@@ -75,10 +75,10 @@ python src/assemble_project_video.py \
   recordings/01_luca.mp4 \
   recordings/02_matthias.mp4 \
   recordings/03_lorenzo.mp4 \
-  --output submission/video_recording_sci_alpi.mp4
+  --output submission/video_recording_group_4.mp4
 ```
 
-The command preserves the original files and makes a 1080p, 25 fps H.264/AAC MP4 with consistent audio settings. Default total duration is 14–15 minutes; if it exceeds the limit, edit or re-record the relevant part. The script does not cut or speed up anybody. Use `--output submission/video_recording_group_ACTUALNUMBER.mp4` with the real group number if required.
+The command preserves the original files and makes a 1080p, 25 fps H.264/AAC MP4 with consistent audio settings. Default total duration is 14–15 minutes; if it exceeds the limit, edit or re-record the relevant part. The script does not cut or speed up anybody. Group 4 is verified; check the final course filename/timing rules before export.
 
 Play the whole final MP4, including both joins. A successful encoding does not prove correct content, good spoken delivery or that the upload is complete. Listen for missing words, echo or uneven volume; check legible labels and that all three contributions are present. If Moodle's size limit is lower than the result, use the course's permitted upload/splitting method rather than deleting a speaker's contribution.
 

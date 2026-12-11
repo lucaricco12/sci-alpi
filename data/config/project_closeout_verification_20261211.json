@@ -1,0 +1,38 @@
+{
+  "checked_on": "2026-12-11",
+  "base_commit": "96d9183f56bf8b018fa80393980748938768ec29",
+  "tests_passed": 201,
+  "subtests_passed": 31,
+  "group_number_verified": "4",
+  "private_course_roster_or_contacts_published": false,
+  "official_rubric_or_final_deadline_verified": false,
+  "actual_current_final_slide_file_verified": false,
+  "video_deferred_by_user": true,
+  "student_video_or_submission_created": false,
+  "team_method_approval_inferred": false,
+  "postgresql_live_run_verified": true,
+  "postgresql_cells_executed": 19,
+  "postgresql_queries_checked": 9,
+  "postgresql_execution_mode": "in-process IPython against real local server; no external Jupyter kernel",
+  "temporary_postgres_server_stopped": true,
+  "postgresql_debian_packages": {
+    "libpq5": {
+      "Version": "17.12-0+deb13u1",
+      "Filename": "pool/main/p/postgresql-17/libpq5_17.12-0+deb13u1_amd64.deb",
+      "SHA256": "b93ae6e06672919c28eb018e7e13af34f1a94fc357f21e28488d339faf53ec98"
+    },
+    "postgresql-17": {
+      "Version": "17.12-0+deb13u1",
+      "Filename": "pool/main/p/postgresql-17/postgresql-17_17.12-0+deb13u1_amd64.deb",
+      "SHA256": "72443dcedfa0bdfa79dafdf414c18498b89929eeee1555e987c87154f3082fea"
+    },
+    "postgresql-client-17": {
+      "Version": "17.12-0+deb13u1",
+      "Filename": "pool/main/p/postgresql-17/postgresql-client-17_17.12-0+deb13u1_amd64.deb",
+      "SHA256": "53466b127f3f6e95c7a30352db7fcdd7b83d2143a03efbdcd005032b5047aa83"
+    }
+  },
+  "scientific_core_inputs_changed": false,
+  "authenticated_cds_requests_submitted": 0,
+  "source_messages_sent_to_others": 0
+}

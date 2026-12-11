@@ -1,40 +1,27 @@
-# Matthias's snow-data pipeline
+# Matthias: current project handover — Group 4
 
-**Both checkpoints:** open `notebooks/03.3_matthias_checkpoints.ipynb` and Run All. [Short explanation](docs/matthias_group_update.md) · [Full report](docs/matthias_checkpoint_report.md) · [Interactive map, download to open](docs/ski_resorts_closures_map.html). The new workflow includes the 20-station measured regression and a clearly labelled 24-area four-country model demonstration.
+Updated 11 December 2026. The current checked scope is measured Swiss snow change and separate resort-price, affordability and exploratory closure analyses. The original four-country snow-risk/price question is only partly answered. Read [the final report](docs/final_project_report.md) and [the remaining team decisions](docs/next_group_meeting_20261211.md).
 
-**New to this project? Start with [the plain-English explanation](docs/matthias_simple_explanation.md).** It explains the question, the result from real measurements, why the weather estimates need care, and what is still needed for the four-country study.
+## What is complete
 
-**CERRA-Land next step:** follow [the account setup and small download test](docs/cerra_land_setup.md). The correct CERRA-Land request plan, GRIB checks and one-winter station comparison are prepared. Actual authenticated retrieval and CERRA-Land validation are still pending. This is separate from ordinary CERRA and does not change the checkpoint results.
+- 293 retained resort records, 269 selected Alpine areas, 268 complete-feature price cases. Roster/feature coordinates agree; the 27 flagged locations were screened and three corrected.
+- 400 station-winters at 20 selected Swiss stations: days with ground depth at least 30 cm fell from 78.34 to 62.96, a 15.38-day decline. The sample is Swiss-only and is not a homogenised, random Alpine sample.
+- Original and V2 CERRA-Land winter 2025 handovers are received. V2 has finer depths but MAE 48.85 days versus original 48.05. No extra download is needed for the current final scope.
+- Country-price comparisons, six size/prestige features, regression and sensitivity checks are retained. No validated snow-risk variable enters the price models.
+- SQLite is checked. Notebook 05.2 was also executed against a real temporary PostgreSQL 17 server: all nine tables and nine result sets passed their CSV/SQLite checks. See [the SQL execution review](docs/postgresql_execution_20261211.md).
 
-## Earlier workflow: model–station validation
+## Reproduce from saved project data
 
-Open `notebooks/03.2_snow_analysis.ipynb`, select the Python kernel and **Run All**. It uses the committed station-model tables, so no API download is needed by default. Results appear below the code cells. The notebook rebuilds the validation tables, input audit, figures and findings report.
+```bash
+python -m pip install -r requirements.txt
+python src/cerra_v2_winter_review.py
+python src/build_final_materials.py
+```
 
-For an existing Codespace, first run `git pull --ff-only origin main` and `python -m pip install -r requirements.txt` in its terminal. New Codespaces install the tools automatically. You can also rebuild all saved results with `python src/run_snow_analysis.py`.
+The builder rechecks the current input hashes, version comparisons, prediction errors and saved PostgreSQL evidence, then creates `submission/materials_group_4.zip`. Repacking uses a Git checkout so only tracked files enter the ZIP. From an extracted handover use `python src/build_final_materials.py --report-only` to verify/rebuild the report without Git. It does not contact Copernicus or require a running database server. The received daily handovers are under `data/processed/cerra_land_v2_winter_2025/`.
 
-Read [the expansion status](docs/snow_expansion_status.md) for the new resort roster, alternative-model check and next download step. Read `docs/matthias_next_steps.md` for the full validation. Figures are in `docs/figures/`; numerical outputs are in `data/processed/` (`snow_station_validation.csv`, `snow_validation_metrics.csv`, `snow_station_changes.csv`, `snow_validation_trend_metrics.csv`). The full-resort review is `snow_resort_input_review.csv`.
+For the saved-data notebooks use `03.3_matthias_checkpoints` and `09_project_checks`. Historical pilots and the 24-area model demonstration remain examples, not validated resort climate findings. The [setup guide](docs/cerra_land_setup.md) is only for deliberate source recollection in a privately configured Codespace.
 
-The comparison uses ERA5-Land at each of the 20 measured station coordinates and requested elevations, with snow depth at **06:00 UTC** to match MeteoSwiss. The original resort pilot below uses the **daily maximum**, so it is a separate indicator. The returned model grid point is retained and shown on the station map.
+## What is genuinely still open
 
-To refresh missing raw station-model seasons from the terminal: `python src/snow_validation.py --download`. Completed API responses are cached locally. A failed or rate-limited batch preserves the published model table. To run the checks: `python -m unittest discover -s tests -v`.
-
-## Original 10-location resort pilot
-
-The notebook reads Lorenzo's ten-resort pilot from data/processed/pilot_resorts_10.csv and adds the location mapping in data/processed/pilot_resort_locations.csv.
-
-From the repository root, install requirements.txt, open notebooks/03_snow_pilot.ipynb, select the Python 3 kernel, and run all cells. A first run downloads the historical snow data. Later runs reuse responses saved in data/raw/. The completed output CSVs are already available in data/processed/.
-
-| File | Contents |
-| --- | --- |
-| snow_winters_pilot.csv | 20 base-elevation rows for the two test winters |
-| snow_pilot_base_top.csv | 20 base/top comparisons with returned model-grid coordinates |
-| snow_winters_10resorts.csv | 200 rows, one for each resort and study winter |
-| snow_summary_10resorts.csv | Ten summaries comparing the two ten-winter means |
-| meteoswiss_station_winters.csv | 400 rows from 20 Swiss stations with complete observations |
-| pilot_resort_locations.csv | IDs, coordinates and documented location choices |
-
-All seven notebook code cells completed successfully from the project folder. The outputs were checked for unique resort-winter keys, twenty winters per resort, ten winters per period, complete hourly seasons and agreement between overlapping pilot and study rows.
-
-Read docs/matthias_snow_run.md for the source decisions and data-quality limitations. The source scraper uses preset values for some resort fields. The weather coordinates represent the base towns. Zermatt and Cervinia are two entries for opposite sides of one connected ski system.
-
-The project's .gitignore excludes data/raw/, where API responses are cached locally.
+The group confirms the working scope, exchange rate, border assignments and Alpine inclusion rules. The official final marking rubric, Moodle deadline and upload limits still need the course page. The user has deferred the video; real recordings, final slide-file review and submission are later actions. No extra snow download, new account setup or unreviewed resort risk calculation is required to finish the documented limited scope.

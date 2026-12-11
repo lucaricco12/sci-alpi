@@ -48,7 +48,13 @@ def write_report(root, results, map_result, join_audit):
                         f"MAE is {land.loc['cerra_land','mae_days']:.2f} days versus {land.loc['era5_land','mae_days']:.2f} for the same-winter ERA5-Land baseline. "
                         f"That is a one-winter quality result, not validation of 20-winter trends or resort risk.{precision_note} "
                         "See [the verified station review](cerra_land_2025_station_review.md). The ZIP retains headers/hashes, not raw GRIB fields, so raw decoding has not been independently repeated here.")
+    if (data / "cerra_land_v2_winter_2025/review.json").exists():
+        from cerra_v2_winter_review import saved_review
+        v2 = saved_review(root)
+        cerra_update += (f" The explicit V2 full winter is also complete: MAE {v2['models'][1]['mae_days']:.2f} days, finer depths but no accuracy improvement in this selected winter. No repeat download is needed for the current final scope; see [the complete review](cerra_v2_winter_review_20261210.md).")
     text = f'''# Matthias's November 25 and December 2 checkpoint work
+
+**Current follow-up, 11 December:** this is the retained checkpoint analysis, including a deliberately unvalidated 24-area model demonstration. Group 4's current scope and remaining decisions are in [the final report](final_project_report.md) and [meeting sheet](next_group_meeting_20261211.md). Original and V2 winter handovers are complete; video work is deferred.
 
 ## What is ready
 
@@ -145,6 +151,8 @@ CERRA and CERRA-Land are separate products. The earlier Open-Meteo CERRA test la
 '''
     (root / "docs/matthias_checkpoint_report.md").write_text(text)
     brief = f'''# Matthias: what I can show the group now
+
+**Current follow-up, 11 December:** Group 4. The original and V2 winter checks are complete, with V2 MAE 48.85 versus original 48.05 days. Finer values did not improve count accuracy. Real local PostgreSQL execution is now documented. Video work is deferred; see [the current final report](final_project_report.md) and [meeting sheet](next_group_meeting_20261211.md). The checkpoint history below is retained for reproducibility.
 
 **Saved workflow refreshed, 29 November:** both runners complete on the repaired resort table. The checkpoint notebook now has 10 code cells, including the imported CERRA review, evaluated with HTTP disabled. The host blocks Jupyter kernel sockets, so this verification used IPython cell-by-cell in one process. The earlier nine-cell station notebook remains available separately.
 

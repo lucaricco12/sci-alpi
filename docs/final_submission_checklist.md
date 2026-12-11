@@ -1,6 +1,6 @@
-# Final handover checklist — updated 10 December 2026
+# Final handover checklist — Group 4, updated 11 December 2026
 
-The concept presentation is already complete. This checklist concerns the final project, the group's own video and the course hand-in. It does not mark an upload or another team member's approval as completed.
+The concept presentation is already complete. This checklist concerns the final project and later hand-in; the user has deferred the video. It does not mark an upload or another team member's approval as completed.
 
 ## Ready in the repository
 
@@ -12,7 +12,7 @@ The concept presentation is already complete. This checklist concerns the final 
 | Country prices and affordability | `final_country_prices.csv`, `final_affordability_hours.csv` in `data/processed/` | 269 prices; origin-specific earnings years clearly stated |
 | Scraping and Web APIs | Notebooks 01–04; `src/skiresort_parser.py`; `src/fetch_hotels_overpass.py` | Methods and retained source receipts; source collection is distinct from offline checks |
 | Integration of multiple sources | `docs/integration_log.md`; notebook 02.4; stable resort IDs and crosswalk | 293 retained / 269 selected; no duplicated border-area totals |
-| SQLite SQL queries from Python | `db/sci_alpi.db`, notebook 05 | Integrity and current CSV/coordinate agreement checked by handover builder |
+| SQL queries from Python | SQLite notebook 05; executed PostgreSQL notebook 05.2; `postgresql_verification_20261211.json` | SQLite plus real local PostgreSQL 17 checked; nine tables/queries, original CSV/SQLite agreement and source/code hashes retained |
 | Non-graphical and graphical EDA | Notebooks 05.3 and 06; `docs/figures/` | Country summaries, distribution, relationships and maps |
 | Regression/classification and interpretation | Notebooks 07 and 09; `price_sensitivity_*.csv` | Four models, six sensitivity scenarios, held-out predictions; no snow covariate |
 | Hypothesis tests | Notebooks 05.3, 08 and 03.3 | Country-price ANOVA, selected-station tests and exploratory closures |
@@ -33,16 +33,16 @@ python -m pip install -r requirements.txt
 python src/build_final_materials.py
 ```
 
-This creates `submission/materials_sci_alpi.zip` and verifies every archived file hash. If Moodle expects a numbered filename, use the **actual** group number, for example `python src/build_final_materials.py --group-id 12` only if you really are group 12. No group number is inferred here.
+This creates `submission/materials_group_4.zip` and verifies every archived file hash. Group 4 is verified from the course registration list and used by default. `--group-id 4` makes that choice explicit. The exact final naming rules still need Moodle confirmation.
 
-The ZIP contains processed inputs for reproducing the reported analysis, not every original server response or raw GRIB. Source recollection requires the documented services; CERRA retrieval additionally requires the user's private account. Untracked downloads, credentials, private correspondence and recordings are excluded. The historical provider-question draft is unnecessary in the course handover and is omitted.
+The ZIP contains processed inputs for reproducing the reported analysis, not every original server response or raw GRIB. Repacking the ZIP requires a Git checkout; an extracted handover can verify/rebuild its report with `python src/build_final_materials.py --report-only`. Source recollection requires the documented services; CERRA retrieval additionally requires the user's private account. Untracked downloads, credentials, private correspondence and recordings are excluded. The historical provider-question draft is unnecessary in the course handover and is omitted.
 
-## The group's remaining actions
+## What remains for the group
 
-1. **Record all three contributions.** The team plan specifies 15 minutes total, roughly five minutes each. Use the completed deck and `docs/final_video_recording.md`. Check current figures/claims against the final evidence; do not record unsupported climate-price conclusions.
-2. **Assemble and watch the complete MP4.** Use the command in the video guide. Check that speech is audible, charts can be read, everyone speaks, the order works and the actual course timing limit is met.
-3. **Verify the course hand-in details.** The team's target is 10 December. The actual Moodle deadline, group number, file-size limit and submission status have not been verified by this repository workflow.
-4. **Luca uploads the required files**, according to the team's division of work: final presentation PDF, video MP4 and materials ZIP. Confirm the final files appear in Moodle and are submitted, rather than merely saved as a draft.
+1. Confirm the current limited scope and the existing currency, border and Alpine-scope choices in [the meeting sheet](next_group_meeting_20261211.md).
+2. Check the official final rubric, deadline, upload limits and exact deliverables in Moodle. Group 4 is established; the old 10 December internal target and concept-deck 10 January date are not current official confirmation.
+3. Review the actual final slide file against [the prepared targeted checklist](final_slide_checklist.md). The older concept deck was read; no newer final team file is certified.
+4. When the group is ready, record/assemble the actual contributions, watch the complete result and submit. These are deferred and no recording or upload is claimed.
 
 ## Claims to keep out of the final video
 
@@ -53,6 +53,6 @@ The ZIP contains processed inputs for reproducing the reported analysis, not eve
 - Country-price variance, regression percentage differences and prediction errors measure different things and are not added together.
 - The closure test uses altitude proxies and different units; it does not prove climate caused closures.
 
-## Optional bonus evidence, not assumed
+## PostgreSQL evidence and assessment limits
 
-Notebook 05.2 contains PostgreSQL loading, JOINs and aggregation. A live PostgreSQL execution has not been certified in this executor; do not claim that the SQLite check proves it. If your Codespace already has a functioning PostgreSQL installation, run 05.2 there, retain the successful outputs and use those for that bonus criterion. Do not let optional infrastructure or another large CERRA download delay the core video and materials.
+Notebook 05.2 has now been executed on real local PostgreSQL 17: 19 code cells, nine loaded tables and nine analytical query outputs. All loading, CSV/pandas and SQLite comparisons passed. The actual notebook outputs, result tables and hash receipt are retained; see [the execution review](postgresql_execution_20261211.md). The final builder checks that saved evidence without starting a server. This does not establish a deployed service or guarantee course bonus points; marking rules remain unverified.

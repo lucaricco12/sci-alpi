@@ -28,6 +28,9 @@ class FinalEvidenceTests(unittest.TestCase):
         winter=evidence["cerra_v2"]["winter_review"]
         self.assertEqual(winter["models"][1]["mae_days"],48.85)
         self.assertFalse(winter["resort_risk_validated"])
+        self.assertEqual(evidence["course_handover"]["group_number"],"4")
+        self.assertFalse(evidence["course_handover"]["official_assessment_rubric_verified"])
+        self.assertTrue(evidence["postgresql"]["checks_passed"])
 
     def test_winter_review_inputs_must_be_tracked_before_packaging(self):
         paths=subprocess.check_output(["git","ls-files","-z"],cwd=ROOT).split(b"\0")

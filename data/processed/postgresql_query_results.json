@@ -1,0 +1,496 @@
+{
+  "country_prices": [
+    {
+      "country": "CH",
+      "n_ski_areas": 73,
+      "avg_day_pass_eur": 72.7,
+      "avg_base_m": 1285.0,
+      "avg_slope_km_not_verified": 64.8,
+      "avg_rating": 3.68
+    },
+    {
+      "country": "AT",
+      "n_ski_areas": 74,
+      "avg_day_pass_eur": 72.4,
+      "avg_base_m": 1061.0,
+      "avg_slope_km_not_verified": 71.8,
+      "avg_rating": 4.16
+    },
+    {
+      "country": "IT",
+      "n_ski_areas": 69,
+      "avg_day_pass_eur": 61.7,
+      "avg_base_m": 1321.0,
+      "avg_slope_km_not_verified": 55.8,
+      "avg_rating": 3.77
+    },
+    {
+      "country": "FR",
+      "n_ski_areas": 53,
+      "avg_day_pass_eur": 51.0,
+      "avg_base_m": 1289.0,
+      "avg_slope_km_not_verified": 129.7,
+      "avg_rating": 3.65
+    }
+  ],
+  "roster_join": [
+    {
+      "country_group": "AT",
+      "n_ski_areas": 73,
+      "n_cross_border_areas": 0,
+      "avg_day_pass_eur": 72.3
+    },
+    {
+      "country_group": "CH",
+      "n_ski_areas": 72,
+      "n_cross_border_areas": 0,
+      "avg_day_pass_eur": 72.1
+    },
+    {
+      "country_group": "IT",
+      "n_ski_areas": 67,
+      "n_cross_border_areas": 0,
+      "avg_day_pass_eur": 61.6
+    },
+    {
+      "country_group": "FR",
+      "n_ski_areas": 52,
+      "n_cross_border_areas": 0,
+      "avg_day_pass_eur": 50.6
+    },
+    {
+      "country_group": "cross_border",
+      "n_ski_areas": 5,
+      "n_cross_border_areas": 5,
+      "avg_day_pass_eur": 80.6
+    }
+  ],
+  "work_hours": [
+    {
+      "country": "IT",
+      "earnings_year": 2025,
+      "n_resorts": 69,
+      "avg_day_pass_eur": 61.7,
+      "net_hourly_earnings_eur": 15.8,
+      "work_hours_per_day_pass": 3.91
+    },
+    {
+      "country": "AT",
+      "earnings_year": 2025,
+      "n_resorts": 74,
+      "avg_day_pass_eur": 72.4,
+      "net_hourly_earnings_eur": 24.1,
+      "work_hours_per_day_pass": 3.01
+    },
+    {
+      "country": "FR",
+      "earnings_year": 2025,
+      "n_resorts": 53,
+      "avg_day_pass_eur": 51.0,
+      "net_hourly_earnings_eur": 18.4,
+      "work_hours_per_day_pass": 2.78
+    },
+    {
+      "country": "CH",
+      "earnings_year": 2023,
+      "n_resorts": 73,
+      "avg_day_pass_eur": 72.7,
+      "net_hourly_earnings_eur": 46.6,
+      "work_hours_per_day_pass": 1.56
+    }
+  ],
+  "exchange_rate": [
+    {
+      "n_chf_prices": 73,
+      "avg_chf_per_eur_2025": 0.937,
+      "eur_per_chf_2025": 1.0672,
+      "avg_price_eur_fixed_1_05": 72.74,
+      "avg_price_eur_2025_rate": 73.93,
+      "difference_pct": 1.6
+    }
+  ],
+  "closures": [
+    {
+      "region": "Piemonte",
+      "dismissed": 38,
+      "temporarily_closed": 7,
+      "total": 45
+    },
+    {
+      "region": "Lombardia",
+      "dismissed": 32,
+      "temporarily_closed": 2,
+      "total": 34
+    },
+    {
+      "region": "Veneto",
+      "dismissed": 16,
+      "temporarily_closed": 3,
+      "total": 19
+    },
+    {
+      "region": "Emilia-Romagna",
+      "dismissed": 12,
+      "temporarily_closed": 6,
+      "total": 18
+    },
+    {
+      "region": "Abruzzo",
+      "dismissed": 10,
+      "temporarily_closed": 5,
+      "total": 15
+    },
+    {
+      "region": "Friuli Venezia Giulia",
+      "dismissed": 7,
+      "temporarily_closed": 1,
+      "total": 8
+    },
+    {
+      "region": "Toscana",
+      "dismissed": 7,
+      "temporarily_closed": 0,
+      "total": 7
+    },
+    {
+      "region": "Valle d’Aosta",
+      "dismissed": 5,
+      "temporarily_closed": 1,
+      "total": 6
+    },
+    {
+      "region": "Lazio",
+      "dismissed": 2,
+      "temporarily_closed": 3,
+      "total": 5
+    },
+    {
+      "region": "Basilicata",
+      "dismissed": 2,
+      "temporarily_closed": 2,
+      "total": 4
+    },
+    {
+      "region": "Marche",
+      "dismissed": 3,
+      "temporarily_closed": 1,
+      "total": 4
+    },
+    {
+      "region": "Trentino-Alto Adige",
+      "dismissed": 4,
+      "temporarily_closed": 0,
+      "total": 4
+    },
+    {
+      "region": "Calabria",
+      "dismissed": 2,
+      "temporarily_closed": 1,
+      "total": 3
+    },
+    {
+      "region": "Campania",
+      "dismissed": 3,
+      "temporarily_closed": 0,
+      "total": 3
+    },
+    {
+      "region": "Molise",
+      "dismissed": 1,
+      "temporarily_closed": 2,
+      "total": 3
+    },
+    {
+      "region": "Liguria",
+      "dismissed": 1,
+      "temporarily_closed": 1,
+      "total": 2
+    },
+    {
+      "region": "Sardegna",
+      "dismissed": 0,
+      "temporarily_closed": 2,
+      "total": 2
+    },
+    {
+      "region": "Sicilia",
+      "dismissed": 2,
+      "temporarily_closed": 0,
+      "total": 2
+    }
+  ],
+  "snow_periods": [
+    {
+      "elevation_band": "1500 m and above",
+      "period": "recent",
+      "n_stations": 9,
+      "avg_days_30cm": 99.5
+    },
+    {
+      "elevation_band": "1500 m and above",
+      "period": "past",
+      "n_stations": 9,
+      "avg_days_30cm": 106.5
+    },
+    {
+      "elevation_band": "below 1500 m",
+      "period": "recent",
+      "n_stations": 11,
+      "avg_days_30cm": 33.1
+    },
+    {
+      "elevation_band": "below 1500 m",
+      "period": "past",
+      "n_stations": 11,
+      "avg_days_30cm": 55.3
+    }
+  ],
+  "pilot_crosswalk": [
+    {
+      "pilot_id": "aprica",
+      "risk_class": "reliable",
+      "direct_join": "matched",
+      "canonical_resort_id": "aprica",
+      "join_via_crosswalk": "matched",
+      "country": "IT",
+      "price_day_eur": 57.0
+    },
+    {
+      "pilot_id": "les-2-alpes",
+      "risk_class": "reliable",
+      "direct_join": "matched",
+      "canonical_resort_id": "les-2-alpes",
+      "join_via_crosswalk": "matched",
+      "country": "FR",
+      "price_day_eur": 66.0
+    },
+    {
+      "pilot_id": "livigno",
+      "risk_class": "reliable",
+      "direct_join": "matched",
+      "canonical_resort_id": "livigno",
+      "join_via_crosswalk": "matched",
+      "country": "IT",
+      "price_day_eur": 72.0
+    },
+    {
+      "pilot_id": "soelden",
+      "risk_class": "reliable",
+      "direct_join": "matched",
+      "canonical_resort_id": "soelden",
+      "join_via_crosswalk": "matched",
+      "country": "AT",
+      "price_day_eur": 86.5
+    },
+    {
+      "pilot_id": "st-moritz-corviglia",
+      "risk_class": "reliable",
+      "direct_join": "matched",
+      "canonical_resort_id": "st-moritz-corviglia",
+      "join_via_crosswalk": "matched",
+      "country": "CH",
+      "price_day_eur": 52.5
+    },
+    {
+      "pilot_id": "andermatt-sedrun-disentis",
+      "risk_class": "reliable",
+      "direct_join": "no match",
+      "canonical_resort_id": "andermatt-oberalp-sedrun",
+      "join_via_crosswalk": "matched",
+      "country": "CH",
+      "price_day_eur": 96.6
+    },
+    {
+      "pilot_id": "breuil-cervinia-valtournenche-zermatt",
+      "risk_class": "reliable",
+      "direct_join": "no match",
+      "canonical_resort_id": "zermatt-breuil-cervinia-valtournenche-matterhorn",
+      "join_via_crosswalk": "matched",
+      "country": "CH",
+      "price_day_eur": 121.8
+    },
+    {
+      "pilot_id": "kitzbuehel-kirchberg",
+      "risk_class": "reliable",
+      "direct_join": "no match",
+      "canonical_resort_id": "kitzski-kitzbuehel-kirchberg",
+      "join_via_crosswalk": "matched",
+      "country": "AT",
+      "price_day_eur": 83.0
+    },
+    {
+      "pilot_id": "les-houches-saint-gervais-chamonix",
+      "risk_class": "reliable",
+      "direct_join": "no match",
+      "canonical_resort_id": "les-houches-saint-gervais-prarion-bellevue-chamonix",
+      "join_via_crosswalk": "matched",
+      "country": "FR",
+      "price_day_eur": 59.0
+    },
+    {
+      "pilot_id": "zermatt-matterhorn",
+      "risk_class": "reliable",
+      "direct_join": "no match",
+      "canonical_resort_id": "zermatt-breuil-cervinia-valtournenche-matterhorn",
+      "join_via_crosswalk": "matched",
+      "country": "CH",
+      "price_day_eur": 121.8
+    }
+  ],
+  "ranked_prices": [
+    {
+      "country": "AT",
+      "price_rank": 1,
+      "resort_name": "Sölden",
+      "price_day_eur": 86.5
+    },
+    {
+      "country": "AT",
+      "price_rank": 2,
+      "resort_name": "St. Anton/St. Christoph/Stuben/Lech/Zürs/Warth/Schröcken – Ski Arlberg",
+      "price_day_eur": 85.0
+    },
+    {
+      "country": "AT",
+      "price_rank": 3,
+      "resort_name": "Ischgl/Samnaun – Silvretta Arena",
+      "price_day_eur": 83.0
+    },
+    {
+      "country": "AT",
+      "price_rank": 3,
+      "resort_name": "Kaltenbach – Hochzillertal/Hochfügen (SKi-optimal)",
+      "price_day_eur": 83.0
+    },
+    {
+      "country": "AT",
+      "price_rank": 3,
+      "resort_name": "KitzSki – Kitzbühel/Kirchberg",
+      "price_day_eur": 83.0
+    },
+    {
+      "country": "CH",
+      "price_rank": 1,
+      "resort_name": "Zermatt/Breuil-Cervinia/Valtournenche – Matterhorn",
+      "price_day_eur": 121.8
+    },
+    {
+      "country": "CH",
+      "price_rank": 2,
+      "resort_name": "4 Vallées – Verbier/La Tzoumaz/Nendaz/Veysonnaz/Thyon",
+      "price_day_eur": 98.7
+    },
+    {
+      "country": "CH",
+      "price_rank": 2,
+      "resort_name": "Crans-Montana",
+      "price_day_eur": 98.7
+    },
+    {
+      "country": "CH",
+      "price_rank": 2,
+      "resort_name": "Eggli/La Videmanette – Gstaad/Saanen/Rougemont",
+      "price_day_eur": 98.7
+    },
+    {
+      "country": "CH",
+      "price_rank": 2,
+      "resort_name": "Rinderberg/Saanersloch/Horneggli – Zweisimmen/Saanenmöser/Schönried/St. Stephan",
+      "price_day_eur": 98.7
+    },
+    {
+      "country": "CH",
+      "price_rank": 2,
+      "resort_name": "Wasserngrat – Gstaad",
+      "price_day_eur": 98.7
+    },
+    {
+      "country": "FR",
+      "price_rank": 1,
+      "resort_name": "Les 3 Vallées – Val Thorens/Les Menuires/Méribel/Courchevel",
+      "price_day_eur": 84.2
+    },
+    {
+      "country": "FR",
+      "price_rank": 2,
+      "resort_name": "Tignes/Val d'Isère",
+      "price_day_eur": 75.0
+    },
+    {
+      "country": "FR",
+      "price_rank": 3,
+      "resort_name": "Balme/Les Autannes – Vallorcine/Le Tour",
+      "price_day_eur": 74.0
+    },
+    {
+      "country": "FR",
+      "price_rank": 3,
+      "resort_name": "Brévent/Flégère (Chamonix)",
+      "price_day_eur": 74.0
+    },
+    {
+      "country": "FR",
+      "price_rank": 3,
+      "resort_name": "Grands Montets – Argentière (Chamonix)",
+      "price_day_eur": 74.0
+    },
+    {
+      "country": "IT",
+      "price_rank": 1,
+      "resort_name": "Madonna di Campiglio/Pinzolo/Folgàrida/Marilleva",
+      "price_day_eur": 89.0
+    },
+    {
+      "country": "IT",
+      "price_rank": 2,
+      "resort_name": "Alpe di Siusi (Seiser Alm)",
+      "price_day_eur": 83.0
+    },
+    {
+      "country": "IT",
+      "price_rank": 2,
+      "resort_name": "Kronplatz (Plan de Corones)",
+      "price_day_eur": 83.0
+    },
+    {
+      "country": "IT",
+      "price_rank": 2,
+      "resort_name": "Val Gardena (Gröden)",
+      "price_day_eur": 83.0
+    }
+  ],
+  "median_prices": [
+    {
+      "country": "AT",
+      "n_prices": 74,
+      "mean_eur": 72.4,
+      "median_eur": 73.0,
+      "min_eur": 47.0,
+      "max_eur": 86.5
+    },
+    {
+      "country": "CH",
+      "n_prices": 73,
+      "mean_eur": 72.7,
+      "median_eur": 70.4,
+      "min_eur": 40.95,
+      "max_eur": 121.8
+    },
+    {
+      "country": "IT",
+      "n_prices": 69,
+      "mean_eur": 61.7,
+      "median_eur": 62.0,
+      "min_eur": 24.0,
+      "max_eur": 89.0
+    },
+    {
+      "country": "FR",
+      "n_prices": 53,
+      "mean_eur": 51.0,
+      "median_eur": 46.0,
+      "min_eur": 26.0,
+      "max_eur": 84.2
+    }
+  ]
+}
