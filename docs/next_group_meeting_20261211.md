@@ -11,8 +11,8 @@ Prepared 11 December 2026. The data/code work that can be completed independentl
 
 ## Later practical actions
 
-- Open the official final assessment brief/rubric in Moodle: deadline, exact deliverables, video limits, naming and marking weights. The accessible course registration sheet verifies **Group 4**, not the final assessment rules. Do not use the old internal 10 December target as the official deadline.
-- Review the actual current final slide file. A targeted [slide update list](final_slide_checklist.md) is prepared against the available V2 concept deck; it does not certify a newer team edit.
+- The supplied course excerpt now confirms **15 minutes**, MP4 + ZIP + PDF, AI reflection in slides/video and a PDF evidence appendix. Check the remaining deadline, numeric upload cap and any webcam rule on Moodle. The full technical-project points grid was not included; do not assign point values to our evidence. Historical internal/concept dates do not establish the deadline.
+- Review the actual current final slide file. Add the main [AI reflection](ai_reflection_for_slides.md) and append the prepared [evidence PDF](assessment_appendix_group_4.pdf). A targeted [slide update list](final_slide_checklist.md) is prepared against the available V2 concept deck; it does not certify a newer team edit.
 - When the group is ready, record each student's own contribution, review the assembled video and submit. No recording, Moodle submission or team approval is marked complete here.
 
 The completed technical record includes real PostgreSQL execution and the full V2 winter review. No further snow download or new login is assigned for the current scope. A larger resort-level climate study would be a separate research extension with its own validation work.

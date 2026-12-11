@@ -1,0 +1,14 @@
+{
+  "source_sha256": {
+    "data/processed/resorts_features.csv": "4e2f4c9f023ffde2018035b5408e3e21299b3577abcdf1fb60b5afab2045a90e",
+    "data/processed/resorts_snow_roster.csv": "8da4da621a9dafb70304daea35b65f29cee52b298fee48c9d571c9c3c60f685b",
+    "data/processed/resorts_repair_audit.csv": "428b159a5dc097286f329a5d107f4450a627f884b51b5bb1faf08d2836192267",
+    "notebooks/05.2_postgresql_database.ipynb": "7e241e65ce4fc2ad9622a687777f6ea68249cdb7b0743f8bd6bae3b605a6542a",
+    "data/config/postgresql_verification_20261211.json": "a28211b46f83c53d610dc9da3a2708c490796d5c50b3cf11cbe109459c9bede5"
+  },
+  "screenshots": {
+    "docs/evidence/collection_snapshot.png": "bcb1da2897505ff1f578e0104801465c27969e528cd35bf8778226ab53e8e38d",
+    "docs/evidence/postgresql_snapshot.png": "ebc9baba104f546c345fda959ff00253fbcf4c95d268fb7460d1845e65cc8481"
+  },
+  "kind": "Local source/output views rendered to PNG with ReportLab/PyMuPDF; not live website screenshots or new database execution"
+}

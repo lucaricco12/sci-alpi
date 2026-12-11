@@ -9,12 +9,15 @@ Required for the final project: which AI tools we used, for which tasks, advanta
 | 2026-11-04 | Luca | Claude | Final research question, sub-questions, project plan, checking data sources | Checked API limits (Open-Meteo 10,000 calls/day) and found that skiresort.info now redirects to skiresort.com | Some facts had to be verified manually (OECD season window 1 Dec–15 Apr) |
 | 2026-11-06 | Luca | Claude | README, data dictionary, notebook 01 (Eurostat + Frankfurter), GitHub setup | Step-by-step GitHub and Codespaces guide; working code for 3 APIs | AI chose the wrong Eurostat table (earn_nt_netft has only % changes and PPS, no EUR) and a wrong dimension name; fixed by printing the available columns and switching to earn_nt_net |
 
-## Summary for the presentation (fill in at the end)
+## Summary for the presentation (checked against the dated log, 11 December)
 
-- **Tools used:**
-- **Main advantages:**
-- **Main disadvantages:**
-- **Where AI did not work:**
+- **Tools and tasks:** Claude for research design, source/API/SQL and analysis assistance; Gemini Notebook and GitHub Copilot for scraping, harmonisation and spatial features; ChatGPT/Codex for the snow workflow, validation, repairs, reproducibility checks and explanations. These are the tools documented in this log; teammates should confirm any additional use before recording.
+- **Advantages:** faster drafting of routine collection/integration code, troubleshooting and explanations; help producing checks and reproducible tables. No measured percentage time saving is claimed in this summary.
+- **Disadvantages:** plausible code/text can use a wrong source, invent or impute inappropriate values, assume uniform pages or overstate what a result means. Passing code tests did not establish source truth or scientific validity.
+- **Where AI did not work:** the initial Eurostat table had no required EUR measure; the forced 75-resort-per-country collection introduced invented median-valued rows; a hotel feature was a formula rather than an actual count; name-based merging/coordinates required repair. Later source audits, stable IDs, source re-parsing and real OSM-tag queries replaced those outputs. Tests had initially passed despite bad data.
+- **Remaining limit:** AI did not create a valid resort-level snow-risk measure. The completed CERRA V2 winter check has finer depths but MAE 48.85 days (original 48.05), so neither snow-risk pricing nor four-country snow change is presented as established.
+
+Copy-ready slide text and a short spoken version are in `docs/ai_reflection_for_slides.md`. The course excerpt requires this reflection in both slides and video. Earlier dated entries below are historical records, including initial approaches that were later rejected; they are not all statements about the final dataset.
 
 ## 2026-11-10 – Lorenzo: Pilot Web Scraper Implementation
 * **Tool Used:** Gemini Notebook
@@ -393,3 +396,9 @@ Matthias asked to complete everything independently possible and defer remaining
 Actual PostgreSQL verification used official Debian PostgreSQL 17.12 packages extracted into task scratch, with no system service installed. A fresh loopback-only disposable database ran the 19 notebook code cells sequentially in IPython. External Jupyter-kernel network-interface setup was unavailable, so no external-kernel run is claimed. All nine tables loaded without loss, all nine SQL result sets were retained, and notebook/pandas/SQLite checks passed; the server stopped afterwards. Saved actual outputs plus a credential-free source/code/result-hash receipt, and made the final-materials builder verify that evidence offline. This documents real SQL execution, not an awarded bonus or a deployed service.
 
 Validation: **201 tests and 31 subtests passed**, including rejecting SQLite as PostgreSQL and stale/tampered SQL evidence. Original analysis/SQL cells, resort inputs, measured-snow series, price outputs and CERRA V1/V2 findings are preserved. No new CDS request, email/group message, teammate approval, student recording or course upload is claimed. The user deferred the video; the remaining human/formal items are explicit in the meeting sheet.
+
+## 11 December 2026 — supplied course requirements and evidence appendix
+
+**Tool: ChatGPT / Codex.** Matthias supplied the actual video/submission excerpt. Recorded its confirmed 15-minute duration, three deliverables, seven assessment dimensions (up to seven points overall), mandatory PDF screenshot/code appendix and AI reflection in slides/video. Did not infer the full technical-project scoring grid, deadline, numerical upload cap or webcam rule.
+
+Prepared an eight-page appendix from retained CSVs, executed SQL output, real plots and verbatim code excerpts. Two clearly labelled local HTML evidence views are rendered as screenshots; neither is claimed as a live source page or a fresh database run. Replaced the blank current AI summary with the actual documented tools, advantages, drawbacks and source/data failures. Added a hash receipt and offline stale-evidence checks. The appendix is an add-on to the actual final deck, which has not been provided or certified. No scientific finding, team method approval, recording, message or Moodle upload is supplied by this work.

@@ -34,16 +34,16 @@
   "method_choices": "Operational assumptions retained; other team members' approval is not inferred.",
   "remaining": [
     "Team confirmation of the documented limited scope and working assumptions",
-    "Verify official final rubric, Moodle deadline and upload limits",
-    "Review the actual final slide file; video and submission deferred by user"
+    "Check Moodle deadline, numeric upload limit, any webcam rule and full technical scoring grid",
+    "Review actual final slides; include main AI reflection and prepared evidence appendix; video/submission deferred"
+  ],
+  "research_extensions_not_assigned_for_current_scope": [
+    "Validated resort-level historical snow source and terrain/site matching",
+    "Four-country snow change and climate-risk price modelling"
   ],
   "group_number": "4",
   "v2_winter_check_completed": true,
   "v2_mae_days": 48.85,
   "postgres_live_execution_verified": true,
-  "video_deferred": true,
-  "research_extensions_not_assigned_for_current_scope": [
-    "Validated resort-level historical snow source and terrain/site matching",
-    "Four-country snow change and climate-risk price modelling"
-  ]
+  "video_deferred": true
 }

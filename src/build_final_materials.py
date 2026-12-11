@@ -24,6 +24,7 @@ from cerra_v2_winter_review import (MEMBERS as V2_WINTER_MEMBERS, SAVED as V2_WI
                                     SUMMARY_COUNTS, SUMMARY_METRICS, saved_review as saved_v2_winter_review)
 from snow_validation import load_observations, project_root
 from postgres_review import RECEIPT as PG_RECEIPT, RESULTS as PG_RESULTS, saved_review as saved_postgres_review
+from assessment_evidence import PDF as APPENDIX_PDF, RECEIPT as APPENDIX_RECEIPT, saved_review as saved_appendix_review
 
 SOURCE_FILES = ["resorts_features.csv", "resorts_snow_roster.csv", "country_stats.csv",
                 "meteoswiss_station_winters.csv", "snow_measured_elevation_summary.csv",
@@ -148,6 +149,10 @@ def collect_evidence(root):
         if evidence["course_handover"].get("group_number_verified") is not True or not re.fullmatch(r"[0-9]+",str(evidence["course_handover"].get("group_number",""))):
             raise ValueError("A verified course group number is required before using its filename.")
         evidence["source_sha256"]["config/course_handover_20261211.json"] = digest(course)
+    appendix = saved_appendix_review(root)
+    if appendix is not None:
+        evidence["assessment_appendix"] = {k: appendix[k] for k in ("pdf", "pages", "pdf_sha256", "scope")}
+        evidence["source_sha256"].update({name: digest(root/name) for name in (APPENDIX_RECEIPT,APPENDIX_PDF)})
     return evidence, pd.DataFrame(snow), country.reset_index(), pd.DataFrame(model_rows), matrix
 
 
@@ -238,13 +243,13 @@ The main exploratory table compares **68/116 closed Alpine facilities** below a 
 
 Measured snow-cover days declined at the selected Swiss stations, especially the lower group. Resort prices are associated with country and the combined size/prestige group. The cross-border affordability index differs markedly by earnings origin. The closure comparison is exploratory and sensitive to its definitions. The originally proposed snow-risk price question remains unanswered because a trustworthy common resort-level snow variable has not been established.
 
-The supplied materials support the documented limited scope without another bulk snow download. The user has deferred video work. Group 4 is verified, while the official final rubric, deadline, upload limits and exact timing rules still need Moodle confirmation. The old 10 December internal target and the concept deck's 10 January date are not newly verified course deadlines. The team's working video plan is around fifteen minutes, five per student. The completed presentation remains the team's deck; the available older V2 concept file was checked for targeted updates but no current final file is certified. Everyone must record their own contribution when ready. Group confirmation of the working scope, currency, border and inclusion choices remains open; see `docs/next_group_meeting_20261211.md` and `docs/project_evidence_checklist.md`.
+The supplied materials support the documented limited scope without another bulk snow download. The user has deferred video work. The course excerpt supplied on 11 December confirms 15 minutes (three students x five minutes), MP4 + materials ZIP + presentation PDF, AI reflection in slides and video, and a mandatory evidence appendix with screenshots/code snippets. The eight-page `docs/assessment_appendix_group_4.pdf` is prepared for attachment to the actual final deck; it does not certify that deck or award marks. Deadline, numeric upload cap, any webcam rule and the full technical-project scoring grid were not supplied. Historical internal/concept dates are not newly verified deadlines. Everyone must record their contribution when ready. Group confirmation of the working scope, currency, border and inclusion choices remains open; see `docs/next_group_meeting_20261211.md`.
 
 {postgres_text}
 
 ## AI reflection and reproducibility
 
-AI assisted with code, checks, structuring and explanations; the dated usage/integration logs identify the work. The group must understand and verify the methods and interpretations it presents. Useful checks exposed incorrect locations and unsuitable model behaviour; fluent generated explanations alone would not have established those facts.
+Claude, Gemini Notebook, GitHub Copilot and ChatGPT/Codex assisted the documented design, collection, code, repairs, checks and explanations. Advantages included quicker routine code/debugging; disadvantages included plausible but incorrect sources/values. The wrong Eurostat table, invented quota-filling rows and a non-source-based hotel feature were corrected through source audits and rebuilt data. Tests alone had not caught all these failures. AI did not solve resort snow validity. The dated log and `docs/ai_reflection_for_slides.md` provide the required tools/tasks, benefits, drawbacks and failures for the main slides and spoken video. The group must understand and justify the work it presents.
 
 `final_project_evidence.json` records values, input hashes and software versions. `src/build_final_materials.py` rebuilds this report and the handover ZIP without API calls. The ZIP excludes credentials, raw provider queues, private correspondence and video files. See `docs/final_submission_checklist.md` for the evidence index, `docs/final_video_recording.md` for the recording plan and `docs/cerra_v2_update_20261209.md` for the exact new request.
 '''
@@ -287,6 +292,12 @@ def material_paths(root):
         required.update((PG_RECEIPT,PG_RESULTS,"src/postgres_review.py","notebooks/05.2_postgresql_database.ipynb"))
     if (root/"data/config/course_handover_20261211.json").exists():
         required.add("data/config/course_handover_20261211.json")
+        if json.loads((root/"data/config/course_handover_20261211.json").read_text()).get("pdf_evidence_appendix_required"):
+            from assessment_evidence import INPUTS as APPENDIX_INPUTS
+            required.update((*APPENDIX_INPUTS, APPENDIX_RECEIPT, APPENDIX_PDF,
+                             "docs/assessment_appendix_guide.md", "src/assessment_evidence.py"))
+            if saved_appendix_review(root) is None:
+                raise ValueError("The required evidence appendix must be built before packaging.")
     if not required.issubset({str(p) for p in paths}):
         raise ValueError("New finalisation files must be tracked before packaging. Review and git add them first.")
     return sorted(paths)
@@ -312,7 +323,11 @@ Verify/rebuild report from an extracted ZIP: python src/build_final_materials.py
 Repack the handover from a Git checkout: python src/build_final_materials.py
 The original 269-resort snow-risk / climate-price question is NOT established.
 Use the measured Swiss findings and separately checked price/altitude analyses.
-The group number is verified; the official final rubric/deadline is not.
+Group 4 and video/submission requirements are verified from the supplied excerpt.
+Required: 15-minute MP4 + this ZIP + final presentation PDF with evidence appendix.
+Prepared appendix: docs/assessment_appendix_group_4.pdf; add to actual final slides.
+AI reflection must be in main slides and spoken video too. Deadline/numeric upload
+cap, webcam rule and the full technical scoring grid remain unverified.
 Video work is deferred. Read docs/next_group_meeting_20261211.md.
 Real local PostgreSQL execution evidence is included, not a running service.
 The complete CERRA-Land V2 winter check is included: finer depths, MAE 48.85 days

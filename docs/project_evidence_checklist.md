@@ -1,6 +1,8 @@
 # Project evidence and remaining formal checks — Group 4
 
-11 December 2026. This is an evidence checklist, **not a reproduced official marking rubric** and not a promise of a grade. The accessible course-group registration sheet identifies Luca, Lorenzo and Matthias as Group 4. The final assessment brief, deadline, exact video/upload limits and marking weights were not located in the accessible course files/Drive/email search. They remain for Moodle verification.
+11 December 2026. Group 4 is verified. Matthias has now supplied the course's **video and submission requirements**: 15 minutes for three students, seven presentation assessment dimensions (maximum seven points overall), MP4 + materials ZIP + presentation PDF, and a mandatory evidence appendix with screenshots and code snippets. AI reflection must appear in both slides and video. The excerpt does not assign one point per dimension or establish the full technical-project scoring grid. The deadline, numeric Moodle size limit and webcam rule remain unverified.
+
+The prepared [evidence appendix PDF](assessment_appendix_group_4.pdf) demonstrates retained source/output evidence and limitations. Add it after the references in the actual final presentation PDF. It is an appendix, not a replacement for the introduction, methods, results, conclusions and main AI-reflection slide. Its page/source index is in [the appendix guide](assessment_appendix_guide.md). Marks remain the lecturer's decision.
 
 The Week 1 lecture's analysis-process outline (Dr. Mario Gellrich, HS2026, slide 16) supports organising the project into question, data, preparation/storage, EDA/modelling, evaluation and communication. It does not establish the assignment's exact scoring rules. No classmate contact details or private course roster are copied into this repository.
 
@@ -14,9 +16,9 @@ The Week 1 lecture's analysis-process outline (Dr. Mario Gellrich, HS2026, slide
 | Statistical comparisons | Station, price and closure outputs | Associations; Swiss selection and closure-unit/altitude limits explicit |
 | Snow quality | Complete original/V2 daily handovers and reviews | V2 MAE 48.85 days; no full-resort historical snow validation |
 | Reproducibility | Tests, hashes, offline reviewers, archive manifest | Checked code/data scope; tests do not establish scientific generalisability |
-| Sources and AI use | Data dictionary; dated AI/integration logs | Retain disclosure; do not infer compliance with a missing policy |
+| Sources and AI use | Data dictionary; dated AI/integration logs; copy-ready reflection | Tools/tasks, benefits, drawbacks and concrete failures required in slides and video |
 | Final slide file | Targeted update list | Available older V2 concept deck checked; actual current team file still needs review |
-| Official rubric/deadline/upload | Course page required | Not verified; historical concept/internal dates do not establish final rules |
+| Video/submission requirements | User-supplied course excerpt; `course_handover_20261211.json` | Verified for this scope; deadline, numeric size cap, webcam and full technical scoring grid not supplied |
 | Final group choices | `next_group_meeting_20261211.md` | Working assumptions preserved; team confirmation remains open |
 | Video/submission | Prepared guide and assembly tool | Deferred by user; no real recording/upload claimed |
 

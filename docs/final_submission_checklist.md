@@ -19,7 +19,8 @@ The concept presentation is already complete. This checklist concerns the final 
 | K-means | Notebooks 07 and 09 | Six features; candidate k=2–6; select 2, minimum 15 per group; 50 starts |
 | Geographical integration | `docs/resort_location_review.html`, `docs/snow_checkpoint_map.html` | Offline maps, 27-position screening and three sourced corrections |
 | Public GitHub | https://github.com/lucaricco12/sci-alpi | Include the URL in the final hand-in |
-| AI reflection and log | `docs/ai_log.md`, report and video guide | Use the course's disclosure rules; explain what was checked |
+| AI reflection and log | `docs/ai_log.md`, `docs/ai_reflection_for_slides.md` | Required in both PDF slides and spoken video: tools/tasks, advantages, disadvantages and failures |
+| Required PDF evidence appendix | `docs/assessment_appendix_group_4.pdf`; `docs/assessment_appendix_guide.md` | Prepared screenshots/code/source references; append to the actual final PDF, no self-awarded points |
 | Materials ZIP builder | `src/build_final_materials.py` | Tracked source, notebooks, processed data, SQLite, docs and SHA-256 manifest |
 | Video assembly | `src/assemble_project_video.py` | Requires the three students' real recordings; does not create their contributions |
 | New Copernicus version | `docs/cerra_v2_winter_review_20261210.md`; `src/cerra_v2_winter_review.py` | Complete 2,720-value winter verified; finer depths, MAE 48.85 vs original 48.05; resort risk remains unvalidated |
@@ -33,15 +34,15 @@ python -m pip install -r requirements.txt
 python src/build_final_materials.py
 ```
 
-This creates `submission/materials_group_4.zip` and verifies every archived file hash. Group 4 is verified from the course registration list and used by default. `--group-id 4` makes that choice explicit. The exact final naming rules still need Moodle confirmation.
+This creates `submission/materials_group_4.zip` and verifies every archived file hash. Group 4 is verified and used by default. `--group-id 4` makes that choice explicit. The supplied course excerpt requires group-number filenames; `materials_group_4.zip` follows that pattern (the brief's `group_01` is an example).
 
 The ZIP contains processed inputs for reproducing the reported analysis, not every original server response or raw GRIB. Repacking the ZIP requires a Git checkout; an extracted handover can verify/rebuild its report with `python src/build_final_materials.py --report-only`. Source recollection requires the documented services; CERRA retrieval additionally requires the user's private account. Untracked downloads, credentials, private correspondence and recordings are excluded. The historical provider-question draft is unnecessary in the course handover and is omitted.
 
 ## What remains for the group
 
 1. Confirm the current limited scope and the existing currency, border and Alpine-scope choices in [the meeting sheet](next_group_meeting_20261211.md).
-2. Check the official final rubric, deadline, upload limits and exact deliverables in Moodle. Group 4 is established; the old 10 December internal target and concept-deck 10 January date are not current official confirmation.
-3. Review the actual final slide file against [the prepared targeted checklist](final_slide_checklist.md). The older concept deck was read; no newer final team file is certified.
+2. Check the deadline, numeric Moodle upload size limit and any webcam rule. The supplied excerpt confirms 15 minutes and the three deliverables; historical internal/concept dates are not a newly verified deadline.
+3. Review the actual final slide file against [the targeted checklist](final_slide_checklist.md): title/full names, introduction, materials/methods, results/discussion, conclusions, main AI reflection, then the evidence appendix. The older concept deck was read; no newer final team file is certified. Export the combined file as `presentation_group_4.pdf`, open it and inspect every page.
 4. When the group is ready, record/assemble the actual contributions, watch the complete result and submit. These are deferred and no recording or upload is claimed.
 
 ## Claims to keep out of the final video
@@ -55,4 +56,8 @@ The ZIP contains processed inputs for reproducing the reported analysis, not eve
 
 ## PostgreSQL evidence and assessment limits
 
-Notebook 05.2 has now been executed on real local PostgreSQL 17: 19 code cells, nine loaded tables and nine analytical query outputs. All loading, CSV/pandas and SQLite comparisons passed. The actual notebook outputs, result tables and hash receipt are retained; see [the execution review](postgresql_execution_20261211.md). The final builder checks that saved evidence without starting a server. This does not establish a deployed service or guarantee course bonus points; marking rules remain unverified.
+Notebook 05.2 has now been executed on real local PostgreSQL 17: 19 code cells, nine loaded tables and nine analytical query outputs. All loading, CSV/pandas and SQLite comparisons passed. The actual notebook outputs, result tables and hash receipt are retained; see [the execution review](postgresql_execution_20261211.md). The final builder checks that saved evidence without starting a server. This does not establish a deployed service or guarantee bonus points; the full technical-project scoring grid was not supplied.
+
+## Confirmed course hand-in requirements
+
+One student submits the Group 4 **MP4, materials ZIP and combined presentation PDF** on Moodle. The presentation is **15 minutes (three students x five minutes)**, based on the PDF and explained freely. Show code or a live demo only where it helps explain a method or result. AI reflection is required in the slides and video. The evidence appendix must show work relevant to assessment with screenshots and code snippets; the lecturer decides the marks. Check the actual file-size cap before uploading; the brief permits splitting an oversized video into numbered MP4 parts. No Moodle submission is performed by this repository workflow.

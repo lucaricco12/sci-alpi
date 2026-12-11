@@ -17,4 +17,6 @@ psycopg2-binary
 jupyter
 ipykernel
 pdfplumber
+reportlab
+Pillow
 pytest

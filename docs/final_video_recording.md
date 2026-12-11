@@ -1,14 +1,14 @@
 # Later video: record the completed Group 4 project
 
-**Deferred by the user on 11 December.** Use this guide when the group is ready; it is not an instruction to record now. Group 4 is verified. Use the group's existing completed deck. This is a recording guide, not a replacement presentation. The team plan specifies **15 minutes total, approximately five per student**, with Matthias assembling the clips and Luca uploading. Aim for about **4 minutes 50 seconds per person** to leave room for pauses/transitions. Check the actual course timing rules before export.
+**Deferred by the user on 11 December.** Use this guide when the group is ready. Group 4 is verified. The course excerpt supplied by Matthias confirms **15 minutes total: three students x five minutes**. It assesses structure, topic, substance, language/free speech, presentation/slides, AI reflection and timing, for **up to seven points overall**; it does not give each criterion a separate point weight. Use the group's actual final PDF as the basis. Budget each five-minute contribution including its transitions; no official timing tolerance is specified. The earlier team plan assigns assembly to Matthias and upload to Luca; confirm these practical roles when recording.
 
 ## Suggested running order
 
 | Time budget | Speaker | Explain in ordinary language | Visuals already available |
 | --- | --- | --- | --- |
-| 0:00–4:50 | Luca | Question; multiple sources; joining and storing data; price differences and the affordability index | Existing introduction/data slides; database query; country plot; working-hours matrix |
-| 4:50–9:40 | Matthias | Measured snow change; checking the snow models; what the price model can and cannot say | Station change chart, separate model check, k-means/price figure and model comparison |
-| 9:40–14:30 | Lorenzo | Resort/hotel collection and repair; Italian closure comparison; joint conclusions, limitations and AI reflection | Existing collection, closure and conclusion slides |
+| 0:00–5:00 | Luca | Research question; integration and SQL; country context, affordability and exploratory closures | Existing introduction/database slides, working-hours matrix and closure table |
+| 5:00–10:00 | Lorenzo | Resort/hotel collection and repair; size/prestige grouping; price models and prediction checks; AI reflection | Collection example, country plot, grouping/model comparison and AI-reflection slide |
+| 10:00–15:00 | Matthias | Measured snow change; separate one-winter model checks; Copernicus V2; conclusions and unanswered questions | Station change chart, original/V2 comparison and conclusion slide |
 
 This is a proposed order to avoid repeating one another, not confirmation that everyone has accepted it. Each student should describe their actual contribution and be able to explain the overall project. Move existing slides as needed; exact slide numbers depend on the final deck, which this workflow has not edited or verified.
 
@@ -54,7 +54,13 @@ Use the following to understand the story. Then record from the short cues under
 6. **Prices:** six features → two groups; price excluded from grouping; adjusted association about +26%.
 7. **Prediction:** full training-fold procedure; EUR 12 RMSE versus 19 baseline; no causal or climate-premium claim.
 
-If this runs long, shorten the price section and coordinate it with Luca. Keep the distinction between measured long-run change and the separate one-winter model test.
+The price paragraphs are background for understanding the whole project. If Lorenzo presents them, omit those paragraphs from Matthias's recording and use the time for the station/model distinction, conclusions and limitations. The proposed allocation must be agreed by the team; the course fixes the total duration, not who covers each topic.
+
+## AI reflection must be visible and spoken
+
+Include [the checked AI-reflection draft](ai_reflection_for_slides.md) in the main slide sequence, not only in the appendix, and explain it in the video. Name the actual tools, tasks, advantages, disadvantages and a concrete failure/correction. Each student checks the log against their own use. Do not describe generated code as independently written or confuse passing tests with verified data.
+
+The [evidence appendix](assessment_appendix_group_4.pdf) belongs at the end of the combined presentation PDF. It need not all be narrated: use the main slides for the story and appendix pages only where they improve the explanation. The course explicitly discourages unexplained notebook scrolling. The lecturer awards marks; our appendix claims no score.
 
 ## Recording steps
 
@@ -78,9 +84,9 @@ python src/assemble_project_video.py \
   --output submission/video_recording_group_4.mp4
 ```
 
-The command preserves the original files and makes a 1080p, 25 fps H.264/AAC MP4 with consistent audio settings. Default total duration is 14–15 minutes; if it exceeds the limit, edit or re-record the relevant part. The script does not cut or speed up anybody. Group 4 is verified; check the final course filename/timing rules before export.
+The command preserves the original files and makes a 1080p, 25 fps H.264/AAC MP4 with consistent audio settings. The script's default 14–15 minute acceptance range is a technical guard, **not an official tolerance**: the course specifies 15 minutes for three students. Edit or re-record parts as needed; the script does not cut or speed up anybody. Check the resulting duration and use `video_recording_group_4.mp4`.
 
-Play the whole final MP4, including both joins. A successful encoding does not prove correct content, good spoken delivery or that the upload is complete. Listen for missing words, echo or uneven volume; check legible labels and that all three contributions are present. If Moodle's size limit is lower than the result, use the course's permitted upload/splitting method rather than deleting a speaker's contribution.
+Play the whole final MP4, including both joins. A successful encoding does not prove correct content, good spoken delivery or that the upload is complete. Listen for missing words, echo or uneven volume; check legible labels and all three contributions. The supplied course excerpt permits splitting an oversized MP4 into numbered parts, e.g. `video_recording_group_4_part_1.mp4`; inspect Moodle's actual size cap first. One student uploads the MP4 (or parts), materials ZIP and combined presentation PDF with the group number. The excerpt supplies no deadline or webcam rule.
 
 ## Last scientific checks before recording
 

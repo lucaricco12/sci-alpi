@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><style>
+    *{box-sizing:border-box}body{margin:0;width:1160px;padding:24px;font:18px Arial;color:#172f40;background:#fff}
+    h1{font-size:24px;margin:0 0 7px}p{margin:8px 0 16px;line-height:1.4}.meta{font-size:15px;color:#526674}
+    pre{font:16px/1.35 'DejaVu Sans Mono',monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f5f6;padding:16px;margin:12px 0}
+    table{border-collapse:collapse;width:100%;font-size:17px}th,td{text-align:left;border-bottom:1px solid #d6e0e3;padding:9px 8px}th{background:#e2eef0}
+    </style><h1>Executed PostgreSQL notebook: stable-ID join</h1><p class="meta">Retained code cell 13 and its real saved output; local HTML screenshot, not a new database run.</p><pre>q_roster = sql(&#x27;&#x27;&#x27;
+    SELECT rr.country_for_analysis                    AS country_group,
+           COUNT(*)                                   AS n_ski_areas,
+           COUNT(*) FILTER (WHERE r.cross_border)     AS n_cross_border_areas,
+           ROUND(AVG(r.price_day_eur)::numeric, 1)    AS avg_day_pass_eur
+    FROM resorts r
+    JOIN resort_roster rr ON rr.resort_id = r.resort_id
+    WHERE rr.include_in_alpine_candidate_set AND r.in_alpine_analysis_set          -- a BOOLEAN column can be used directly
+    GROUP BY rr.country_for_analysis
+    ORDER BY n_ski_areas DESC
+&#x27;&#x27;&#x27;)
+q_roster</pre><pre>Out[8]:&#32;
+  country_group  n_ski_areas  n_cross_border_areas  avg_day_pass_eur
+0            AT           73                     0              72.3
+1            CH           72                     0              72.1
+2            IT           67                     0              61.6
+3            FR           52                     0              50.6
+4  cross_border            5                     5              80.6
+</pre></html>

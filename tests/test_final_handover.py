@@ -29,7 +29,10 @@ class FinalEvidenceTests(unittest.TestCase):
         self.assertEqual(winter["models"][1]["mae_days"],48.85)
         self.assertFalse(winter["resort_risk_validated"])
         self.assertEqual(evidence["course_handover"]["group_number"],"4")
-        self.assertFalse(evidence["course_handover"]["official_assessment_rubric_verified"])
+        self.assertTrue(evidence["course_handover"]["official_assessment_rubric_verified"])
+        self.assertFalse(evidence["course_handover"]["full_project_points_grid_verified"])
+        self.assertEqual(evidence["course_handover"]["presentation_minutes"],15)
+        self.assertTrue(evidence["course_handover"]["pdf_evidence_appendix_required"])
         self.assertTrue(evidence["postgresql"]["checks_passed"])
 
     def test_winter_review_inputs_must_be_tracked_before_packaging(self):

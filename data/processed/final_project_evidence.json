@@ -360,7 +360,9 @@
     "cerra_land_v2_2025_metrics.csv": "550fa59046bd4b86147b87235f1d2b20be9bac2595ec934e28d3cf47c7885a36",
     "config/postgresql_verification_20261211.json": "a28211b46f83c53d610dc9da3a2708c490796d5c50b3cf11cbe109459c9bede5",
     "processed/postgresql_query_results.json": "3b4e9321fb0576c680a16ebc1b93459b927566511fc061c27e0ce9f0ff6c1bbf",
-    "config/course_handover_20261211.json": "ef44ad9157d123fe781f4ec411a4fb9fcfaa1091dd68926ea1311dbd59ece4bc"
+    "config/course_handover_20261211.json": "390e1fead235345cec319ffe4fd5190a1e854f6026ce6adb42c19f1fcc141c7a",
+    "data/config/assessment_appendix_20261211.json": "97b4dd998adf4a3c2417ba5181a65cb6a4b0be09e90cecca591e656ca0e2a8d9",
+    "docs/assessment_appendix_group_4.pdf": "62689805386f3fa4c891c81b9f8a027ce98be86b2e12a08444298de32da0e4f5"
   },
   "sqlite_sha256": "bde59479695f4d43d199fc58e1c8276a7ba004c65027772b97b72ca895eae302",
   "software": {
@@ -414,11 +416,62 @@
     "group_number": "4",
     "group_number_verified": true,
     "verification_source": "HS2026 course group registration sheet; own team row checked, private roster/contact details omitted",
-    "official_assessment_rubric_verified": false,
+    "official_assessment_rubric_verified": true,
+    "verified_assessment_scope": "User-supplied course excerpt: video presentation and submission requirements only; not a full technical-project points grid",
+    "requirements_source": "Course excerpt supplied by Matthias in chat on 2026-12-11; no deadline or numerical upload limit included",
+    "full_project_points_grid_verified": false,
+    "video_max_points": 7,
+    "video_assessment_dimensions": [
+      "Structure and outline",
+      "Topic presentation",
+      "Content",
+      "Language and auxiliary tools; freely spoken",
+      "Presentation and slide quality",
+      "Reflection on AI usage",
+      "Time keeping"
+    ],
+    "group_members": [
+      "Luca Ricc\u00f2",
+      "Lorenzo Ciafre",
+      "Matthias Gander"
+    ],
+    "minutes_per_student": 5,
+    "presentation_minutes": 15,
+    "pdf_is_presentation_basis": true,
+    "ai_reflection_required_in": [
+      "slides",
+      "video"
+    ],
+    "ai_reflection_components": [
+      "Tools and tasks",
+      "Advantages",
+      "Disadvantages",
+      "Where AI did not work"
+    ],
+    "pdf_evidence_appendix_required": true,
+    "appendix_evidence_required": [
+      "Screenshots",
+      "Code snippets",
+      "Explanation of work relevant to assessment; lecturer awards marks"
+    ],
+    "submission_formats": [
+      "MP4",
+      "ZIP with data and Jupyter notebooks",
+      "Presentation PDF including evidence appendix"
+    ],
+    "submission_by_one_student_with_group_number": true,
+    "moodle_size_limit_applies_and_splitting_permitted": true,
+    "webcam_requirement_verified": false,
     "official_final_deadline_verified": false,
     "official_upload_limits_verified": false,
     "video_deferred_by_user": true,
     "actual_current_final_slides_verified": false,
     "team_method_approval_inferred": false
+  },
+  "assessment_appendix": {
+    "pdf": "docs/assessment_appendix_group_4.pdf",
+    "pages": 8,
+    "pdf_sha256": "62689805386f3fa4c891c81b9f8a027ce98be86b2e12a08444298de32da0e4f5",
+    "scope": "Prepared appendix, not the actual current final presentation; no awarded points, recording or upload claimed"
   }
 }

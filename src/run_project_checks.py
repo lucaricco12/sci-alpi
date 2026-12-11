@@ -64,8 +64,8 @@ def run(root):
                  "technical_resolution_documented_in_repository": False},
              "method_choices": "Operational assumptions retained; other team members' approval is not inferred.",
              "remaining": ["Team confirmation of the documented limited scope and working assumptions",
-                 "Verify official final rubric, Moodle deadline and upload limits",
-                 "Review the actual final slide file; video and submission deferred by user"],
+                 "Check Moodle deadline, numeric upload limit, any webcam rule and full technical scoring grid",
+                 "Review actual final slides; include main AI reflection and prepared evidence appendix; video/submission deferred"],
              "research_extensions_not_assigned_for_current_scope":["Validated resort-level historical snow source and terrain/site matching", "Four-country snow change and climate-risk price modelling"]}
     v2 = saved_v2_winter_review(root)
     postgres = saved_postgres_review(root)
@@ -147,7 +147,7 @@ The existing public [technical record](cerra_land_provider_question.md) already 
 
 ## Conditional research extensions, not active tasks for this hand-in scope
 
-A larger future all-resort climate study would need defensible climate reference points/elevations, source/terrain assessment and early/recent held-out validation before period-change risk classes or climate-price effects. Those are research extensions, not repeated-download instructions for the current limited scope. Group confirmation, the actual final slide file and official assessment rules remain separate; see [the meeting sheet](next_group_meeting_20261211.md).
+A larger future all-resort climate study would need defensible climate reference points/elevations, source/terrain assessment and early/recent held-out validation before period-change risk classes or climate-price effects. Those are research extensions, not repeated-download instructions for the current limited scope. The supplied course excerpt now confirms 15 minutes, three deliverables and AI/evidence-appendix requirements. Team choices, the actual final slide file, deadline and numeric upload cap remain separate; see [the meeting sheet](next_group_meeting_20261211.md).
 
 ## Reproducible outputs
 

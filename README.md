@@ -14,7 +14,7 @@ This rebuilds final tables/report and a verified `submission/materials_group_4.z
 
 **Transfer follow-up:** all five monthly V2 results have now been collected and the handover reviewed. The [short-step recovery guide](docs/cerra_v2_recovery_20261210.md) remains available for reproducing transfers; completed local caches can be evaluated offline. This completed download does not establish the cause of the earlier interruptions.
 
-**Current non-video follow-up:** Group 4 is verified from the course registration list. Read [the evidence checklist](docs/project_evidence_checklist.md), [actual PostgreSQL execution](docs/postgresql_execution_20261211.md) and [the next meeting sheet](docs/next_group_meeting_20261211.md). Working method choices await team confirmation; the official final rubric/deadline and actual final slide file still need review. These are not new snow-download tasks.
+**Current non-video follow-up:** The course excerpt supplied on 11 December confirms **15 minutes**, MP4 + ZIP + PDF, AI reflection in slides/video and a mandatory evidence appendix with screenshots and code. The prepared [appendix PDF](docs/assessment_appendix_group_4.pdf) and [AI-reflection draft](docs/ai_reflection_for_slides.md) are ready for the actual final deck. Read [the evidence checklist](docs/project_evidence_checklist.md), [actual PostgreSQL execution](docs/postgresql_execution_20261211.md) and [the next meeting sheet](docs/next_group_meeting_20261211.md). Team choices, the final slide file, deadline and numeric upload cap remain to be checked. No new snow download is assigned.
 
 Data Analytics project, ZHAW School of Management and Law, HS2026 (Dr. Mario Gellrich).
 

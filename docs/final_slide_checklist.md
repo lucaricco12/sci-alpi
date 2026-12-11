@@ -12,3 +12,15 @@
 | 15 — next steps and AI | Honest sources, limitations and AI reflection | Remove completed downloads/map checks from active tasks; use Group 4. Video is deferred. Treat 10 December as an old internal target and 10 January as a date stated in the concept deck, not a newly verified official deadline. Include actual tools used, including ChatGPT/Codex, consistently with the course policy. |
 
 Keep original V1 charts labelled as original results if they remain; do not relabel their values as V2. The final report and separate model-metric tables supply the exact numbers. The actual final PDF still needs a check of text, figures, sources, group number and consistency with those results.
+
+## Minimum structure confirmed by the supplied course excerpt
+
+1. Title and full names: Luca Riccò, Lorenzo Ciafre and Matthias Gander; Group 4.
+2. Introduction: background, problem, objective and research question.
+3. Materials and methods: collection, data content, exploratory analysis and modelling.
+4. Results and discussion, including sampling and model limitations.
+5. Conclusions distinguishing answered questions from untested hypotheses.
+6. Main AI-reflection slide/section: tools and tasks, advantages, disadvantages and where AI failed. Use [the checked draft](ai_reflection_for_slides.md), and explain it in the video too.
+7. Appendix after the main presentation/references: [the prepared evidence PDF](assessment_appendix_group_4.pdf), with screenshots and code snippets. It identifies evidence relevant to assessment; it does not award marks.
+
+The course requires 15 minutes for this three-person group and a PDF as the presentation basis. Appendix pages are backup evidence; explain the main story freely and show code only if it improves understanding. The excerpt states no webcam rule, deadline, numerical upload cap or per-criterion point weights.

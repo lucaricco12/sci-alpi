@@ -1,8 +1,6 @@
 # Project progress: completed saved-data checks
 
-> **Current closeout, 11 December:** Group 4. Full V2 winter MAE 48.85 versus original 48.05; real PostgreSQL notebook execution is recorded. The dated checks below remain history; current scope/decisions are in `final_project_report.md` and `next_group_meeting_20261211.md`. Video is deferred.
-
-1 December checks; location-review follow-up on 2 December 2026. Read this first, then open `notebooks/09_project_checks.ipynb` and choose **Run All**. It needs no account, credential or API download. Run from the terminal with `python src/run_project_checks.py`.
+Updated 11 December 2026, Group 4. The saved perimeter/price/location checks below retain their original scope. The complete V2 winter now reproduces MAE 48.85 versus original 48.05 days, and real local PostgreSQL execution evidence is retained. Read [the current final report](final_project_report.md), [SQL review](postgresql_execution_20261211.md) and [remaining group decisions](next_group_meeting_20261211.md). Video is deferred. This command uses saved data without API requests; it does not re-run a PostgreSQL server or establish scientific resort-risk validity.
 
 ## What was completed
 
@@ -47,19 +45,15 @@ The FX alternative is **1 CHF = 1.067201 EUR**, calculated as the reciprocal of 
 
 The 400 station-winter input records were rechecked and reproduce the existing summary: **78.34 to 62.96 qualifying days per winter, a loss of 15.38 days**, at 20 selected Swiss stations. The lower/higher losses remain about 22.25 and 6.98 days. Country differences cannot be inferred from this Swiss sample.
 
-The CERRA handover still reproduces all **2,720 daily values and 20 station comparisons for winter 2025**. MAE remains 48.05 days versus ERA5-Land's 66.20. The coarse-depth flag is **True**. No precision cause, grid-elevation match, additional winter, resort risk class or climate-risk price effect was established by this update. The report generator now links to the support record instead of falsely saying the question was never sent.
+The original CERRA/V1 handover reproduces **2,720 daily values and 20 station comparisons for winter 2025**, with MAE 48.05 days versus ERA5-Land's 66.20. The complete V2 follow-up has MAE 48.85 days despite finer depths; see the current final report. The coarse-depth flag is **True**. No precision cause, grid-elevation match, additional winter, resort risk class or climate-risk price effect was established by this update. The report generator now links to the support record instead of falsely saying the question was never sent.
 
 ## Copernicus: the technical question is already recorded as submitted
 
 The existing public [technical record](cerra_land_provider_question.md) already records submission of the source-precision question. A technical resolution has not been added to the repository. The reproducible request and public diagnostics remain available. Private follow-up correspondence and new ticket details are excluded from this public update. No new support message or CDS request is submitted by this workflow.
 
-## What remains before an all-resort snow analysis
+## Conditional research extensions, not active tasks for this hand-in scope
 
-1. Use the completed 27-area visual screening and named access references to select defensible climate points/elevations. Summit, village and feeder-access coordinates are not interchangeable. Proximity does not certify ski-base elevation.
-2. Obtain and assess the provider's precision explanation and review the model terrain/site mismatch. Lower error than ERA5 alone is insufficient.
-3. If the source and extraction are suitable, test additional early/recent winters and held-out behaviour before deciding whether decade changes or threshold risk classes are defensible.
-4. Confirm proposed method choices with the team. Until validated snow risk exists, retain the Swiss measured findings, separate price models and explicitly labelled altitude comparisons. The climate-risk price question stays open.
-5. Integrate the checked outputs into the final report, slides/video and course submission. Check the official course deadline; a repository plan is not submission confirmation.
+A larger future all-resort climate study would need defensible climate reference points/elevations, source/terrain assessment and early/recent held-out validation before period-change risk classes or climate-price effects. Those are research extensions, not repeated-download instructions for the current limited scope. The supplied course excerpt now confirms 15 minutes, three deliverables and AI/evidence-appendix requirements. Team choices, the actual final slide file, deadline and numeric upload cap remain separate; see [the meeting sheet](next_group_meeting_20261211.md).
 
 ## Reproducible outputs
 
