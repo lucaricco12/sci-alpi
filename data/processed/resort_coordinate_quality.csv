@@ -1,0 +1,294 @@
+resort_id,resort_name,country,in_alpine_analysis_set,coordinate_method,coordinate_check,coordinate_quality_label,coordinate_quality_plain
+3-zinnen-dolomites-helm-stiergarten-rotwand-kreuzbergpass,3 Zinnen Dolomites – Helm/Stiergarten/Rotwand/Kreuzbergpass,IT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon,4 Vallées – Verbier/La Tzoumaz/Nendaz/Veysonnaz/Thyon,CH,True,source_first_listed_lift_access,verified_access_point,from_source,Taken from the first lift/access point listed on the Skiresort page
+abetone-val-di-luce,Abetone/Val di Luce,IT,False,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+abries,Abriès,FR,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+adelboden-lenk-chuenisbaergli-silleren-hahnenmoos-metsch,Adelboden/Lenk – Chuenisbärgli/Silleren/Hahnenmoos/Metsch,CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+aiguille-du-midi-chamonix,Aiguille du Midi (Chamonix),FR,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+airolo-pesciuem,Airolo – Pesciüm,CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+alagna-valsesia-gressoney-la-trinite-champoluc-frachey-monterosa-ski,Alagna Valsesia/Gressoney-La-Trinité/Champoluc/Frachey (Monterosa Ski),IT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+aletsch-arena-riederalp-bettmeralp-fiesch-eggishorn,Aletsch Arena – Riederalp/Bettmeralp/Fiesch Eggishorn,CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+almenwelt-lofer,Almenwelt Lofer,AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+alpe-cermis-cavalese,Alpe Cermis – Cavalese,IT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+alpe-dhuez,Alpe d'Huez,FR,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+alpe-di-siusi-seiser-alm,Alpe di Siusi (Seiser Alm),IT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+alpe-du-grand-serre-la-morte,Alpe du Grand-Serre – La Morte,FR,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+alpe-lusia-moena-bellamonte,Alpe Lusia – Moena/Bellamonte,IT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+alta-badia,Alta Badia,IT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+alto-sangro-roccaraso-rivisondoli,Alto Sangro – Roccaraso/Rivisondoli,IT,False,source_first_listed_lift_access,verified_access_point,from_source,Taken from the first lift/access point listed on the Skiresort page
+andermatt-oberalp-sedrun,Andermatt/Oberalp/Sedrun,CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+anzere,Anzère,CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+aprica,Aprica,IT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+arabba-marmolada,Arabba/Marmolada,IT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+areches-beaufort,Arêches (Beaufort),FR,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+arosa-lenzerheide,Arosa Lenzerheide,CH,True,source_first_listed_lift_access,verified_access_point,from_source,Taken from the first lift/access point listed on the Skiresort page
+auron-saint-etienne-de-tinee,Auron (Saint-Etienne-de-Tinée),FR,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+aussois,Aussois,FR,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+ax-3-domaines-ax-les-thermes,Ax 3 Domaines – Ax-les-Thermes,FR,False,source_first_listed_lift_access,verified_access_point,from_source,Taken from the first lift/access point listed on the Skiresort page
+axamer-lizum,Axamer Lizum,AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+bad-gastein-bad-hofgastein-schlossalm-angertal-stubnerkogel,Bad Gastein/Bad Hofgastein – Schlossalm/Angertal/Stubnerkogel,AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+bad-kleinkirchheim,Bad Kleinkirchheim,AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+balme-les-autannes-vallorcine-le-tour,Balme/Les Autannes – Vallorcine/Le Tour,FR,True,manual_correction_approximate,verified_access_point,corrected_by_hand,Corrected by hand (approximate); screened on a map
+bardonecchia,Bardonecchia,IT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+belalp-blatten,Belalp – Blatten,CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+bellwald,Bellwald,CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+belpiano-schoeneben-malga-san-valentino-haideralm,Belpiano (Schöneben)/Malga San Valentino (Haideralm),IT,True,manual_correction_approximate,verified_access_point,corrected_by_hand,Corrected by hand (approximate); screened on a map
+belvedere-col-rodella-ciampac-buffaure-canazei-campitello-alba-pozza-di-fassa,Belvedere/Col Rodella/Ciampac/Buffaure – Canazei/Campitello/Alba/Pozza di Fassa,IT,True,manual_correction_approximate,verified_access_point,corrected_by_hand,Corrected by hand (approximate); screened on a map
+bergeralm-steinach-am-brenner,Bergeralm – Steinach am Brenner,AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+berwang-bichlbach-rinnen,Berwang/Bichlbach/Rinnen,AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+betelberg-lenk,Betelberg – Lenk,CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+biberwier-marienberg,Biberwier – Marienberg,AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+bormio-cima-bianca,Bormio – Cima Bianca,IT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+bosco-gurin-grossalp,Bosco Gurin – Grossalp,CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+brandnertal-brand-buerserberg,Brandnertal – Brand/Bürserberg,AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+braunwald,Braunwald  (temporarily closed),CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+brevent-flegere-chamonix,Brévent/Flégère (Chamonix),FR,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+brigels-waltensburg-andiast,Brigels/Waltensburg/Andiast,CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+buerchen-toerbel-moosalp,Bürchen/Törbel – Moosalp,CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+campo-felice-rocca-di-cambio,Campo Felice – Rocca di Cambio,IT,False,source_first_listed_lift_access,verified_access_point,from_source,Taken from the first lift/access point listed on the Skiresort page
+carezza,Carezza,IT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+cari,Carì,CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+catinaccio-ciampedie-vigo-di-fassa-pera-di-fassa,Catinaccio/Ciampedie – Vigo di Fassa/Pera di Fassa,IT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+chaeserrugg-unterwasser-alt-st-johann-toggenburg,Chäserrugg – Unterwasser/Alt St. Johann (Toggenburg),CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+champorcher,Champorcher,IT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+chamrousse,Chamrousse,FR,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+charmey,Charmey,CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+christlum-achenkirch,Christlum – Achenkirch,AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+cima-piazzi-san-colombano-isolaccia-oga,Cima Piazzi/San Colombano – Isolaccia/Oga,IT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+cimone-montecreto-sestola-le-polle,Cimone – Montecreto/Sestola/Le Polle,IT,False,manual_correction_approximate,verified_access_point,corrected_by_hand,Corrected by hand (approximate); screened on a map
+civetta-alleghe-selva-di-cadore-palafavera-zoldo,Civetta – Alleghe/Selva di Cadore/Palafavera/Zoldo,IT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+colere,Colere,IT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+cortina-dampezzo,Cortina d'Ampezzo,IT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+corvatsch-furtschellas,Corvatsch/Furtschellas,CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+courmayeur-checrouit-val-veny,Courmayeur – Chécrouit/Val Veny,IT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+crans-montana,Crans-Montana,CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+dachstein-west-gosau-russbach-annaberg,Dachstein West – Gosau/Russbach/Annaberg,AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+damuels-mellau,Damüls Mellau,AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+devoluy-superdevoluy-la-joue-du-loup,Dévoluy – Superdévoluy/La Joue du Loup,FR,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+diavolezza-lagalb,Diavolezza/Lagalb,CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+disentis,Disentis,CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+dorfgastein-grossarltal,Dorfgastein/Großarltal,AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+eggli-la-videmanette-gstaad-saanen-rougemont,Eggli/La Videmanette – Gstaad/Saanen/Rougemont,CH,True,manual_correction_approximate,verified_access_point,corrected_by_hand,Corrected by hand (approximate); screened on a map
+ehrwalder-alm-ehrwald,Ehrwalder Alm – Ehrwald,AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+elm-im-sernftal,Elm im Sernftal,CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+espace-diamant-les-saisies-notre-dame-de-bellecombe-praz-sur-arly-flumet-crest-voland,Espace Diamant – Les Saisies/Notre-Dame-de-Bellecombe/Praz sur Arly/Flumet/Crest-Voland,FR,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+espace-lumiere-pra-loup-val-dallos,Espace Lumière – Pra Loup/Val d’Allos,FR,True,source_first_listed_lift_access,verified_access_point,from_source,Taken from the first lift/access point listed on the Skiresort page
+espace-san-bernardo-la-rosiere-la-thuile,Espace San Bernardo – La Rosière/La Thuile,IT,True,source_first_listed_lift_access,verified_access_point,from_source,Taken from the first lift/access point listed on the Skiresort page
+espace-villard-correncon-villard-de-lans-correncon-en-vercors,Espace Villard Corrençon – Villard-de-Lans/Corrençon-en-Vercors,FR,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+evolene,Evolène,CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+fellhorn-kanzelwand-oberstdorf-riezlern,Fellhorn/Kanzelwand – Oberstdorf/Riezlern,AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+filzmoos,Filzmoos,AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+first-grindelwald,First – Grindelwald,CH,True,manual_correction_approximate,verified_access_point,corrected_by_hand,Corrected by hand (approximate); screened on a map
+flachauwinkl-kleinarl-shuttleberg,Flachauwinkl/Kleinarl (Shuttleberg),AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+flumserberg,Flumserberg,CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+folgaria-fiorentini,Folgaria/Fiorentini,IT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+font-romeu-bolquere-pyrenees-2000,Font-Romeu/Bolquère Pyrénées 2000,FR,False,manual_correction_approximate,verified_access_point,corrected_by_hand,Corrected by hand (approximate); screened on a map
+foppolo-carona-brembo-ski,Foppolo/Carona (Brembo Ski),IT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+formigueres,Formiguères,FR,False,source_first_listed_lift_access,verified_access_point,from_source,Taken from the first lift/access point listed on the Skiresort page
+galibier-thabor-valmeinier-valloire,Galibier Thabor – Valmeinier/Valloire,FR,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+galtuer-silvapark,Galtür – Silvapark,AT,True,source_named_access_review_20261202,named_access_reference_verified,named_source_access,Corrected to a named access entry of the source page; screened on a map
+gemsstock-andermatt,Gemsstock – Andermatt,CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+gerlitzen,Gerlitzen,AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+gitschberg-jochtal,Gitschberg Jochtal,IT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+glacier-3000-les-diablerets,Glacier 3000 – Les Diablerets,CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+glungezer-tulfes,Glungezer – Tulfes,AT,True,original_geocode_not_rechecked,access_point_within_7km_review,still_to_verify,Source access point is 5-7 km away (village vs lift base); map check still open
+golm,Golm,AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+gourette-eaux-bonnes,Gourette (Eaux Bonnes),FR,False,source_first_listed_lift_access,verified_access_point,from_source,Taken from the first lift/access point listed on the Skiresort page
+graechen,Grächen,CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+grand-tourmalet-pic-du-midi-la-mongie-bareges,Grand Tourmalet/Pic du Midi – La Mongie/Barèges,FR,False,source_first_listed_lift_access,verified_access_point,from_source,Taken from the first lift/access point listed on the Skiresort page
+grands-montets-argentiere-chamonix,Grands Montets – Argentière (Chamonix),FR,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+grimentz-zinal,Grimentz/Zinal,CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+grosseck-speiereck-mauterndorf-st-michael,Grosseck/Speiereck – Mauterndorf/St. Michael,AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+grossglockner-resort-kals-matrei,Großglockner Resort Kals-Matrei,AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+gruesch-danusa,Grüsch Danusa,CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+gurgl-obergurgl-hochgurgl,Gurgl – Obergurgl-Hochgurgl,AT,True,manual_correction_approximate,verified_access_point,corrected_by_hand,Corrected by hand (approximate); screened on a map
+guzet,Guzet,FR,False,source_first_listed_lift_access,verified_access_point,from_source,Taken from the first lift/access point listed on the Skiresort page
+hinterstoder-hoess,Hinterstoder – Höss,AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+hintertux-glacier-hintertuxer-gletscher,Hintertux Glacier (Hintertuxer Gletscher),AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+hirmentaz-les-haberes-bellevaux-habere-poche,Hirmentaz/Les Habères – Bellevaux/Habère-Poche,FR,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+hoch-imst-imst,ski resort Hoch-Imst – Imst,AT,True,manual_correction_approximate,verified_access_point,corrected_by_hand,Corrected by hand (approximate); screened on a map
+hoch-ybrig-unteriberg-oberiberg,Hoch-Ybrig – Unteriberg/Oberiberg,CH,True,source_first_listed_lift_access,verified_access_point,from_source,Taken from the first lift/access point listed on the Skiresort page
+hochficht,Hochficht,AT,False,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+hochkoenig-maria-alm-dienten-muehlbach,Hochkönig – Maria Alm/Dienten/Mühlbach,AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+hochoetz-oetz,Hochoetz – Oetz,AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+hochzeiger-jerzens,Hochzeiger – Jerzens,AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+hohsaas-saas-grund,Hohsaas – Saas-Grund,CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+ifen,Ifen,AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+ischgl-samnaun-silvretta-arena,Ischgl/Samnaun – Silvretta Arena,AT,True,source_first_listed_lift_access,verified_access_point,from_source,Taken from the first lift/access point listed on the Skiresort page
+isola-2000,Isola 2000,FR,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+jakobshorn-davos-klosters,Jakobshorn (Davos Klosters),CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+kaltenbach-hochzillertal-hochfuegen-ski-optimal,Kaltenbach – Hochzillertal/Hochfügen (SKi-optimal),AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+kanin-sella-nevea-bovec,Kanin – Sella Nevea/Bovec,IT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+kappl,Kappl,AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+katschberg,Katschberg,AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+kaunertal-glacier-kaunertaler-gletscher,Kaunertal Glacier (Kaunertaler Gletscher),AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+kitzski-kitzbuehel-kirchberg,KitzSki – Kitzbühel/Kirchberg,AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+kitzsteinhorn-maiskogel-kaprun,Kitzsteinhorn/Maiskogel – Kaprun,AT,True,original_geocode_not_rechecked,access_point_within_7km_review,still_to_verify,Source access point is 5-7 km away (village vs lift base); map check still open
+klausberg-skiworld-ahrntal,Klausberg – Skiworld Ahrntal,IT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+kleine-scheidegg-maennlichen-grindelwald-wengen,Kleine Scheidegg/Männlichen – Grindelwald/Wengen,CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+klewenalp-stockhuette-beckenried-emmetten,Klewenalp/Stockhütte – Beckenried/Emmetten,CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+kreischberg,Kreischberg,AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+kronplatz-plan-de-corones,Kronplatz (Plan de Corones),IT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+kuehtai,Kühtai,AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+la-berra-la-roche,La Berra – La Roche,CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+la-clusaz-manigod,La Clusaz/Manigod,FR,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+la-colmiane,La Colmiane,FR,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+la-norma,La Norma,FR,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+la-pierre-saint-martin,La Pierre Saint Martin,FR,False,source_first_listed_lift_access,verified_access_point,from_source,Taken from the first lift/access point listed on the Skiresort page
+la-plagne-paradiski,La Plagne (Paradiski),FR,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+laax-flims-falera,Laax/Flims/Falera,CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+ladurns,Ladurns,IT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+lagorai-passo-brocon-castello-tesino,Lagorai/Passo Brocon – Castello Tesino,IT,True,source_named_access_review_20261202,named_access_reference_verified,named_source_access,Corrected to a named access entry of the source page; screened on a map
+latemar-obereggen-pampeago-predazzo,Latemar – Obereggen/Pampeago/Predazzo,IT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+lauchernalp-loetschental,Lauchernalp – Lötschental,CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+lavarone,Lavarone,IT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+le-collet-dallevard,Le Collet d'Allevard,FR,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+le-grand-bornand,Le Grand Bornand,FR,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+le-grand-domaine-valmorel-doucy-celliers-st-francois-longchamp,Le Grand Domaine – Valmorel/Doucy/Celliers/St François Longchamp,FR,True,source_first_listed_lift_access,verified_access_point,from_source,Taken from the first lift/access point listed on the Skiresort page
+le-grand-massif-flaine-les-carroz-morillon-samoens-sixt,Le Grand Massif – Flaine/Les Carroz/Morillon/Samoëns/Sixt,FR,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+le-lioran,Le Lioran,FR,False,source_first_listed_lift_access,verified_access_point,from_source,Taken from the first lift/access point listed on the Skiresort page
+le-lys-cauterets,Le Lys – Cauterets,FR,False,source_first_listed_lift_access,verified_access_point,from_source,Taken from the first lift/access point listed on the Skiresort page
+le-seignus,Le Seignus,FR,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+lelex-crozet,Lélex/Crozet,FR,False,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+lermoos-grubigstein,Lermoos – Grubigstein,AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+les-2-alpes,Les 2 Alpes,FR,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+les-3-vallees-val-thorens-les-menuires-meribel-courchevel,Les 3 Vallées – Val Thorens/Les Menuires/Méribel/Courchevel,FR,True,source_first_listed_lift_access,verified_access_point,from_source,Taken from the first lift/access point listed on the Skiresort page
+les-7-laux-prapoutel-le-pleynet-pipay,ski resort Les 7 Laux – Prapoutel/Le Pleynet/Pipay,FR,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+les-angles,Les Angles,FR,False,source_first_listed_lift_access,verified_access_point,from_source,Taken from the first lift/access point listed on the Skiresort page
+les-arcs-peisey-vallandry-paradiski,Les Arcs/Peisey-Vallandry (Paradiski),FR,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+les-brasses,Les Brasses,FR,True,source_first_listed_lift_access,verified_access_point,from_source,Taken from the first lift/access point listed on the Skiresort page
+les-contamines-hauteluce,Les Contamines/Hauteluce,FR,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+les-houches-saint-gervais-prarion-bellevue-chamonix,Les Houches/Saint-Gervais – Prarion/Bellevue (Chamonix),FR,True,source_first_listed_lift_access,verified_access_point,from_source,Taken from the first lift/access point listed on the Skiresort page
+les-karellis,Les Karellis,FR,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+les-marecottes-salvan,Les Marécottes (Salvan),CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+les-orres,Les Orres,FR,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+les-portes-du-mont-blanc-combloux-megeve-le-jaillet-la-giettaz,Les Portes du Mont-Blanc – Combloux/Megève le Jaillet/La Giettaz,FR,True,manual_correction_approximate,verified_access_point,corrected_by_hand,Corrected by hand (approximate); screened on a map
+les-portes-du-soleil-morzine-avoriaz-les-gets-chatel-morgins-champery,Les Portes du Soleil – Morzine/Avoriaz/Les Gets/Châtel/Morgins/Champéry,FR,True,source_first_listed_lift_access,verified_access_point,from_source,Taken from the first lift/access point listed on the Skiresort page
+les-sybelles-le-corbier-la-toussuire-les-bottieres-st-sorlin-st-jean-darves,Les Sybelles – Le Corbier/La Toussuire/Les Bottières/St Sorlin/St Jean d’Arves,FR,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+leukerbad,Leukerbad,CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+leysin,Leysin,CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+livigno,Livigno,IT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+loser-altaussee,Loser – Altaussee,AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+luchon-superbagneres,Luchon-Superbagnères,FR,False,source_first_listed_lift_access,verified_access_point,from_source,Taken from the first lift/access point listed on the Skiresort page
+luz-ardiden,Luz Ardiden,FR,False,source_first_listed_lift_access,verified_access_point,from_source,Taken from the first lift/access point listed on the Skiresort page
+macugnaga,Macugnaga,IT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+madonna-di-campiglio-pinzolo-folgarida-marilleva,Madonna di Campiglio/Pinzolo/Folgàrida/Marilleva,IT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+madrisa-davos-klosters,Madrisa (Davos Klosters),CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+mayrhofen-penken-ahorn-rastkogel-eggalm-mountopolis,Mayrhofen – Penken/Ahorn/Rastkogel/Eggalm (Mountopolis),AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+megeve-saint-gervais,Megève/Saint-Gervais,FR,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+meiringen-hasliberg,Meiringen-Hasliberg,CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+melchsee-frutt-kerns,Melchsee-Frutt (Kerns),CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+meran-2000,Meran 2000,IT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+minschuns-val-muestair-tschierv,Minschuns – Val Müstair-Tschierv,CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+mondole-ski-artesina-frabosa-soprana-prato-nevoso,Mondolè Ski – Artesina/Frabosa Soprana/Prato Nevoso,IT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+monte-bondone,Monte Bondone,IT,True,source_named_access_review_20261202,named_access_reference_verified,named_source_access,Corrected to a named access entry of the source page; screened on a map
+monte-magnola-ovindoli,Monte Magnola – Ovindoli,IT,False,source_first_listed_lift_access,verified_access_point,from_source,Taken from the first lift/access point listed on the Skiresort page
+montecampione-alpiaz-prato-secondino-plan-di-montecampione,Montecampione – Alpiaz/Prato Secondino/Plan di Montecampione,IT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+mythenregion,Mythenregion,CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+nara-leontica,Nara – Leontica,CH,True,manual_correction_approximate,verified_access_point,corrected_by_hand,Corrected by hand (approximate); screened on a map
+nassfeld-hermagor,Nassfeld – Hermagor,AT,True,manual_correction_approximate,verified_access_point,corrected_by_hand,Corrected by hand (approximate); screened on a map
+nauders-am-reschenpass-bergkastel,Nauders am Reschenpass – Bergkastel,AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+nax-mont-noble,Nax – Mont-Noble,CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+obersaxen-mundaun-val-lumnezia,Obersaxen/Mundaun/Val Lumnezia,CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+obertauern,Obertauern,AT,True,source_first_listed_lift_access,verified_access_point,from_source,Taken from the first lift/access point listed on the Skiresort page
+oclini,Oclini,IT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+orcieres-merlette-1850,Orcières Merlette 1850,FR,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+ovronnaz,Ovronnaz,CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+padola-ski-area-comelico,Padola – Ski Area Comelico,IT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+paganella-andalo,Paganella – Andalo,IT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+parsenn-davos-klosters,Parsenn (Davos Klosters),CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+passo-dello-stelvio-stelvio-pass,Passo dello Stelvio (Stelvio Pass),IT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+passo-san-pellegrino-falcade,Passo San Pellegrino/Falcade,IT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+pejo-3000,Pejo 3000,IT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+peyragudes,Peyragudes,FR,False,source_first_listed_lift_access,verified_access_point,from_source,Taken from the first lift/access point listed on the Skiresort page
+pfelders-moos-in-passeier,Pfelders (Moos in Passeier),IT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+piani-di-bobbio,Piani di Bobbio,IT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+piau-engaly,Piau-Engaly,FR,False,source_first_listed_lift_access,verified_access_point,from_source,Taken from the first lift/access point listed on the Skiresort page
+pila,Pila,IT,True,manual_correction_approximate,verified_access_point,corrected_by_hand,Corrected by hand (approximate); screened on a map
+pitztal-glacier-pitztaler-gletscher,Pitztal Glacier (Pitztaler Gletscher),AT,True,original_geocode_not_rechecked,access_point_within_7km_review,still_to_verify,Source access point is 5-7 km away (village vs lift base); map check still open
+pizol-bad-ragaz-wangs,Pizol – Bad Ragaz/Wangs,CH,True,source_first_listed_lift_access,verified_access_point,from_source,Taken from the first lift/access point listed on the Skiresort page
+plose-brixen-bressanone,Plose – Brixen (Bressanone),IT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+ponte-di-legno-tonale-presena-glacier-temu-pontedilegno-tonale,Ponte di Legno/Tonale/Presena Glacier/Temù (Pontedilegno-Tonale),IT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+porte-puymorens,Porté Puymorens,FR,False,source_first_listed_lift_access,verified_access_point,from_source,Taken from the first lift/access point listed on the Skiresort page
+pralognan-la-vanoise,Pralognan la Vanoise,FR,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+praz-de-lys-sommand-taninges-mieussy,Praz de Lys/Sommand (Taninges/Mieussy),FR,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+puy-saint-vincent,Puy-Saint-Vincent,FR,True,source_first_listed_lift_access,verified_access_point,from_source,Taken from the first lift/access point listed on the Skiresort page
+racines-giovo-ratschings-jaufen-malga-calice-kalcheralm,Racines-Giovo (Ratschings-Jaufen)/Malga Calice (Kalcheralm),IT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+radstadt-altenmarkt,Radstadt/Altenmarkt,AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+rauriser-hochalmbahnen-rauris,Rauriser Hochalmbahnen – Rauris,AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+reinswald-san-martino-in-sarentino,Reinswald (San Martino in Sarentino),IT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+riesneralm-donnersbachwald,Riesneralm – Donnersbachwald,AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+rinderberg-saanersloch-horneggli-zweisimmen-saanenmoeser-schoenried-st-stephan,Rinderberg/Saanersloch/Horneggli – Zweisimmen/Saanenmöser/Schönried/St. Stephan,CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+rinerhorn-davos-klosters,Rinerhorn (Davos Klosters),CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+riserva-bianca-limone-piemonte,Riserva Bianca – Limone Piemonte,IT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+rosskopf-monte-cavallo-sterzing-vipiteno,Rosskopf (Monte Cavallo) – Sterzing (Vipiteno),IT,True,manual_correction_approximate,verified_access_point,corrected_by_hand,Corrected by hand (approximate); screened on a map
+saalbach-hinterglemm-leogang-fieberbrunn-skicircus,Saalbach Hinterglemm Leogang Fieberbrunn (Skicircus),AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+saas-fee,Saas-Fee,CH,True,manual_correction_approximate,verified_access_point,corrected_by_hand,Corrected by hand (approximate); screened on a map
+saint-lary-soulan,Saint-Lary-Soulan,FR,False,manual_correction_approximate,verified_access_point,corrected_by_hand,Corrected by hand (approximate); screened on a map
+saint-luc-chandolin-anniviers,Saint Luc/Chandolin (Anniviers),CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+sainte-foy-tarentaise,Sainte-Foy-Tarentaise,FR,True,manual_correction_approximate,verified_access_point,corrected_by_hand,Corrected by hand (approximate); screened on a map
+san-domenico-alpe-ciamporino,San Domenico – Alpe Ciamporino,IT,True,source_first_listed_lift_access,verified_access_point,from_source,Taken from the first lift/access point listed on the Skiresort page
+san-martino-di-castrozza,San Martino di Castrozza,IT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+sangiacomo-cardini-monte-alpet,Sangiacomo/Cardini – Monte Alpet,IT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+santa-caterina-valfurva,Santa Caterina Valfurva,IT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+savognin,Savognin,CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+schilthorn-muerren-lauterbrunnen,Schilthorn – Mürren/Lauterbrunnen,CH,True,original_geocode_not_rechecked,access_point_within_7km_review,still_to_verify,Source access point is 5-7 km away (village vs lift base); map check still open
+schladming-planai-hochwurzen-hauser-kaibling-reiteralm-4-berge-skischaukel,Schladming – Planai/Hochwurzen/Hauser Kaibling/Reiteralm (4-Berge-Skischaukel),AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+schlick-2000-fulpmes,Schlick 2000 – Fulpmes,AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+schmittenhoehe-zell-am-see,Schmittenhöhe – Zell am See,AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+schwemmalm,Schwemmalm,IT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+scuol-motta-naluns,Scuol – Motta Naluns,CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+see,See,AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+serfaus-fiss-ladis,Serfaus-Fiss-Ladis,AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+serre-chevalier-briancon-chantemerle-villeneuve-la-salle-le-monetier-les-bains,Serre Chevalier – Briançon/Chantemerle/Villeneuve-la-Salle/Le Monêtier-les-Bains,FR,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+sillian-thurntaler-hochpustertal,Sillian – Thurntaler (Hochpustertal),AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+silvretta-montafon,Silvretta Montafon,AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+ski-juwel-alpbachtal-wildschoenau,Ski Juwel Alpbachtal Wildschönau,AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+skiwelt-wilder-kaiser-brixental,SkiWelt Wilder Kaiser-Brixental,AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+snow-space-salzburg-flachau-wagrain-st-johann-alpendorf,Snow Space Salzburg – Flachau/Wagrain/St. Johann-Alpendorf,AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+soelden,Sölden,AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+soerenberg-rothorn-dorf,Sörenberg – Rothorn/Dorf,CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+sonnenkopf-kloesterle,Sonnenkopf – Klösterle,AT,True,source_first_listed_lift_access,verified_access_point,from_source,Taken from the first lift/access point listed on the Skiresort page
+speikboden-skiworld-ahrntal,Speikboden – Skiworld Ahrntal,IT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+spieljoch-fuegen,Spieljoch – Fügen,AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+spluegen-tambo,Splügen – Tambo,CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+st-anton-st-christoph-stuben-lech-zuers-warth-schroecken-ski-arlberg,St. Anton/St. Christoph/Stuben/Lech/Zürs/Warth/Schröcken – Ski Arlberg,AT,True,manual_correction_approximate,verified_access_point,corrected_by_hand,Corrected by hand (approximate); screened on a map
+st-jakob-im-defereggental-brunnalm,St. Jakob im Defereggental – Brunnalm,AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+st-jean-montclar,St. Jean Montclar,FR,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+st-johann-in-tirol-oberndorf-harschbichl,St. Johann in Tirol/Oberndorf – Harschbichl,AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+st-moritz-corviglia,St. Moritz – Corviglia,CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+steinplatte-winklmoosalm-waidring-reit-im-winkl,Steinplatte Winklmoosalm – Waidring/Reit im Winkl,AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+stoos-fronalpstock-klingenstock,ski resort Stoos – Fronalpstock/Klingenstock,CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+stubai-glacier-stubaier-gletscher,Stubai Glacier (Stubaier Gletscher),AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+sulden-am-ortler-solda-allortles,Sulden am Ortler (Solda all'Ortles),IT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+super-sauze,Super Sauze,FR,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+superbesse-puy-de-sancy,SuperBesse – Puy de Sancy,FR,False,source_first_listed_lift_access,verified_access_point,from_source,Taken from the first lift/access point listed on the Skiresort page
+tarvisio-monte-lussari,Tarvisio – Monte Lussari,IT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+tauplitz-bad-mitterndorf,Tauplitz – Bad Mitterndorf,AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+tignes-val-disere,Tignes/Val d'Isère,FR,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+titlis-engelberg,Titlis – Engelberg,CH,True,original_geocode_not_rechecked,access_point_within_7km_review,still_to_verify,Source access point is 5-7 km away (village vs lift base); map check still open
+torgnon,Torgnon,IT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+tschiertschen,Tschiertschen,CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+turracher-hoehe,Turracher Höhe,AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+val-cenis-lanslevillard-lanslebourg-termignon,Val Cenis – Lanslevillard/Lanslebourg/Termignon,FR,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+val-gardena-groeden,Val Gardena (Gröden),IT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+val-senales-glacier-schnalstaler-gletscher,Val Senales Glacier (Schnalstaler Gletscher),IT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+valberg-beuil-les-launes,Valberg/Beuil les Launes,FR,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+valchiavenna-madesimo-campodolcino,Valchiavenna – Madesimo/Campodolcino,IT,True,manual_correction_approximate,verified_access_point,corrected_by_hand,Corrected by hand (approximate); screened on a map
+valfrejus,Valfréjus,FR,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+valmalenco-alpe-palu,Valmalenco – Alpe Palù,IT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+vals-dachberg,Vals – Dachberg,CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+vars-risoul-la-foret-blanche,Vars/Risoul – La Forêt Blanche,FR,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+vercorin,Vercorin,CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+via-lattea-sestriere-sauze-doulx-san-sicario-claviere-montgenevre,Via Lattea – Sestriere/Sauze d’Oulx/San Sicario/Claviere/Montgenèvre,IT,True,source_first_listed_lift_access,verified_access_point,from_source,Taken from the first lift/access point listed on the Skiresort page
+villars-gryon-les-diablerets,Villars/Gryon/Les Diablerets,CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+wasserngrat-gstaad,Wasserngrat – Gstaad,CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+watles-malles-venosta-mals,Watles – Malles Venosta (Mals),IT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+wildhaus-gamserrugg-toggenburg,Wildhaus – Gamserrugg (Toggenburg),CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+wildkogel-neukirchen-bramberg,Wildkogel – Neukirchen/Bramberg,AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+zauchensee-flachauwinkl,Zauchensee/Flachauwinkl,AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+zermatt-breuil-cervinia-valtournenche-matterhorn,Zermatt/Breuil-Cervinia/Valtournenche – Matterhorn,CH,True,source_first_listed_lift_access,verified_access_point,from_source,Taken from the first lift/access point listed on the Skiresort page
+zettersfeld-lienz,Zettersfeld – Lienz,AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+zillertal-arena-zell-am-ziller-gerlos-koenigsleiten-hochkrimml,Zillertal Arena – Zell am Ziller/Gerlos/Königsleiten/Hochkrimml,AT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+zoncolan-ravascletto-sutrio,ski resort Zoncolan – Ravascletto/Sutrio,IT,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it
+zuoz-pizzet-albanas,Zuoz – Pizzet/Albanas,CH,True,original_geocode_not_rechecked,verified_access_point,geocoded_verified,Geocoded by name; the source access point is within 5 km of it

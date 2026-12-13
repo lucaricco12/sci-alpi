@@ -1,0 +1,6 @@
+coordinate_quality_label,n_all_293,n_alpine_analysis_set_269,meaning
+geocoded_verified,230,227,Geocoded by name; the source access point is within 5 km of it
+from_source,36,18,Taken from the first lift/access point listed on the Skiresort page
+corrected_by_hand,19,16,Corrected by hand (approximate); screened on a map
+named_source_access,3,3,Corrected to a named access entry of the source page; screened on a map
+still_to_verify,5,5,Source access point is 5-7 km away (village vs lift base); map check still open
